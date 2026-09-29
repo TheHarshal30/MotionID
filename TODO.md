@@ -15,9 +15,12 @@ Work top to bottom. Tick each item when done and note the result.
 - [ ] Extend E3 (enrol vs N) to larger N using pooled held-out folds
 
 ## 2. Fix overfitting in E1
-- [ ] Add augmentation (noise, speed change, mirroring)
-- [ ] Add dropout / stronger weight decay
-- [ ] Choose checkpoint by cross-validated EER, not the 4-person val set
+Results (5-fold, test EER at epoch 20, mean ± std over folds; runs/kf_*/summary.json):
+base 0.046±0.036 · aug (noise+speed) 0.040±0.027 · aug+dropout0.3+wd1e-2 0.058±0.042 · aug+mirror 0.059±0.037.
+- [x] Add augmentation (noise, speed change, mirroring) — noise+speed: better in only 3/5 folds, not significant; mirroring hurts
+- [x] Add dropout / stronger weight decay — hurts (0.058 vs 0.040)
+- [x] Choose checkpoint by validation curve averaged over folds — worse than just using the last epoch (base: epoch 7 → 0.071 vs epoch 20 → 0.046)
+- Finding: the "overfitting" was mostly noise from the 3-speaker val set. Mean test EER by epoch is flat to slightly improving through epoch 20. Use the last epoch; keep light augmentation optional.
 
 ## 3. What is the model learning?
 - [ ] Baseline with time removed (per-window mean/std of joints only)
