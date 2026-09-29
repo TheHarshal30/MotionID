@@ -68,6 +68,7 @@ def run_kfold(
     n_val: int = 3,
     seed: int = 0,
     bootstrap: int = 100,
+    skip_baselines: bool = False,
     **fit_kwargs,
 ) -> dict:
     processed_dir, out_dir = Path(processed_dir), Path(out_dir)
@@ -77,17 +78,17 @@ def run_kfold(
     (out_dir / "folds.json").write_text(json.dumps(folds, indent=2))
 
     baselines = {}
-    emage, dev = load_emage_encoder(emage_root)
-    for method in ("emage", "pose6d_mean"):
-        baselines[method] = embed_manifest_split(
-            processed_dir=processed_dir, split=None, method=method, model=emage, device=dev
-        )
-    del emage
-    stems = baselines["emage"]["stems"]
-    stem_to_row = {str(s): i for i, s in enumerate(stems)}
+    if not skip_baselines:
+        emage, dev = load_emage_encoder(emage_root)
+        for method in ("emage", "pose6d_mean"):
+            baselines[method] = embed_manifest_split(
+                processed_dir=processed_dir, split=None, method=method, model=emage, device=dev
+            )
+        del emage
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    per_fold, rows = [], {"e1": [], "emage": [], "pose6d_mean": []}
+    per_fold, rows = [], {m: [] for m in ("e1", *baselines)}
+    histories = []
     for i, fold in enumerate(folds):
         print(f"=== fold {i + 1}/{k} test={fold['test']} val={fold['val']}", flush=True)
         fold_dir = out_dir / f"fold{i}"
@@ -97,8 +98,10 @@ def run_kfold(
             out_dir=fold_dir,
             seed=seed + i,
             bootstrap=bootstrap,
+            log_index=_subset(everything, fold["test"]),
             **fit_kwargs,
         )
+        histories.append(fit["history"])
         payload = torch.load(fold_dir / "best.pt", map_location=device, weights_only=False)
         model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
         model.load_state_dict(payload["model"])
@@ -120,9 +123,24 @@ def run_kfold(
         )
         (out_dir / "summary.json").write_text(json.dumps({"k": k, "folds": per_fold}, indent=2))
 
+    # Pick one epoch for all folds from the mean *validation* curve (never the test fold), report test there.
+    n_ep = min(len(h) for h in histories)
+    val_curve = np.mean([[h[e]["val_eer"] for e in range(n_ep)] for h in histories], axis=0)
+    best_ep = int(np.argmin(val_curve))
+    at = lambda e: [h[e]["log_eer"] for h in histories]
+    fixed = {"epoch": best_ep + 1, "test_eer": at(best_ep)}
+    last = {"epoch": n_ep, "test_eer": at(n_ep - 1)}
+    for d in (fixed, last):
+        d["mean"], d["std"] = float(np.mean(d["test_eer"])), float(np.std(d["test_eer"], ddof=1))
     summary = {"k": k, "seed": seed, "n_val": n_val, "folds": per_fold,
-               "mean_std": {m: _agg(r) for m, r in rows.items()}}
+               "mean_std": {m: _agg(r) for m, r in rows.items()},
+               "e1_fixed_epoch": fixed, "e1_last_epoch": last,
+               "mean_val_eer_by_epoch": val_curve.tolist(),
+               "mean_test_eer_by_epoch": np.mean([[h[e]["log_eer"] for e in range(n_ep)] for h in histories], axis=0).tolist(),
+               "fit_kwargs": {k_: (v.__dict__ if hasattr(v, "__dict__") else v) for k_, v in fit_kwargs.items()}}
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     for m, a in summary["mean_std"].items():
         print(f"{m}: EER {a['eer']['mean']:.3f} ± {a['eer']['std']:.3f}  AUC {a['auc']['mean']:.3f} ± {a['auc']['std']:.3f}")
+    print(f"e1 fixed epoch {fixed['epoch']} (mean val curve): test EER {fixed['mean']:.3f} ± {fixed['std']:.3f}")
+    print(f"e1 last epoch {last['epoch']}: test EER {last['mean']:.3f} ± {last['std']:.3f}")
     return summary

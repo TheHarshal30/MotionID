@@ -10,7 +10,7 @@ from motionid.skeleton import BODY_JOINT_COUNT
 
 
 class STGCNBlock(nn.Module):
-    def __init__(self, in_channels: int, out_channels: int, adjacency: torch.Tensor, stride: int = 1):
+    def __init__(self, in_channels: int, out_channels: int, adjacency: torch.Tensor, stride: int = 1, dropout: float = 0.1):
         super().__init__()
         n_subset = adjacency.shape[0]
         self.register_buffer("adjacency", adjacency)
@@ -26,7 +26,7 @@ class STGCNBlock(nn.Module):
                 padding=(4, 0),
             ),
             nn.BatchNorm2d(out_channels),
-            nn.Dropout(0.1),
+            nn.Dropout(dropout),
         )
         if in_channels == out_channels and stride == 1:
             self.residual: nn.Module = nn.Identity()
@@ -54,6 +54,7 @@ class IdentityEncoder(nn.Module):
         n_joints: int = BODY_JOINT_COUNT,
         embed_dim: int = 128,
         channels: tuple[int, ...] = (64, 64, 128),
+        dropout: float = 0.1,
     ):
         super().__init__()
         adj = torch.as_tensor(stgcn_adjacency(n_joints), dtype=torch.float32)
@@ -61,7 +62,7 @@ class IdentityEncoder(nn.Module):
         in_c = 3
         for i, out_c in enumerate(channels):
             stride = 2 if i == len(channels) - 1 else 1
-            blocks.append(STGCNBlock(in_c, out_c, adj, stride=stride))
+            blocks.append(STGCNBlock(in_c, out_c, adj, stride=stride, dropout=dropout))
             in_c = out_c
         self.blocks = nn.Sequential(*blocks)
         self.pool_norm = nn.BatchNorm1d(in_c)

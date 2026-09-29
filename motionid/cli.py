@@ -17,6 +17,7 @@ from motionid.beat2 import (
 from motionid.e1 import DEFAULT_RUNS, eval_e1, train_e1
 from motionid.e2 import DEFAULT_EMAGE_ROOT, run_e2
 from motionid.e3 import run_e3
+from motionid.augment import AugmentConfig
 from motionid.kfold import run_kfold
 from motionid.e4 import DEFAULT_GEN_DIR, run_e4
 from motionid.canonicalize import CanonicalizeConfig, canonicalize
@@ -191,6 +192,10 @@ def cmd_kfold(args: argparse.Namespace) -> int:
         seed=args.seed,
         epochs=args.epochs,
         steps_per_epoch=args.steps_per_epoch,
+        skip_baselines=args.skip_baselines,
+        weight_decay=args.weight_decay,
+        dropout=args.dropout,
+        augment=AugmentConfig(noise_std=args.noise, speed_min=args.speed_min, mirror=args.mirror),
     )
     return 0
 
@@ -310,6 +315,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--steps-per-epoch", type=int, default=200)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--skip-baselines", action="store_true", help="only train/eval E1 (baselines already in another run)")
+    p.add_argument("--weight-decay", type=float, default=1e-4)
+    p.add_argument("--dropout", type=float, default=0.1)
+    p.add_argument("--noise", type=float, default=0.0, help="joint jitter std in metres")
+    p.add_argument("--speed-min", type=float, default=1.0, help="<1 enables random temporal stretch")
+    p.add_argument("--mirror", action="store_true", help="random left/right mirroring")
     p.set_defaults(func=cmd_kfold)
 
     p = sub.add_parser("eval-e1", help="identity-disjoint EER/AUC/DET on a split")

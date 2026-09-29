@@ -10,6 +10,7 @@ import numpy as np
 import torch
 
 from motionid.beat2 import DEFAULT_PROCESSED
+from motionid.augment import AugmentConfig, augment_windows
 from motionid.data import SplitIndex, load_split_index, sample_contrastive_batch
 from motionid.encoder import IdentityEncoder, infonce_paired
 from motionid.metrics import VerifyResult, verify_embeddings
@@ -89,7 +90,13 @@ def fit_e1(
     temperature: float = 0.07,
     seed: int = 0,
     bootstrap: int = 100,
+    weight_decay: float = 1e-4,
+    dropout: float = 0.1,
+    augment: AugmentConfig | None = None,
+    log_index: SplitIndex | None = None,
 ) -> dict:
+    """log_index (e.g. the test fold) is only scored and logged each epoch, never used to pick the checkpoint."""
+    augment = augment or AugmentConfig()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     device = _select_device()
@@ -100,8 +107,8 @@ def fit_e1(
     n_speakers = min(n_speakers, len(train_index.pairable_speakers))
     n_joints = train_index.clips[0].joints.shape[2]
 
-    model = IdentityEncoder(n_joints=n_joints, embed_dim=embed_dim).to(device)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    model = IdentityEncoder(n_joints=n_joints, embed_dim=embed_dim, dropout=dropout).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     history: list[dict] = []
     best_eer = 1.0
     best_path = out_dir / "best.pt"
@@ -111,8 +118,8 @@ def fit_e1(
         losses: list[float] = []
         for _ in range(steps_per_epoch):
             batch = sample_contrastive_batch(train_index, n_speakers=n_speakers, rng=rng)
-            x_a = torch.as_tensor(batch["x_a"], device=device)
-            x_b = torch.as_tensor(batch["x_b"], device=device)
+            x_a = torch.as_tensor(augment_windows(batch["x_a"], rng, augment), device=device)
+            x_b = torch.as_tensor(augment_windows(batch["x_b"], rng, augment), device=device)
             z_a = model(x_a)
             z_b = model(x_b)
             loss = infonce_paired(z_a, z_b, temperature=temperature)
@@ -130,6 +137,8 @@ def fit_e1(
             "val_eer_mean": val.eer_mean,
             "val_eer_std": val.eer_std,
         }
+        if log_index is not None:
+            row["log_eer"] = evaluate_split(model, log_index, device, bootstrap=0, seed=seed).eer
         history.append(row)
         print(
             f"epoch {epoch:03d} loss={row['loss']:.4f} val_eer={val.eer:.4f} "
