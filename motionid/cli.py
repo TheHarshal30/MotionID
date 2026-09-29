@@ -1,0 +1,348 @@
+"""CLI: synthesize a morphology-leak check, or canonicalize pose files."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from motionid.beat2 import (
+    DEFAULT_BEAT2_ROOT,
+    DEFAULT_PROCESSED,
+    morphology_probe_beat2,
+    prepare_beat2,
+)
+from motionid.e1 import DEFAULT_RUNS, eval_e1, train_e1
+from motionid.e2 import DEFAULT_EMAGE_ROOT, run_e2
+from motionid.e3 import run_e3
+from motionid.e4 import DEFAULT_GEN_DIR, run_e4
+from motionid.canonicalize import CanonicalizeConfig, canonicalize
+from motionid.io import load_joint_sequence, load_windows, save_windows
+from motionid.pipeline import PipelineConfig, process_clips
+from motionid.probe import ProbeResult, run_bone_length_probe
+from motionid.smplx_fk import DEFAULT_SMPLX_NEUTRAL
+from motionid.synth import synthesize_dataset
+from motionid.windows import WindowConfig
+
+
+def _print_probe(label: str, result: ProbeResult) -> None:
+    auc = f"{result.auc_ovr:.3f}" if result.auc_ovr is not None else "n/a"
+    print(
+        f"{label}: accuracy={result.accuracy:.3f} chance={result.chance:.3f} "
+        f"auc_ovr={auc} n={result.n_samples} ids={result.n_identities}"
+    )
+
+
+def cmd_synth_probe(args: argparse.Namespace) -> int:
+    raw = synthesize_dataset(
+        n_identities=args.identities,
+        n_contents=args.contents,
+        frames=args.frames,
+        seed=args.seed,
+    )
+    before = run_bone_length_probe(raw["joints"], raw["speaker_ids"], seed=args.seed)
+    config = PipelineConfig(
+        canonicalize=CanonicalizeConfig(n_joints=raw["joints"].shape[-2]),
+        windows=WindowConfig(window_frames=min(90, args.frames), stride=45),
+    )
+    joints_c, speakers, contents = process_clips(
+        raw["joints"], raw["speaker_ids"], raw["content_ids"], config
+    )
+    after = run_bone_length_probe(joints_c, speakers, seed=args.seed)
+    if args.out:
+        save_windows(
+            args.out,
+            joints_c,
+            speakers,
+            contents,
+            fps=float(raw["fps"]),
+            extra={"split": np.array("synthetic")},
+        )
+        print(f"wrote {args.out} shape={joints_c.shape}")
+    _print_probe("before canonicalization", before)
+    _print_probe("after  canonicalization", after)
+    ok_before = before.passes_morphology_present()
+    ok_after = after.passes_morphology_removed()
+    print(f"morphology recoverable before: {ok_before}")
+    print(f"morphology stripped after:     {ok_after}")
+    if args.json:
+        Path(args.json).write_text(
+            json.dumps(
+                {
+                    "before": before.__dict__,
+                    "after": after.__dict__,
+                    "pass": ok_before and ok_after,
+                },
+                indent=2,
+            )
+        )
+    return 0 if (ok_before and ok_after) else 1
+
+
+def cmd_canonicalize_file(args: argparse.Namespace) -> int:
+    joints = load_joint_sequence(args.input)
+    posed = canonicalize(joints, CanonicalizeConfig(n_joints=joints.shape[1]))
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.save(out, posed.astype(np.float32))
+    print(f"wrote {out} shape={posed.shape}")
+    return 0
+
+
+def cmd_probe_npz(args: argparse.Namespace) -> int:
+    data = load_windows(args.input)
+    result = run_bone_length_probe(data["joints"], data["speaker_ids"], seed=args.seed)
+    _print_probe(str(args.input), result)
+    return 0
+
+
+def cmd_prepare_beat2(args: argparse.Namespace) -> int:
+    max_clips = args.max_clips if args.max_clips > 0 else None
+    manifest = prepare_beat2(
+        beat2_root=args.beat2,
+        out_dir=args.out,
+        smplx_path=args.smplx,
+        n_joints=args.n_joints,
+        n_val=args.n_val,
+        n_test=args.n_test,
+        seed=args.seed,
+        max_clips=max_clips,
+    )
+    n_windows = sum(int(c["n_windows"]) for c in manifest["clips"])
+    print(f"wrote {args.out} clips={len(manifest['clips'])} windows={n_windows}")
+    print("splits", json.dumps(manifest["splits"]))
+    return 0
+
+
+def cmd_beat2_probe(args: argparse.Namespace) -> int:
+    before, after = morphology_probe_beat2(
+        beat2_root=args.beat2,
+        smplx_path=args.smplx,
+        n_joints=args.n_joints,
+        clips_per_speaker=args.clips_per_speaker,
+        max_windows_per_clip=args.max_windows_per_clip,
+        seed=args.seed,
+    )
+    _print_probe("before canonicalization", before)
+    _print_probe("after  canonicalization", after)
+    ok_before = before.passes_morphology_present()
+    ok_after = after.passes_morphology_removed()
+    print(f"morphology recoverable before: {ok_before}")
+    print(f"morphology stripped after:     {ok_after}")
+    if args.json:
+        Path(args.json).write_text(
+            json.dumps(
+                {
+                    "before": before.__dict__,
+                    "after": after.__dict__,
+                    "pass": ok_before and ok_after,
+                },
+                indent=2,
+            )
+        )
+    return 0 if (ok_before and ok_after) else 1
+
+
+def cmd_train_e1(args: argparse.Namespace) -> int:
+    result = train_e1(
+        processed_dir=args.processed,
+        out_dir=args.out,
+        embed_dim=args.embed_dim,
+        epochs=args.epochs,
+        steps_per_epoch=args.steps_per_epoch,
+        n_speakers=args.n_speakers,
+        lr=args.lr,
+        temperature=args.temperature,
+        seed=args.seed,
+        bootstrap=args.bootstrap,
+    )
+    print(json.dumps({k: result[k] for k in ("best_eer", "out_dir", "device")}, indent=2))
+    return 0
+
+
+def cmd_eval_e1(args: argparse.Namespace) -> int:
+    result = eval_e1(
+        ckpt=args.ckpt,
+        processed_dir=args.processed,
+        split=args.split,
+        bootstrap=args.bootstrap,
+        seed=args.seed,
+    )
+    payload = result.as_dict()
+    print(
+        f"{args.split}: auc={result.auc:.4f} eer={result.eer:.4f} "
+        f"boot={result.eer_mean:.4f}±{result.eer_std:.4f} "
+        f"pos={result.n_positive} neg={result.n_negative}"
+    )
+    if args.json:
+        Path(args.json).write_text(json.dumps(payload, indent=2))
+    return 0
+
+
+def cmd_eval_e2(args: argparse.Namespace) -> int:
+    splits = tuple(s.strip() for s in args.splits.split(",") if s.strip())
+    methods = tuple(m.strip() for m in args.methods.split(",") if m.strip())
+    summary = run_e2(
+        processed_dir=args.processed,
+        out_dir=args.out,
+        emage_root=args.emage_root,
+        splits=splits,
+        methods=methods,
+        bootstrap=args.bootstrap,
+        seed=args.seed,
+    )
+    print(json.dumps({"skipped_models": summary["skipped_models"], "out_dir": args.out}, indent=2))
+    return 0
+
+
+def cmd_eval_e3(args: argparse.Namespace) -> int:
+    summary = run_e3(
+        processed_dir=args.processed,
+        e1_ckpt=args.e1_ckpt,
+        e2_dir=args.e2_dir,
+        out_dir=args.out,
+        n_trials=args.trials,
+        n_enrol=args.enrol,
+        seed=args.seed,
+    )
+    print(json.dumps({"out_dir": args.out, "methods": list(summary["methods"].keys())}, indent=2))
+    return 0
+
+
+def cmd_eval_e4(args: argparse.Namespace) -> int:
+    summary = run_e4(
+        processed_dir=args.processed,
+        gen_dir=args.gen_dir,
+        e1_ckpt=args.e1_ckpt,
+        out_dir=args.out,
+        split=args.split,
+        bootstrap=args.bootstrap,
+        seed=args.seed,
+    )
+    print(json.dumps({"out_dir": args.out, "domain": summary["domain_probe"]}, indent=2))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="motionid")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("synth-probe", help="synthetic identities: bone-length probe before vs after")
+    p.add_argument("--identities", type=int, default=8)
+    p.add_argument("--contents", type=int, default=6)
+    p.add_argument("--frames", type=int, default=180)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--out", type=str, default="")
+    p.add_argument("--json", type=str, default="")
+    p.set_defaults(func=cmd_synth_probe)
+
+    p = sub.add_parser("canonicalize", help="canonicalize a single (T,J,3) .npy/.npz clip")
+    p.add_argument("input")
+    p.add_argument("output")
+    p.set_defaults(func=cmd_canonicalize_file)
+
+    p = sub.add_parser("probe", help="run bone-length identity probe on a windows npz")
+    p.add_argument("input")
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_probe_npz)
+
+    p = sub.add_parser(
+        "prepare-beat2",
+        help="BEAT2 → speaker-disjoint canonical windows + clip pairs",
+    )
+    p.add_argument("--beat2", type=str, default=str(DEFAULT_BEAT2_ROOT))
+    p.add_argument("--out", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--smplx", type=str, default=str(DEFAULT_SMPLX_NEUTRAL))
+    p.add_argument("--n-joints", type=int, default=22)
+    p.add_argument("--n-val", type=int, default=4)
+    p.add_argument("--n-test", type=int, default=4)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--max-clips", type=int, default=0, help="debug cap; 0 = all clips")
+    p.set_defaults(func=cmd_prepare_beat2)
+
+    p = sub.add_parser(
+        "beat2-probe",
+        help="bone-length identity probe on real BEAT2 before vs after canonicalize",
+    )
+    p.add_argument("--beat2", type=str, default=str(DEFAULT_BEAT2_ROOT))
+    p.add_argument("--smplx", type=str, default=str(DEFAULT_SMPLX_NEUTRAL))
+    p.add_argument("--n-joints", type=int, default=22)
+    p.add_argument("--clips-per-speaker", type=int, default=6)
+    p.add_argument("--max-windows-per-clip", type=int, default=8)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--json", type=str, default="")
+    p.set_defaults(func=cmd_beat2_probe)
+
+    p = sub.add_parser("train-e1", help="train ST-GCN identity encoder (InfoNCE, speaker-disjoint val)")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e1"))
+    p.add_argument("--embed-dim", type=int, default=128)
+    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--steps-per-epoch", type=int, default=200)
+    p.add_argument("--n-speakers", type=int, default=16)
+    p.add_argument("--lr", type=float, default=3e-4)
+    p.add_argument("--temperature", type=float, default=0.07)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--bootstrap", type=int, default=100)
+    p.set_defaults(func=cmd_train_e1)
+
+    p = sub.add_parser("eval-e1", help="identity-disjoint EER/AUC/DET on a split")
+    p.add_argument("ckpt")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--split", type=str, default="test")
+    p.add_argument("--bootstrap", type=int, default=200)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--json", type=str, default="")
+    p.set_defaults(func=cmd_eval_e1)
+
+    p = sub.add_parser(
+        "eval-e2",
+        help="frozen EMAGE FGD (+ pose6d mean) as identity verifiers",
+    )
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e2"))
+    p.add_argument("--emage-root", type=str, default=str(DEFAULT_EMAGE_ROOT))
+    p.add_argument("--splits", type=str, default="val,test")
+    p.add_argument("--methods", type=str, default="emage,pose6d_mean")
+    p.add_argument("--bootstrap", type=int, default=200)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_eval_e2)
+
+    p = sub.add_parser(
+        "eval-e3",
+        help="enrol 1 clip per person, identify among N (rank-1 vs chance 1/N)",
+    )
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--e1-ckpt", type=str, default=str(DEFAULT_RUNS / "e1" / "best.pt"))
+    p.add_argument("--e2-dir", type=str, default=str(DEFAULT_RUNS / "e2"))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e3"))
+    p.add_argument("--trials", type=int, default=200)
+    p.add_argument("--enrol", type=int, default=1)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_eval_e3)
+
+    p = sub.add_parser(
+        "eval-e4",
+        help="frozen E1 on real vs generated motion + real/fake domain probe",
+    )
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--gen-dir", type=str, default=str(DEFAULT_GEN_DIR / "npz"))
+    p.add_argument("--e1-ckpt", type=str, default=str(DEFAULT_RUNS / "e1" / "best.pt"))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e4"))
+    p.add_argument("--split", type=str, default="test")
+    p.add_argument("--bootstrap", type=int, default=200)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_eval_e4)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

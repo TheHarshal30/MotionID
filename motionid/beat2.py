@@ -1,0 +1,324 @@
+"""BEAT2 English v2.0.0: inventory, identity-disjoint splits, clip processing."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+import numpy as np
+
+from motionid.canonicalize import CanonicalizeConfig, canonicalize
+from motionid.io import save_windows
+from motionid.pipeline import PipelineConfig
+from motionid.smplx_fk import DEFAULT_SMPLX_NEUTRAL, SmplxNeutral, load_smplx_neutral
+from motionid.pairs import pairs_from_manifest_split, save_pairs
+from motionid.probe import ProbeResult, run_bone_length_probe
+from motionid.windows import motion_energy, window_sequence
+
+DEFAULT_BEAT2_ROOT = Path(os.environ.get("MOTIONID_BEAT2_ROOT", "/mnt/disk1/sai/BEAT2/beat_english_v2.0.0"))
+DEFAULT_PROCESSED = Path(os.environ.get("MOTIONID_PROCESSED", "/mnt/disk1/vaishnavi/motionid/processed"))
+MOTION_SUBDIR = "smplxflame_30"
+STEM_RE = re.compile(r"^(?P<sid>\d+)_(?P<name>[A-Za-z]+)_")
+
+
+@dataclass(frozen=True)
+class ClipRef:
+    path: str
+    stem: str
+    speaker_id: int
+    speaker_name: str
+
+    @property
+    def path_obj(self) -> Path:
+        return Path(self.path)
+
+
+def parse_beat2_stem(stem: str) -> tuple[int, str]:
+    match = STEM_RE.match(stem)
+    if not match:
+        raise ValueError(f"cannot parse BEAT2 stem {stem!r}")
+    return int(match.group("sid")), match.group("name")
+
+
+def list_clips(beat2_root: str | Path | None = None) -> list[ClipRef]:
+    root = Path(beat2_root) if beat2_root is not None else DEFAULT_BEAT2_ROOT
+    motion_dir = root / MOTION_SUBDIR
+    if not motion_dir.is_dir():
+        raise FileNotFoundError(f"BEAT2 motion dir missing: {motion_dir}")
+    clips: list[ClipRef] = []
+    for path in sorted(motion_dir.glob("*.npz")):
+        speaker_id, name = parse_beat2_stem(path.stem)
+        clips.append(
+            ClipRef(
+                path=str(path),
+                stem=path.stem,
+                speaker_id=speaker_id,
+                speaker_name=name,
+            )
+        )
+    if not clips:
+        raise FileNotFoundError(f"no .npz clips in {motion_dir}")
+    return clips
+
+
+def speaker_disjoint_split(
+    speaker_ids: list[int] | np.ndarray,
+    *,
+    n_val: int = 4,
+    n_test: int = 4,
+    seed: int = 0,
+) -> dict[str, list[int]]:
+    """Partition unique speaker ids. Official train_test_split.csv is clip-based — do not use it."""
+    unique = np.unique(np.asarray(speaker_ids, dtype=np.int32))
+    if n_val + n_test >= len(unique):
+        raise ValueError(
+            f"need more speakers than n_val+n_test ({n_val}+{n_test}), got {len(unique)}"
+        )
+    rng = np.random.default_rng(seed)
+    order = unique.copy()
+    rng.shuffle(order)
+    test = [int(x) for x in order[:n_test]]
+    val = [int(x) for x in order[n_test : n_test + n_val]]
+    train = [int(x) for x in order[n_test + n_val :]]
+    train, val, test = sorted(train), sorted(val), sorted(test)
+    overlap = set(train) & set(val) | set(train) & set(test) | set(val) & set(test)
+    if overlap:
+        raise RuntimeError(f"split leaked speakers {overlap}")
+    return {"train": train, "val": val, "test": test}
+
+
+def assign_split(speaker_id: int, splits: dict[str, list[int]]) -> str:
+    for name, ids in splits.items():
+        if int(speaker_id) in ids:
+            return name
+    raise KeyError(f"speaker {speaker_id} not in splits")
+
+
+def load_beat2_npz(path: str | Path) -> dict[str, np.ndarray]:
+    with np.load(path, allow_pickle=False) as data:
+        poses = np.asarray(data["poses"], dtype=np.float64)
+        trans = np.asarray(data["trans"], dtype=np.float64)
+        betas = np.asarray(data["betas"], dtype=np.float64)
+        fps = float(np.asarray(data["mocap_frame_rate"])) if "mocap_frame_rate" in data.files else 30.0
+    if poses.ndim != 2 or poses.shape[1] != 165:
+        raise ValueError(f"{path}: expected poses (T, 165), got {poses.shape}")
+    if trans.shape[0] != poses.shape[0]:
+        raise ValueError(f"{path}: trans {trans.shape} vs poses {poses.shape}")
+    return {"poses": poses, "trans": trans, "betas": betas, "fps": fps}
+
+
+def fk_clip(
+    path: str | Path,
+    model: SmplxNeutral,
+    *,
+    n_joints: int = 22,
+) -> tuple[np.ndarray, float]:
+    packed = load_beat2_npz(path)
+    joints = model.joints(packed["poses"], packed["trans"], packed["betas"], n_joints=n_joints)
+    return joints, packed["fps"]
+
+
+def windows_from_joints(
+    joints: np.ndarray,
+    *,
+    canonicalize_joints: bool,
+    pipeline: PipelineConfig,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return (N, W, J, 3) windows and frame starts. Energy gate uses the posed sequence."""
+    posed = canonicalize(joints, pipeline.canonicalize) if canonicalize_joints else np.asarray(
+        joints, dtype=np.float64
+    )
+    cfg = pipeline.windows
+    t_count = posed.shape[0]
+    w = cfg.window_frames
+    if t_count < w:
+        empty = np.zeros((0, w) + posed.shape[1:], dtype=np.float64)
+        return empty, np.zeros((0,), dtype=np.int32)
+    starts: list[int] = []
+    kept: list[np.ndarray] = []
+    for start in range(0, t_count - w + 1, cfg.stride):
+        clip = posed[start : start + w]
+        if motion_energy(clip) >= cfg.min_energy:
+            kept.append(clip)
+            starts.append(start)
+    if not kept:
+        empty = np.zeros((0, w) + posed.shape[1:], dtype=np.float64)
+        return empty, np.zeros((0,), dtype=np.int32)
+    return np.stack(kept, axis=0), np.asarray(starts, dtype=np.int32)
+
+
+def aligned_raw_and_canonical_windows(
+    joints: np.ndarray,
+    pipeline: PipelineConfig,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Same frame ranges for raw (morphology present) and canonical windows."""
+    canonical, starts = windows_from_joints(joints, canonicalize_joints=True, pipeline=pipeline)
+    if starts.size == 0:
+        w = pipeline.windows.window_frames
+        empty = np.zeros((0, w) + joints.shape[1:], dtype=np.float64)
+        return empty, empty
+    w = pipeline.windows.window_frames
+    raw = np.stack([joints[s : s + w] for s in starts], axis=0)
+    return raw, canonical
+
+
+def process_clip_to_canonical_windows(
+    path: str | Path,
+    model: SmplxNeutral,
+    pipeline: PipelineConfig,
+) -> tuple[np.ndarray, np.ndarray, float]:
+    joints, fps = fk_clip(path, model, n_joints=pipeline.canonicalize.n_joints)
+    windows = window_sequence(canonicalize(joints, pipeline.canonicalize), pipeline.windows)
+    return windows, joints, fps
+
+
+def write_manifest(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2))
+
+
+def prepare_beat2(
+    *,
+    beat2_root: str | Path = DEFAULT_BEAT2_ROOT,
+    out_dir: str | Path = DEFAULT_PROCESSED,
+    smplx_path: str | Path = DEFAULT_SMPLX_NEUTRAL,
+    n_joints: int = 22,
+    n_val: int = 4,
+    n_test: int = 4,
+    seed: int = 0,
+    max_clips: int | None = None,
+    pipeline: PipelineConfig | None = None,
+) -> dict:
+    pipeline = pipeline or PipelineConfig(canonicalize=CanonicalizeConfig(n_joints=n_joints))
+    if pipeline.canonicalize.n_joints != n_joints:
+        pipeline = PipelineConfig(
+            canonicalize=CanonicalizeConfig(n_joints=n_joints),
+            windows=pipeline.windows,
+        )
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    model = load_smplx_neutral(smplx_path)
+    clips = list_clips(beat2_root)
+    if max_clips is not None:
+        clips = clips[: int(max_clips)]
+    speakers = [c.speaker_id for c in clips]
+    splits = speaker_disjoint_split(speakers, n_val=n_val, n_test=n_test, seed=seed)
+
+    records: list[dict] = []
+    content_id = 0
+    for i, clip in enumerate(clips):
+        split = assign_split(clip.speaker_id, splits)
+        windows, joints, fps = process_clip_to_canonical_windows(clip.path, model, pipeline)
+        rel = Path("windows") / split / f"{clip.stem}.npz"
+        dest = out_dir / rel
+        save_windows(
+            dest,
+            windows,
+            np.full((windows.shape[0],), clip.speaker_id, dtype=np.int32),
+            np.full((windows.shape[0],), content_id, dtype=np.int32),
+            fps=fps,
+            extra={"stem": np.array(clip.stem)},
+        )
+        records.append(
+            {
+                **asdict(clip),
+                "split": split,
+                "content_id": content_id,
+                "n_frames": int(joints.shape[0]),
+                "n_windows": int(windows.shape[0]),
+                "relpath": str(rel),
+                "fps": fps,
+            }
+        )
+        content_id += 1
+        if (i + 1) % 50 == 0 or i + 1 == len(clips):
+            print(f"prepared {i + 1}/{len(clips)} clips")
+
+    manifest = {
+        "beat2_root": str(Path(beat2_root)),
+        "smplx": str(Path(smplx_path)),
+        "n_joints": n_joints,
+        "window_frames": pipeline.windows.window_frames,
+        "stride": pipeline.windows.stride,
+        "min_energy": pipeline.windows.min_energy,
+        "splits": splits,
+        "clips": records,
+    }
+    write_manifest(out_dir / "manifest.json", manifest)
+    write_manifest(out_dir / "splits.json", splits)
+    pair_dir = out_dir / "pairs"
+    for split_name in ("train", "val", "test"):
+        packed = pairs_from_manifest_split(records, split_name, seed=seed)
+        save_pairs(pair_dir / f"{split_name}.npz", packed)
+        n_pos = int((packed["label"] == 1).sum())
+        n_neg = int((packed["label"] == 0).sum())
+        print(f"pairs {split_name}: pos={n_pos} neg={n_neg}")
+    return manifest
+
+
+def _subsample_clips_per_speaker(
+    clips: list[ClipRef],
+    *,
+    clips_per_speaker: int,
+    seed: int,
+) -> list[ClipRef]:
+    rng = np.random.default_rng(seed)
+    by_spk: dict[int, list[ClipRef]] = {}
+    for clip in clips:
+        by_spk.setdefault(clip.speaker_id, []).append(clip)
+    picked: list[ClipRef] = []
+    for spk in sorted(by_spk):
+        group = by_spk[spk]
+        if len(group) <= clips_per_speaker:
+            picked.extend(group)
+        else:
+            idx = rng.choice(len(group), size=clips_per_speaker, replace=False)
+            picked.extend(group[int(i)] for i in idx)
+    return picked
+
+
+def morphology_probe_beat2(
+    *,
+    beat2_root: str | Path = DEFAULT_BEAT2_ROOT,
+    smplx_path: str | Path = DEFAULT_SMPLX_NEUTRAL,
+    n_joints: int = 22,
+    clips_per_speaker: int = 6,
+    max_windows_per_clip: int = 8,
+    seed: int = 0,
+    pipeline: PipelineConfig | None = None,
+) -> tuple[ProbeResult, ProbeResult]:
+    """Bone-length identity probe on real BEAT2: high before canonicalize, ~chance after."""
+    pipeline = pipeline or PipelineConfig(canonicalize=CanonicalizeConfig(n_joints=n_joints))
+    model = load_smplx_neutral(smplx_path)
+    clips = _subsample_clips_per_speaker(
+        list_clips(beat2_root), clips_per_speaker=clips_per_speaker, seed=seed
+    )
+    raw_list: list[np.ndarray] = []
+    canon_list: list[np.ndarray] = []
+    speakers: list[int] = []
+    rng = np.random.default_rng(seed)
+    for i, clip in enumerate(clips):
+        joints, _fps = fk_clip(clip.path, model, n_joints=n_joints)
+        raw_w, canon_w = aligned_raw_and_canonical_windows(joints, pipeline)
+        if raw_w.shape[0] == 0:
+            continue
+        if raw_w.shape[0] > max_windows_per_clip:
+            pick = rng.choice(raw_w.shape[0], size=max_windows_per_clip, replace=False)
+            raw_w = raw_w[pick]
+            canon_w = canon_w[pick]
+        raw_list.append(raw_w)
+        canon_list.append(canon_w)
+        speakers.extend([clip.speaker_id] * raw_w.shape[0])
+        if (i + 1) % 20 == 0 or i + 1 == len(clips):
+            print(f"probe fk {i + 1}/{len(clips)}")
+    if not raw_list:
+        raise RuntimeError("no windows survived the energy gate")
+    raw = np.concatenate(raw_list, axis=0)
+    canon = np.concatenate(canon_list, axis=0)
+    y = np.asarray(speakers, dtype=np.int32)
+    before = run_bone_length_probe(raw, y, n_joints=n_joints, seed=seed)
+    after = run_bone_length_probe(canon, y, n_joints=n_joints, seed=seed)
+    return before, after

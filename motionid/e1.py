@@ -1,0 +1,160 @@
+"""Experiment E1: train/eval an ST-GCN identity verifier on canonical BEAT2 windows."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from motionid.beat2 import DEFAULT_PROCESSED
+from motionid.data import SplitIndex, load_split_index, sample_contrastive_batch
+from motionid.encoder import IdentityEncoder, infonce_paired
+from motionid.metrics import VerifyResult, verify_embeddings
+
+DEFAULT_RUNS = Path(os.environ.get("MOTIONID_RUNS", "/mnt/disk1/vaishnavi/motionid/runs"))
+
+
+@torch.no_grad()
+def embed_split(model: IdentityEncoder, index: SplitIndex, device: torch.device, batch_size: int = 64) -> dict[str, np.ndarray]:
+    model.eval()
+    clip_embs: list[np.ndarray] = []
+    speakers: list[int] = []
+    contents: list[int] = []
+    for clip in index.clips:
+        joints = clip.joints
+        parts: list[torch.Tensor] = []
+        for start in range(0, joints.shape[0], batch_size):
+            chunk = torch.as_tensor(joints[start : start + batch_size], device=device)
+            parts.append(model(chunk).cpu())
+        mean = torch.cat(parts, dim=0).mean(dim=0)
+        mean = torch.nn.functional.normalize(mean, dim=0)
+        clip_embs.append(mean.numpy())
+        speakers.append(clip.speaker_id)
+        contents.append(clip.content_id)
+    return {
+        "embeddings": np.stack(clip_embs, axis=0),
+        "speaker_ids": np.asarray(speakers, dtype=np.int32),
+        "content_ids": np.asarray(contents, dtype=np.int32),
+    }
+
+
+def evaluate_split(
+    model: IdentityEncoder,
+    index: SplitIndex,
+    device: torch.device,
+    *,
+    bootstrap: int = 200,
+    seed: int = 0,
+) -> VerifyResult:
+    packed = embed_split(model, index, device)
+    return verify_embeddings(
+        packed["embeddings"],
+        packed["speaker_ids"],
+        packed["content_ids"],
+        bootstrap=bootstrap,
+        seed=seed,
+    )
+
+
+def _select_device() -> torch.device:
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    return torch.device("cpu")
+
+
+def train_e1(
+    *,
+    processed_dir: str | Path = DEFAULT_PROCESSED,
+    out_dir: str | Path = DEFAULT_RUNS / "e1",
+    embed_dim: int = 128,
+    epochs: int = 20,
+    steps_per_epoch: int = 200,
+    n_speakers: int = 16,
+    lr: float = 3e-4,
+    temperature: float = 0.07,
+    seed: int = 0,
+    bootstrap: int = 100,
+) -> dict:
+    processed_dir = Path(processed_dir)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    device = _select_device()
+    rng = np.random.default_rng(seed)
+    torch.manual_seed(seed)
+
+    train_index = load_split_index(processed_dir, "train")
+    val_index = load_split_index(processed_dir, "val")
+    print(f"loaded train clips={len(train_index.clips)} val clips={len(val_index.clips)} device={device}", flush=True)
+    n_speakers = min(n_speakers, len(train_index.pairable_speakers))
+    n_joints = train_index.clips[0].joints.shape[2]
+
+    model = IdentityEncoder(n_joints=n_joints, embed_dim=embed_dim).to(device)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    history: list[dict] = []
+    best_eer = 1.0
+    best_path = out_dir / "best.pt"
+
+    for epoch in range(1, epochs + 1):
+        model.train()
+        losses: list[float] = []
+        for _ in range(steps_per_epoch):
+            batch = sample_contrastive_batch(train_index, n_speakers=n_speakers, rng=rng)
+            x_a = torch.as_tensor(batch["x_a"], device=device)
+            x_b = torch.as_tensor(batch["x_b"], device=device)
+            z_a = model(x_a)
+            z_b = model(x_b)
+            loss = infonce_paired(z_a, z_b, temperature=temperature)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+            losses.append(float(loss.item()))
+        val = evaluate_split(model, val_index, device, bootstrap=bootstrap, seed=seed)
+        row = {
+            "epoch": epoch,
+            "loss": float(np.mean(losses)),
+            "val_eer": val.eer,
+            "val_auc": val.auc,
+            "val_eer_mean": val.eer_mean,
+            "val_eer_std": val.eer_std,
+        }
+        history.append(row)
+        print(
+            f"epoch {epoch:03d} loss={row['loss']:.4f} val_eer={val.eer:.4f} "
+            f"val_auc={val.auc:.4f} boot_eer={val.eer_mean:.4f}±{val.eer_std:.4f}",
+            flush=True,
+        )
+        ckpt = {
+            "epoch": epoch,
+            "model": model.state_dict(),
+            "embed_dim": embed_dim,
+            "n_joints": n_joints,
+            "val": val.as_dict(),
+        }
+        torch.save(ckpt, out_dir / "last.pt")
+        if val.eer < best_eer:
+            best_eer = val.eer
+            torch.save(ckpt, best_path)
+
+    (out_dir / "history.json").write_text(json.dumps(history, indent=2))
+    return {"best_eer": best_eer, "out_dir": str(out_dir), "history": history, "device": str(device)}
+
+
+def eval_e1(
+    *,
+    ckpt: str | Path,
+    processed_dir: str | Path = DEFAULT_PROCESSED,
+    split: str = "test",
+    bootstrap: int = 200,
+    seed: int = 0,
+) -> VerifyResult:
+    device = _select_device()
+    payload = torch.load(ckpt, map_location=device, weights_only=False)
+    model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
+    model.load_state_dict(payload["model"])
+    model.to(device)
+    index = load_split_index(processed_dir, split)
+    return evaluate_split(model, index, device, bootstrap=bootstrap, seed=seed)
