@@ -17,6 +17,7 @@ from motionid.beat2 import (
 from motionid.e1 import DEFAULT_RUNS, eval_e1, train_e1
 from motionid.e2 import DEFAULT_EMAGE_ROOT, run_e2
 from motionid.e3 import run_e3
+from motionid.kfold import run_kfold
 from motionid.e4 import DEFAULT_GEN_DIR, run_e4
 from motionid.canonicalize import CanonicalizeConfig, canonicalize
 from motionid.io import load_joint_sequence, load_windows, save_windows
@@ -181,6 +182,19 @@ def cmd_eval_e1(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_kfold(args: argparse.Namespace) -> int:
+    run_kfold(
+        processed_dir=args.processed,
+        out_dir=args.out,
+        k=args.k,
+        n_val=args.n_val,
+        seed=args.seed,
+        epochs=args.epochs,
+        steps_per_epoch=args.steps_per_epoch,
+    )
+    return 0
+
+
 def cmd_eval_e2(args: argparse.Namespace) -> int:
     splits = tuple(s.strip() for s in args.splits.split(",") if s.strip())
     methods = tuple(m.strip() for m in args.methods.split(",") if m.strip())
@@ -287,6 +301,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--bootstrap", type=int, default=100)
     p.set_defaults(func=cmd_train_e1)
+
+    p = sub.add_parser("kfold", help="speaker-disjoint k-fold: E1 vs EMAGE vs mean-pose on all speakers")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "kfold"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--steps-per-epoch", type=int, default=200)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_kfold)
 
     p = sub.add_parser("eval-e1", help="identity-disjoint EER/AUC/DET on a split")
     p.add_argument("ckpt")

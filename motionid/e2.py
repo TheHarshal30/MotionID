@@ -88,14 +88,14 @@ def pose6d_mean_embed(poses: np.ndarray) -> np.ndarray:
 def embed_manifest_split(
     *,
     processed_dir: str | Path,
-    split: str,
+    split: str | None,
     method: str,
     model=None,
     device: torch.device | None = None,
 ) -> dict[str, np.ndarray]:
     processed_dir = Path(processed_dir)
     manifest = json.loads((processed_dir / "manifest.json").read_text())
-    recs = [c for c in manifest["clips"] if c["split"] == split]
+    recs = [c for c in manifest["clips"] if split is None or c["split"] == split]
     if not recs:
         raise ValueError(f"no clips in split {split}")
     embs: list[np.ndarray] = []

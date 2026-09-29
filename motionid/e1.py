@@ -69,6 +69,18 @@ def train_e1(
     *,
     processed_dir: str | Path = DEFAULT_PROCESSED,
     out_dir: str | Path = DEFAULT_RUNS / "e1",
+    **kwargs,
+) -> dict:
+    train_index = load_split_index(Path(processed_dir), "train")
+    val_index = load_split_index(Path(processed_dir), "val")
+    return fit_e1(train_index, val_index, out_dir=out_dir, **kwargs)
+
+
+def fit_e1(
+    train_index: SplitIndex,
+    val_index: SplitIndex,
+    *,
+    out_dir: str | Path,
     embed_dim: int = 128,
     epochs: int = 20,
     steps_per_epoch: int = 200,
@@ -78,16 +90,13 @@ def train_e1(
     seed: int = 0,
     bootstrap: int = 100,
 ) -> dict:
-    processed_dir = Path(processed_dir)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     device = _select_device()
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
 
-    train_index = load_split_index(processed_dir, "train")
-    val_index = load_split_index(processed_dir, "val")
-    print(f"loaded train clips={len(train_index.clips)} val clips={len(val_index.clips)} device={device}", flush=True)
+    print(f"train clips={len(train_index.clips)} val clips={len(val_index.clips)} device={device}", flush=True)
     n_speakers = min(n_speakers, len(train_index.pairable_speakers))
     n_joints = train_index.clips[0].joints.shape[2]
 
