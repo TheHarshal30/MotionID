@@ -3,9 +3,9 @@
 Work top to bottom. Tick each item when done and note the result.
 
 ## 0. Housekeeping
-- [ ] `git init`, first commit (code + docs, no data)
-- [ ] Update README (E1–E4 are done, not "next")
-- [ ] Make data/run paths configurable (env var or CLI flag) instead of hardcoded `/mnt/disk1/vaishnavi/...`
+- [x] `git init`, first commit (code + docs, no data)
+- [x] Update README (E1–E4 are done, not "next")
+- [x] Make data/run paths configurable (MOTIONID_BEAT2_ROOT, MOTIONID_PROCESSED, MOTIONID_RUNS; SMPL-X and EMAGE paths still hardcoded)
 
 ## 1. Reliable numbers (k-fold, speaker-disjoint)
 - [ ] Build K speaker-disjoint folds over all 25 speakers (e.g. 5 folds of 5)
