@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+data/raw/
+data/processed/
+data/synthetic/
+*.npz
+!tests/fixtures/*.npz
+.DS_Store
+.python-version
