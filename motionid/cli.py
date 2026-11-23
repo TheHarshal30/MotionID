@@ -208,6 +208,7 @@ def cmd_kfold(args: argparse.Namespace) -> int:
         input_mode=args.input_mode,
         checkpoint=args.checkpoint,
         train_seed=args.train_seed,
+        arch=args.arch,
     )
     return 0
 
@@ -396,6 +397,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--checkpoint", type=str, default="last", choices=("last", "best"),
                    help="which per-fold checkpoint to evaluate (last epoch is the official choice)")
     p.add_argument("--train-seed", type=int, default=0, help="replicate index: changes training randomness, not the folds")
+    p.add_argument("--arch", type=str, default="stgcn", choices=("stgcn", "stats", "pdnet"),
+                   help="stgcn = E1; stats = posture-only MLP on window mean/std; pdnet = posture MLP + ST-GCN movement residual")
     p.add_argument("--input-mode", type=str, default="full", choices=INPUT_MODES,
                    help="step 3 ablation: shuffle = permute frames per window, static = mean pose only")
     p.set_defaults(func=cmd_kfold)

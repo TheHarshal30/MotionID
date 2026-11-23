@@ -164,7 +164,7 @@ def reeval_kfold(*, processed_dir, kfold_dir, checkpoint: str = "best", k: int =
     import torch
 
     from motionid.e1 import _select_device, embed_split
-    from motionid.encoder import IdentityEncoder
+    from motionid.encoder import load_encoder_from_payload, IdentityEncoder
     from motionid.kfold import _load_all, _subset, speaker_kfold
     from motionid.metrics import verify_embeddings
 
@@ -175,8 +175,7 @@ def reeval_kfold(*, processed_dir, kfold_dir, checkpoint: str = "best", k: int =
     rows = []
     for i, fold in enumerate(folds):
         payload = torch.load(kfold_dir / f"fold{i}" / f"{checkpoint}.pt", map_location=device, weights_only=False)
-        model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
-        model.load_state_dict(payload["model"])
+        model = load_encoder_from_payload(payload)
         model.to(device).eval()
         mode = str(payload.get("input_mode", "full"))
         packed = embed_split(model, _subset(everything, fold["test"]), device, input_mode=mode, seed=seed)

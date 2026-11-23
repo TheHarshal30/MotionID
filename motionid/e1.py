@@ -13,7 +13,7 @@ from motionid.beat2 import DEFAULT_PROCESSED
 from motionid.ablate import apply_input_mode
 from motionid.augment import AugmentConfig, augment_windows
 from motionid.data import SplitIndex, load_split_index, sample_contrastive_batch
-from motionid.encoder import IdentityEncoder, infonce_paired
+from motionid.encoder import build_encoder, load_encoder_from_payload, IdentityEncoder, infonce_paired
 from motionid.metrics import VerifyResult, verify_embeddings
 
 DEFAULT_RUNS = Path(os.environ.get("MOTIONID_RUNS", "/mnt/disk1/vaishnavi/motionid/runs"))
@@ -108,6 +108,7 @@ def fit_e1(
     augment: AugmentConfig | None = None,
     log_index: SplitIndex | None = None,
     input_mode: str = "full",
+    arch: str = "stgcn",
 ) -> dict:
     """log_index (e.g. the test fold) is only scored and logged each epoch, never used to pick the checkpoint."""
     augment = augment or AugmentConfig()
@@ -121,7 +122,7 @@ def fit_e1(
     n_speakers = min(n_speakers, len(train_index.pairable_speakers))
     n_joints = train_index.clips[0].joints.shape[2]
 
-    model = IdentityEncoder(n_joints=n_joints, embed_dim=embed_dim, dropout=dropout).to(device)
+    model = build_encoder(arch, n_joints=n_joints, embed_dim=embed_dim, dropout=dropout).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     history: list[dict] = []
     best_eer = 1.0
@@ -167,6 +168,7 @@ def fit_e1(
             "embed_dim": embed_dim,
             "n_joints": n_joints,
             "input_mode": input_mode,
+            "arch": arch,
             "val": val.as_dict(),
         }
         torch.save(ckpt, out_dir / "last.pt")
@@ -188,8 +190,7 @@ def eval_e1(
 ) -> VerifyResult:
     device = _select_device()
     payload = torch.load(ckpt, map_location=device, weights_only=False)
-    model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
-    model.load_state_dict(payload["model"])
+    model = load_encoder_from_payload(payload)
     model.to(device)
     index = load_split_index(processed_dir, split)
     mode = str(payload.get("input_mode", "full"))

@@ -89,3 +89,73 @@ def infonce_paired(z_a: torch.Tensor, z_b: torch.Tensor, temperature: float = 0.
     loss_ab = torch.nn.functional.cross_entropy(logits, target)
     loss_ba = torch.nn.functional.cross_entropy(logits.T, target)
     return 0.5 * (loss_ab + loss_ba)
+
+
+# --------------------------------------------------------------------------- round 2 architectures
+
+class StatsMLP(nn.Module):
+    """Posture branch: per-joint mean and std over the window -> MLP. No temporal order is seen."""
+
+    def __init__(self, n_joints: int, out_dim: int = 128, hidden: int = 512, dropout: float = 0.1):
+        super().__init__()
+        d = 2 * n_joints * 3
+        self.norm = nn.BatchNorm1d(d)
+        self.mlp = nn.Sequential(
+            nn.Linear(d, hidden), nn.ReLU(), nn.Dropout(dropout),
+            nn.Linear(hidden, hidden // 2), nn.ReLU(), nn.Dropout(dropout),
+            nn.Linear(hidden // 2, out_dim),
+        )
+
+    def forward(self, joints: torch.Tensor) -> torch.Tensor:
+        n = joints.shape[0]
+        feats = torch.cat([joints.mean(dim=1).reshape(n, -1), joints.std(dim=1).reshape(n, -1)], dim=1)
+        return self.mlp(self.norm(feats))
+
+
+class StatsEncoder(nn.Module):
+    """arch='stats': posture-only learned encoder (InfoNCE), L2-normalized output."""
+
+    def __init__(self, n_joints: int = BODY_JOINT_COUNT, embed_dim: int = 128, dropout: float = 0.1):
+        super().__init__()
+        self.posture = StatsMLP(n_joints, embed_dim, dropout=dropout)
+        self.embed_dim, self.n_joints = embed_dim, n_joints
+
+    def forward(self, joints: torch.Tensor) -> torch.Tensor:
+        return torch.nn.functional.normalize(self.posture(joints), dim=-1)
+
+
+class PostureDynamicsEncoder(nn.Module):
+    """arch='pdnet': explicit posture branch (window mean/std MLP) + movement residual branch
+    (ST-GCN on the window with its mean pose subtracted), concatenated and linearly fused."""
+
+    def __init__(self, n_joints: int = BODY_JOINT_COUNT, embed_dim: int = 128, dropout: float = 0.1):
+        super().__init__()
+        self.posture = StatsMLP(n_joints, 128, dropout=dropout)
+        self.dynamics = IdentityEncoder(n_joints=n_joints, embed_dim=128, dropout=dropout)
+        self.fuse = nn.Linear(256, embed_dim)
+        self.embed_dim, self.n_joints = embed_dim, n_joints
+
+    def forward(self, joints: torch.Tensor) -> torch.Tensor:
+        p = torch.nn.functional.normalize(self.posture(joints), dim=-1)
+        d = self.dynamics(joints - joints.mean(dim=1, keepdim=True))
+        return torch.nn.functional.normalize(self.fuse(torch.cat([p, d], dim=-1)), dim=-1)
+
+
+ARCHS = ("stgcn", "stats", "pdnet")
+
+
+def build_encoder(arch: str = "stgcn", *, n_joints: int = BODY_JOINT_COUNT, embed_dim: int = 128, dropout: float = 0.1) -> nn.Module:
+    if arch == "stgcn":
+        return IdentityEncoder(n_joints=n_joints, embed_dim=embed_dim, dropout=dropout)
+    if arch == "stats":
+        return StatsEncoder(n_joints=n_joints, embed_dim=embed_dim, dropout=dropout)
+    if arch == "pdnet":
+        return PostureDynamicsEncoder(n_joints=n_joints, embed_dim=embed_dim, dropout=dropout)
+    raise ValueError(f"unknown arch {arch!r}; choose from {ARCHS}")
+
+
+def load_encoder_from_payload(payload: dict) -> nn.Module:
+    """Rebuild any checkpointed encoder (old checkpoints have no 'arch' key -> ST-GCN)."""
+    model = build_encoder(str(payload.get("arch", "stgcn")), n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
+    model.load_state_dict(payload["model"])
+    return model

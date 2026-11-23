@@ -12,7 +12,7 @@ import torch
 from motionid.beat2 import DEFAULT_PROCESSED
 from motionid.data import load_split_index
 from motionid.e1 import DEFAULT_RUNS, _select_device, embed_split
-from motionid.encoder import IdentityEncoder
+from motionid.encoder import load_encoder_from_payload, IdentityEncoder
 
 
 def _l2(x: np.ndarray) -> np.ndarray:
@@ -124,8 +124,7 @@ def embed_e1_splits(
 ) -> dict[str, np.ndarray]:
     device = _select_device()
     payload = torch.load(ckpt, map_location=device, weights_only=False)
-    model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
-    model.load_state_dict(payload["model"])
+    model = load_encoder_from_payload(payload)
     model.to(device)
     packs = []
     for split in splits:

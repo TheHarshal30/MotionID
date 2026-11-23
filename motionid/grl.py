@@ -23,7 +23,7 @@ from motionid.ablate import apply_input_mode
 from motionid.data import SplitIndex, sample_contrastive_batch
 from motionid.e1 import _select_device, embed_split
 from motionid.e4 import cross_channel_trials, domain_probe_auc, load_generated_index
-from motionid.encoder import IdentityEncoder, infonce_paired
+from motionid.encoder import load_encoder_from_payload, IdentityEncoder, infonce_paired
 from motionid.metrics import verify_embeddings, verify_from_trials
 
 SPLITS = ("train", "val", "test")
@@ -182,8 +182,7 @@ def fit_e1_grl(
 
 def _load_model(ckpt: Path, device: torch.device) -> tuple[IdentityEncoder, str]:
     payload = torch.load(ckpt, map_location=device, weights_only=False)
-    model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
-    model.load_state_dict(payload["model"])
+    model = load_encoder_from_payload(payload)
     return model.to(device).eval(), str(payload.get("input_mode", "full"))
 
 
