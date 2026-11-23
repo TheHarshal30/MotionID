@@ -107,11 +107,12 @@ def run_kfold(
         model.load_state_dict(payload["model"])
         model.to(device)
         test_index = _subset(everything, fold["test"])
-        packed = embed_split(model, test_index, device)
+        packed = embed_split(model, test_index, device, input_mode=str(payload.get("input_mode", "full")), seed=seed)
         np.savez_compressed(fold_dir / "test_emb.npz", **packed, stems=np.asarray([c.stem for c in test_index.clips]))
         res = {"e1": verify_embeddings(packed["embeddings"], packed["speaker_ids"], packed["content_ids"],
                                        bootstrap=bootstrap, seed=seed).as_dict()}
         res["e1"]["best_epoch"] = int(payload["epoch"])
+        res["e1"]["input_mode"] = str(payload.get("input_mode", "full"))
         for method, b in baselines.items():
             mask = np.isin(b["speaker_ids"], fold["test"])
             res[method] = _verify(b["embeddings"], b["speaker_ids"], b["content_ids"], mask, bootstrap, seed)

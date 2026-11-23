@@ -18,6 +18,7 @@ from motionid.e1 import DEFAULT_RUNS, eval_e1, train_e1
 from motionid.e2 import DEFAULT_EMAGE_ROOT, run_e2
 from motionid.e3 import run_e3
 from motionid.augment import AugmentConfig
+from motionid.ablate import INPUT_MODES, run_stats_kfold
 from motionid.kfold import run_kfold
 from motionid.e4 import DEFAULT_GEN_DIR, run_e4
 from motionid.canonicalize import CanonicalizeConfig, canonicalize
@@ -196,6 +197,19 @@ def cmd_kfold(args: argparse.Namespace) -> int:
         weight_decay=args.weight_decay,
         dropout=args.dropout,
         augment=AugmentConfig(noise_std=args.noise, speed_min=args.speed_min, mirror=args.mirror),
+        input_mode=args.input_mode,
+    )
+    return 0
+
+
+def cmd_kfold_stats(args: argparse.Namespace) -> int:
+    run_stats_kfold(
+        processed_dir=args.processed,
+        out_dir=args.out,
+        k=args.k,
+        n_val=args.n_val,
+        seed=args.seed,
+        bootstrap=args.bootstrap,
     )
     return 0
 
@@ -321,7 +335,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--noise", type=float, default=0.0, help="joint jitter std in metres")
     p.add_argument("--speed-min", type=float, default=1.0, help="<1 enables random temporal stretch")
     p.add_argument("--mirror", action="store_true", help="random left/right mirroring")
+    p.add_argument("--input-mode", type=str, default="full", choices=INPUT_MODES,
+                   help="step 3 ablation: shuffle = permute frames per window, static = mean pose only")
     p.set_defaults(func=cmd_kfold)
+
+    p = sub.add_parser("kfold-stats", help="step 3: no-network joint mean/std baselines on the same k-folds")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "kfold_stats"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--bootstrap", type=int, default=100)
+    p.set_defaults(func=cmd_kfold_stats)
 
     p = sub.add_parser("eval-e1", help="identity-disjoint EER/AUC/DET on a split")
     p.add_argument("ckpt")

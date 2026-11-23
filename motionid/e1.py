@@ -10,6 +10,7 @@ import numpy as np
 import torch
 
 from motionid.beat2 import DEFAULT_PROCESSED
+from motionid.ablate import apply_input_mode
 from motionid.augment import AugmentConfig, augment_windows
 from motionid.data import SplitIndex, load_split_index, sample_contrastive_batch
 from motionid.encoder import IdentityEncoder, infonce_paired
@@ -19,8 +20,18 @@ DEFAULT_RUNS = Path(os.environ.get("MOTIONID_RUNS", "/mnt/disk1/vaishnavi/motion
 
 
 @torch.no_grad()
-def embed_split(model: IdentityEncoder, index: SplitIndex, device: torch.device, batch_size: int = 64) -> dict[str, np.ndarray]:
+def embed_split(
+    model: IdentityEncoder,
+    index: SplitIndex,
+    device: torch.device,
+    batch_size: int = 64,
+    *,
+    input_mode: str = "full",
+    seed: int = 0,
+) -> dict[str, np.ndarray]:
+    """Clip embedding = L2-normalized mean of window embeddings. ``input_mode`` ablates inputs (step 3)."""
     model.eval()
+    rng = np.random.default_rng(seed)  # deterministic frame shuffles at eval
     clip_embs: list[np.ndarray] = []
     speakers: list[int] = []
     contents: list[int] = []
@@ -28,7 +39,8 @@ def embed_split(model: IdentityEncoder, index: SplitIndex, device: torch.device,
         joints = clip.joints
         parts: list[torch.Tensor] = []
         for start in range(0, joints.shape[0], batch_size):
-            chunk = torch.as_tensor(joints[start : start + batch_size], device=device)
+            chunk = apply_input_mode(joints[start : start + batch_size], input_mode, rng)
+            chunk = torch.as_tensor(np.ascontiguousarray(chunk), device=device)
             parts.append(model(chunk).cpu())
         mean = torch.cat(parts, dim=0).mean(dim=0)
         mean = torch.nn.functional.normalize(mean, dim=0)
@@ -49,8 +61,9 @@ def evaluate_split(
     *,
     bootstrap: int = 200,
     seed: int = 0,
+    input_mode: str = "full",
 ) -> VerifyResult:
-    packed = embed_split(model, index, device)
+    packed = embed_split(model, index, device, input_mode=input_mode, seed=seed)
     return verify_embeddings(
         packed["embeddings"],
         packed["speaker_ids"],
@@ -94,6 +107,7 @@ def fit_e1(
     dropout: float = 0.1,
     augment: AugmentConfig | None = None,
     log_index: SplitIndex | None = None,
+    input_mode: str = "full",
 ) -> dict:
     """log_index (e.g. the test fold) is only scored and logged each epoch, never used to pick the checkpoint."""
     augment = augment or AugmentConfig()
@@ -118,8 +132,10 @@ def fit_e1(
         losses: list[float] = []
         for _ in range(steps_per_epoch):
             batch = sample_contrastive_batch(train_index, n_speakers=n_speakers, rng=rng)
-            x_a = torch.as_tensor(augment_windows(batch["x_a"], rng, augment), device=device)
-            x_b = torch.as_tensor(augment_windows(batch["x_b"], rng, augment), device=device)
+            x_a = apply_input_mode(augment_windows(batch["x_a"], rng, augment), input_mode, rng)
+            x_b = apply_input_mode(augment_windows(batch["x_b"], rng, augment), input_mode, rng)
+            x_a = torch.as_tensor(np.ascontiguousarray(x_a), device=device)
+            x_b = torch.as_tensor(np.ascontiguousarray(x_b), device=device)
             z_a = model(x_a)
             z_b = model(x_b)
             loss = infonce_paired(z_a, z_b, temperature=temperature)
@@ -128,7 +144,7 @@ def fit_e1(
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             losses.append(float(loss.item()))
-        val = evaluate_split(model, val_index, device, bootstrap=bootstrap, seed=seed)
+        val = evaluate_split(model, val_index, device, bootstrap=bootstrap, seed=seed, input_mode=input_mode)
         row = {
             "epoch": epoch,
             "loss": float(np.mean(losses)),
@@ -138,7 +154,7 @@ def fit_e1(
             "val_eer_std": val.eer_std,
         }
         if log_index is not None:
-            row["log_eer"] = evaluate_split(model, log_index, device, bootstrap=0, seed=seed).eer
+            row["log_eer"] = evaluate_split(model, log_index, device, bootstrap=0, seed=seed, input_mode=input_mode).eer
         history.append(row)
         print(
             f"epoch {epoch:03d} loss={row['loss']:.4f} val_eer={val.eer:.4f} "
@@ -150,6 +166,7 @@ def fit_e1(
             "model": model.state_dict(),
             "embed_dim": embed_dim,
             "n_joints": n_joints,
+            "input_mode": input_mode,
             "val": val.as_dict(),
         }
         torch.save(ckpt, out_dir / "last.pt")
@@ -175,4 +192,5 @@ def eval_e1(
     model.load_state_dict(payload["model"])
     model.to(device)
     index = load_split_index(processed_dir, split)
-    return evaluate_split(model, index, device, bootstrap=bootstrap, seed=seed)
+    mode = str(payload.get("input_mode", "full"))
+    return evaluate_split(model, index, device, bootstrap=bootstrap, seed=seed, input_mode=mode)
