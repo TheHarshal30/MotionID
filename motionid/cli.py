@@ -309,6 +309,47 @@ def cmd_kfold_reeval(args: argparse.Namespace) -> int:
         reeval_kfold(processed_dir=args.processed, kfold_dir=d, checkpoint=args.checkpoint, k=args.k, n_val=args.n_val, seed=args.seed)
     return 0
 
+
+def cmd_posture_kfold(args: argparse.Namespace) -> int:
+    from motionid.posture import run_posture_kfold
+
+    run_posture_kfold(processed_dir=args.processed, out_dir=args.out, k=args.k, n_val=args.n_val, seed=args.seed, cov_rank=args.cov_rank)
+    return 0
+
+
+def cmd_export_embeddings(args: argparse.Namespace) -> int:
+    from motionid.r2 import export_embeddings
+
+    for d in args.kfold_dirs:
+        export_embeddings(processed_dir=args.processed, kfold_dir=d, checkpoint=args.checkpoint, k=args.k, n_val=args.n_val, seed=args.seed)
+    return 0
+
+
+def cmd_fusion(args: argparse.Namespace) -> int:
+    from motionid.r2 import run_fusions
+
+    run_fusions(pairs=[p.split(",") for p in args.pairs], out=args.out, k=args.k)
+    return 0
+
+
+def cmd_cross_condition(args: argparse.Namespace) -> int:
+    from motionid.r2 import cross_condition
+
+    neural = dict(x.split("=", 1) for x in args.neural)
+    cross_condition(processed_dir=args.processed, neural=neural, posture_dir=args.posture_dir or None, out=args.out,
+                    k=args.k, n_val=args.n_val, seed=args.seed)
+    return 0
+
+
+def cmd_paired(args: argparse.Namespace) -> int:
+    from motionid.r2 import paired
+
+    res = paired(a=args.a, b=args.b, n_boot=args.n_boot, seed=0, k=args.k)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(res, indent=2))
+    print(json.dumps({k: v for k, v in res.items() if k != "per_fold"}, indent=2))
+    return 0
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="motionid")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -510,6 +551,47 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--n-val", type=int, default=3)
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(func=cmd_kfold_reeval)
+    p = sub.add_parser("posture-kfold", help="round 2: posture baselines (LDA/WCCN/PLDA/PCA-LDA/window-LDA x feature sets), val-selected")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "r2_posture"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0, help="fold seed")
+    p.add_argument("--cov-rank", type=int, default=12)
+    p.set_defaults(func=cmd_posture_kfold)
+
+    p = sub.add_parser("export-embeddings", help="per-fold val/test clip + test window embeddings of k-fold runs")
+    p.add_argument("kfold_dirs", nargs="+")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--checkpoint", type=str, default="best", choices=("best", "last"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0, help="fold seed of the runs")
+    p.set_defaults(func=cmd_export_embeddings)
+
+    p = sub.add_parser("fusion-valsel", help="two-component late fusion, weight chosen per fold on val")
+    p.add_argument("pairs", nargs="+", help="'neural:<dir>,posture:<dir>' (posture:<dir>:lda for the fixed LDA|ms)")
+    p.add_argument("--out", type=str, required=True)
+    p.add_argument("--k", type=int, default=5)
+    p.set_defaults(func=cmd_fusion)
+
+    p = sub.add_parser("cross-condition", help="round 2 C: same- vs cross-condition EER on fixed-length segments")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--neural", nargs="*", default=[], help="name=<kfold dir with emb_best.npz>")
+    p.add_argument("--posture-dir", type=str, default="")
+    p.add_argument("--out", type=str, required=True)
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_cross_condition)
+
+    p = sub.add_parser("paired", help="round 2 D: paired comparison a vs b over folds (sign test + speaker bootstrap)")
+    p.add_argument("--a", nargs="+", required=True, help="one source per fold seed")
+    p.add_argument("--b", nargs="+", required=True)
+    p.add_argument("--n-boot", type=int, default=1000)
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--out", type=str, required=True)
+    p.set_defaults(func=cmd_paired)
     return parser
 
 
