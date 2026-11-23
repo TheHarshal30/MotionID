@@ -154,7 +154,7 @@ def load_e2_split_embeddings(e2_dir: str | Path, method: str, splits: tuple[str,
 def run_e3(
     *,
     processed_dir: str | Path = DEFAULT_PROCESSED,
-    e1_ckpt: str | Path = DEFAULT_RUNS / "e1" / "best.pt",
+    e1_ckpt: str | Path = DEFAULT_RUNS / "e1" / "last.pt",
     e2_dir: str | Path = DEFAULT_RUNS / "e2",
     out_dir: str | Path = DEFAULT_RUNS / "e3",
     pools: dict[str, tuple[str, ...]] | None = None,

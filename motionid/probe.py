@@ -15,6 +15,12 @@ from sklearn.preprocessing import StandardScaler
 from motionid.canonicalize import mean_bone_lengths
 from motionid.skeleton import Skeleton
 
+# Bone lengths are compared at 0.1 mm resolution. Real between-person differences
+# are centimetres; below this, differences are float32 storage noise, which a
+# StandardScaler would otherwise blow up to unit variance and which correlates
+# with posture (i.e. it would report a fake "leak" on retargeted windows).
+DEFAULT_RESOLUTION_M = 1e-4
+
 
 @dataclass(frozen=True)
 class ProbeResult:
@@ -43,6 +49,7 @@ def run_bone_length_probe(
     n_joints: int | None = None,
     test_size: float = 0.3,
     seed: int = 0,
+    resolution: float = DEFAULT_RESOLUTION_M,
 ) -> ProbeResult:
     """Train/test a linear classifier on time-averaged bone lengths."""
     joints = np.asarray(joints, dtype=np.float64)
@@ -51,7 +58,25 @@ def run_bone_length_probe(
         raise ValueError(f"expected (N, T, J, 3), got {joints.shape}")
     n_joints = n_joints or joints.shape[2]
     x = _features(joints, n_joints)
-    y = speaker_ids
+    return run_feature_probe(x, speaker_ids, test_size=test_size, seed=seed, resolution=resolution)
+
+
+def run_feature_probe(
+    x: np.ndarray,
+    speaker_ids: np.ndarray,
+    *,
+    test_size: float = 0.3,
+    seed: int = 0,
+    resolution: float = DEFAULT_RESOLUTION_M,
+) -> ProbeResult:
+    """Linear identity probe on precomputed per-sample features (e.g. bone lengths).
+
+    ``resolution`` quantizes features (metres) before scaling; 0 disables it.
+    """
+    x = np.asarray(x, dtype=np.float64)
+    if resolution > 0:
+        x = np.round(x / resolution) * resolution
+    y = np.asarray(speaker_ids)
     n_identities = int(len(np.unique(y)))
     if n_identities < 2:
         raise ValueError("need at least two identities")
@@ -88,6 +113,6 @@ def run_bone_length_probe(
         accuracy=acc,
         chance=1.0 / n_identities,
         n_identities=n_identities,
-        n_samples=int(joints.shape[0]),
+        n_samples=int(x.shape[0]),
         auc_ovr=auc,
     )

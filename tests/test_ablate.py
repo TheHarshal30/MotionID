@@ -95,3 +95,18 @@ def test_e1_embed_split_static_ignores_dynamics():
     s1 = embed_split(model, index, dev, input_mode="shuffle", seed=3)["embeddings"]
     s2 = embed_split(model, index, dev, input_mode="shuffle", seed=3)["embeddings"]
     assert np.array_equal(s1, s2)  # deterministic eval shuffles
+
+
+def test_dynamics_only_modes_remove_posture():
+    x = _windows()
+    posture = np.random.default_rng(9).normal(size=(4, 1, 22, 3)).astype(np.float32)
+    shifted = x + posture  # same motion, different habitual posture
+    for mode in ("centered", "velocity"):
+        a = apply_input_mode(x, mode, np.random.default_rng(0))
+        b = apply_input_mode(shifted, mode, np.random.default_rng(0))
+        assert a.shape == x.shape
+        assert np.allclose(a, b, atol=1e-4), mode
+    c = apply_input_mode(x, "centered", np.random.default_rng(0))
+    assert np.allclose(c.mean(axis=1), 0, atol=1e-5)
+    v = apply_input_mode(x, "velocity", np.random.default_rng(0))
+    assert np.allclose(v[:, 0], 0) and np.allclose(v[:, 1], (x[:, 1] - x[:, 0]) * 30, atol=1e-4)

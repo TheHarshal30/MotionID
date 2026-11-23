@@ -6,7 +6,8 @@ windows, cosine, identity-disjoint EER/AUC on the same speaker k-folds):
 * **Input ablations of E1** (same ST-GCN, same training, different input):
   ``shuffle`` permutes the frames of every window (keeps the pose distribution,
   destroys temporal order / velocity); ``static`` replaces every frame by the
-  window's mean pose (posture only).
+  window's mean pose (posture only); ``centered`` subtracts the window's mean
+  pose (movement only); ``velocity`` feeds frame-to-frame joint velocity only.
 * **No-network statistics**: per-window mean (and std) of canonical joints over
   time, averaged per clip. ``*_z`` = z-scored cosine (train-fold statistics);
   ``*_lda`` = linear discriminant projection fitted on train-fold speakers only.
@@ -26,7 +27,8 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from motionid.data import SplitIndex
 from motionid.metrics import verify_embeddings
 
-INPUT_MODES = ("full", "shuffle", "static")
+INPUT_MODES = ("full", "shuffle", "static", "centered", "velocity")
+FPS = 30.0
 STATS_METHODS = ("stats_mean_z", "stats_meanstd_z", "stats_mean_lda", "stats_meanstd_lda")
 
 
@@ -40,6 +42,12 @@ def apply_input_mode(x: np.ndarray, mode: str, rng: np.random.Generator) -> np.n
         return x[np.arange(n)[:, None], order]
     if mode == "static":
         return np.broadcast_to(x.mean(axis=1, keepdims=True), x.shape).copy()
+    if mode == "centered":  # dynamics only: posture (window mean pose) removed, motion around it kept
+        return x - x.mean(axis=1, keepdims=True)
+    if mode == "velocity":  # dynamics only: per-frame joint velocity in m/s, first frame zero
+        v = np.zeros_like(x)
+        v[:, 1:] = (x[:, 1:] - x[:, :-1]) * FPS
+        return v
     raise ValueError(f"unknown input mode {mode!r}; use one of {INPUT_MODES}")
 
 

@@ -44,8 +44,8 @@ def test_real_clip_retarget_matches_canonical_skeleton():
 )
 def test_two_speakers_differ_before_canonicalize():
     model = load_smplx_neutral()
-    a, _ = fk_clip(BEAT2_CLIP, model, n_joints=22)
-    b, _ = fk_clip(OTHER_CLIP, model, n_joints=22)
+    a, _ = fk_clip(BEAT2_CLIP, model, n_joints=22, zero_betas=False)  # person bones
+    b, _ = fk_clip(OTHER_CLIP, model, n_joints=22, zero_betas=False)
     pipeline = PipelineConfig(canonicalize=CanonicalizeConfig(n_joints=22))
     raw_a, canon_a = aligned_raw_and_canonical_windows(a[:180], pipeline)
     raw_b, canon_b = aligned_raw_and_canonical_windows(b[:180], pipeline)
@@ -85,6 +85,8 @@ def test_zero_betas_fk_ignores_body_shape(tmp_path):
     a, _ = fk_clip(paths[0], model, zero_betas=True)
     b, _ = fk_clip(paths[1], model, zero_betas=True)
     assert np.allclose(a, b)
-    a1, _ = fk_clip(paths[0], model)
-    b1, _ = fk_clip(paths[1], model)
+    a1, _ = fk_clip(paths[0], model, zero_betas=False)
+    b1, _ = fk_clip(paths[1], model, zero_betas=False)
     assert not np.allclose(a1, b1)
+    d, _ = fk_clip(paths[0], model)  # default = mean body
+    assert np.allclose(d, a)

@@ -112,7 +112,7 @@ def cmd_prepare_beat2(args: argparse.Namespace) -> int:
         n_test=args.n_test,
         seed=args.seed,
         max_clips=max_clips,
-        zero_betas=args.zero_betas,
+        zero_betas=not args.person_betas,
     )
     n_windows = sum(int(c["n_windows"]) for c in manifest["clips"])
     print(f"wrote {args.out} clips={len(manifest['clips'])} windows={n_windows}")
@@ -121,33 +121,36 @@ def cmd_prepare_beat2(args: argparse.Namespace) -> int:
 
 
 def cmd_beat2_probe(args: argparse.Namespace) -> int:
-    before, after = morphology_probe_beat2(
+    res = morphology_probe_beat2(
         beat2_root=args.beat2,
         smplx_path=args.smplx,
         n_joints=args.n_joints,
         clips_per_speaker=args.clips_per_speaker,
         max_windows_per_clip=args.max_windows_per_clip,
         seed=args.seed,
+        zero_betas=not args.person_betas,
     )
-    _print_probe("before canonicalization", before)
-    _print_probe("after  canonicalization", after)
-    ok_before = before.passes_morphology_present()
-    ok_after = after.passes_morphology_removed()
-    print(f"morphology recoverable before: {ok_before}")
-    print(f"morphology stripped after:     {ok_after}")
+    labels = {
+        "before": "before canonicalization (person bones)",
+        "after_retarget": "after  canonicalization (person betas)",
+        "pipeline": "pipeline output (bone lengths)",
+        "rest_shape": "pipeline rest pose (bone directions)",
+    }
+    for k, r in res.items():
+        _print_probe(labels[k], r)
+    ok = {
+        "before": res["before"].passes_morphology_present(),
+        "after_retarget": res["after_retarget"].passes_morphology_removed(),
+        "pipeline": res["pipeline"].passes_morphology_removed(),
+        "rest_shape": res["rest_shape"].passes_morphology_removed(),
+    }
+    for k, v in ok.items():
+        print(f"{k:15s} pass={v}")
+    passed = all(ok.values())
+    print(f"morphology probe pass: {passed}")
     if args.json:
-        Path(args.json).write_text(
-            json.dumps(
-                {
-                    "before": before.__dict__,
-                    "after": after.__dict__,
-                    "pass": ok_before and ok_after,
-                },
-                indent=2,
-            )
-        )
-    return 0 if (ok_before and ok_after) else 1
-
+        Path(args.json).write_text(json.dumps({**{k: r.__dict__ for k, r in res.items()}, "checks": ok, "pass": passed}, indent=2))
+    return 0 if passed else 1
 
 def cmd_train_e1(args: argparse.Namespace) -> int:
     result = train_e1(
@@ -199,6 +202,7 @@ def cmd_kfold(args: argparse.Namespace) -> int:
         dropout=args.dropout,
         augment=AugmentConfig(noise_std=args.noise, speed_min=args.speed_min, mirror=args.mirror),
         input_mode=args.input_mode,
+        checkpoint=args.checkpoint,
     )
     return 0
 
@@ -294,8 +298,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--n-test", type=int, default=4)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-clips", type=int, default=0, help="debug cap; 0 = all clips")
-    p.add_argument("--zero-betas", action="store_true",
-                   help="FK with the mean body (betas=0): removes shape from rest-pose bone directions")
+    p.add_argument("--person-betas", action="store_true",
+                   help="ablation only: FK with each person's betas (leaks shape via bone directions)")
     p.set_defaults(func=cmd_prepare_beat2)
 
     p = sub.add_parser(
@@ -307,6 +311,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--n-joints", type=int, default=22)
     p.add_argument("--clips-per-speaker", type=int, default=6)
     p.add_argument("--max-windows-per-clip", type=int, default=8)
+    p.add_argument("--person-betas", action="store_true", help="probe the old person-betas pipeline (expected to FAIL rest_shape)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--json", type=str, default="")
     p.set_defaults(func=cmd_beat2_probe)
@@ -338,6 +343,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--noise", type=float, default=0.0, help="joint jitter std in metres")
     p.add_argument("--speed-min", type=float, default=1.0, help="<1 enables random temporal stretch")
     p.add_argument("--mirror", action="store_true", help="random left/right mirroring")
+    p.add_argument("--checkpoint", type=str, default="last", choices=("last", "best"),
+                   help="which per-fold checkpoint to evaluate (last epoch is the official choice)")
     p.add_argument("--input-mode", type=str, default="full", choices=INPUT_MODES,
                    help="step 3 ablation: shuffle = permute frames per window, static = mean pose only")
     p.set_defaults(func=cmd_kfold)
@@ -378,7 +385,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="enrol 1 clip per person, identify among N (rank-1 vs chance 1/N)",
     )
     p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
-    p.add_argument("--e1-ckpt", type=str, default=str(DEFAULT_RUNS / "e1" / "best.pt"))
+    p.add_argument("--e1-ckpt", type=str, default=str(DEFAULT_RUNS / "e1" / "last.pt"))
     p.add_argument("--e2-dir", type=str, default=str(DEFAULT_RUNS / "e2"))
     p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e3"))
     p.add_argument("--trials", type=int, default=200)
@@ -392,7 +399,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
     p.add_argument("--gen-dir", type=str, default=str(DEFAULT_GEN_DIR / "npz"))
-    p.add_argument("--e1-ckpt", type=str, default=str(DEFAULT_RUNS / "e1" / "best.pt"))
+    p.add_argument("--e1-ckpt", type=str, default=str(DEFAULT_RUNS / "e1" / "last.pt"))
     p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e4"))
     p.add_argument("--split", type=str, default="test")
     p.add_argument("--bootstrap", type=int, default=200)

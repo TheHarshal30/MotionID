@@ -69,6 +69,7 @@ def run_kfold(
     seed: int = 0,
     bootstrap: int = 100,
     skip_baselines: bool = False,
+    checkpoint: str = "last",
     **fit_kwargs,
 ) -> dict:
     processed_dir, out_dir = Path(processed_dir), Path(out_dir)
@@ -102,7 +103,9 @@ def run_kfold(
             **fit_kwargs,
         )
         histories.append(fit["history"])
-        payload = torch.load(fold_dir / "best.pt", map_location=device, weights_only=False)
+        if checkpoint not in ("last", "best"):
+            raise ValueError(f"checkpoint must be last|best, got {checkpoint}")
+        payload = torch.load(fold_dir / f"{checkpoint}.pt", map_location=device, weights_only=False)
         model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
         model.load_state_dict(payload["model"])
         model.to(device)
@@ -111,7 +114,8 @@ def run_kfold(
         np.savez_compressed(fold_dir / "test_emb.npz", **packed, stems=np.asarray([c.stem for c in test_index.clips]))
         res = {"e1": verify_embeddings(packed["embeddings"], packed["speaker_ids"], packed["content_ids"],
                                        bootstrap=bootstrap, seed=seed).as_dict()}
-        res["e1"]["best_epoch"] = int(payload["epoch"])
+        res["e1"]["best_epoch"] = int(payload["epoch"])  # epoch of the evaluated checkpoint
+        res["e1"]["checkpoint"] = checkpoint
         res["e1"]["input_mode"] = str(payload.get("input_mode", "full"))
         for method, b in baselines.items():
             mask = np.isin(b["speaker_ids"], fold["test"])
@@ -133,7 +137,7 @@ def run_kfold(
     last = {"epoch": n_ep, "test_eer": at(n_ep - 1)}
     for d in (fixed, last):
         d["mean"], d["std"] = float(np.mean(d["test_eer"])), float(np.std(d["test_eer"], ddof=1))
-    summary = {"k": k, "seed": seed, "n_val": n_val, "folds": per_fold,
+    summary = {"k": k, "seed": seed, "n_val": n_val, "checkpoint": checkpoint, "folds": per_fold,
                "mean_std": {m: _agg(r) for m, r in rows.items()},
                "e1_fixed_epoch": fixed, "e1_last_epoch": last,
                "mean_val_eer_by_epoch": val_curve.tolist(),

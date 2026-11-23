@@ -15,7 +15,7 @@ from motionid.io import save_windows
 from motionid.pipeline import PipelineConfig
 from motionid.smplx_fk import DEFAULT_SMPLX_NEUTRAL, SmplxNeutral, load_smplx_neutral
 from motionid.pairs import pairs_from_manifest_split, save_pairs
-from motionid.probe import ProbeResult, run_bone_length_probe
+from motionid.probe import ProbeResult, run_bone_length_probe, run_feature_probe
 from motionid.windows import motion_energy, window_sequence
 
 DEFAULT_BEAT2_ROOT = Path(os.environ.get("MOTIONID_BEAT2_ROOT", "/mnt/disk1/sai/BEAT2/beat_english_v2.0.0"))
@@ -115,9 +115,12 @@ def fk_clip(
     model: SmplxNeutral,
     *,
     n_joints: int = 22,
-    zero_betas: bool = False,
+    zero_betas: bool = True,
 ) -> tuple[np.ndarray, float]:
-    """zero_betas=True uses the mean SMPL-X body, so rest-pose bone *directions* carry no body shape."""
+    """Default (zero_betas=True) = mean SMPL-X body, so rest-pose bone *directions* carry no body shape.
+
+    zero_betas=False (person betas) is only for the morphology probe's "before" condition and ablations.
+    """
     packed = load_beat2_npz(path)
     betas = np.zeros_like(packed["betas"]) if zero_betas else packed["betas"]
     joints = model.joints(packed["poses"], packed["trans"], betas, n_joints=n_joints)
@@ -173,7 +176,7 @@ def process_clip_to_canonical_windows(
     model: SmplxNeutral,
     pipeline: PipelineConfig,
     *,
-    zero_betas: bool = False,
+    zero_betas: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, float]:
     joints, fps = fk_clip(path, model, n_joints=pipeline.canonicalize.n_joints, zero_betas=zero_betas)
     windows = window_sequence(canonicalize(joints, pipeline.canonicalize), pipeline.windows)
@@ -196,7 +199,7 @@ def prepare_beat2(
     seed: int = 0,
     max_clips: int | None = None,
     pipeline: PipelineConfig | None = None,
-    zero_betas: bool = False,
+    zero_betas: bool = True,
 ) -> dict:
     pipeline = pipeline or PipelineConfig(canonicalize=CanonicalizeConfig(n_joints=n_joints))
     if pipeline.canonicalize.n_joints != n_joints:
@@ -287,6 +290,13 @@ def _subsample_clips_per_speaker(
     return picked
 
 
+def _rest_shape_features(model: SmplxNeutral, betas: np.ndarray, pipeline: PipelineConfig) -> np.ndarray:
+    """Canonicalized rest pose (zero rotations) flattened: identity-free iff the body model is shared."""
+    n = pipeline.canonicalize.n_joints
+    rest = model.joints(np.zeros((1, 165)), np.zeros((1, 3)), betas, n_joints=n)
+    return canonicalize(rest, pipeline.canonicalize).reshape(-1)
+
+
 def morphology_probe_beat2(
     *,
     beat2_root: str | Path = DEFAULT_BEAT2_ROOT,
@@ -296,8 +306,17 @@ def morphology_probe_beat2(
     max_windows_per_clip: int = 8,
     seed: int = 0,
     pipeline: PipelineConfig | None = None,
-) -> tuple[ProbeResult, ProbeResult]:
-    """Bone-length identity probe on real BEAT2: high before canonicalize, ~chance after."""
+    zero_betas: bool = True,
+) -> dict[str, ProbeResult]:
+    """Identity probes on real BEAT2.
+
+    before         -- bone lengths, person-betas FK, raw joints. Must be HIGH (morphology present).
+    after_retarget -- bone lengths, person-betas FK + canonicalize. Must be ~chance (retarget works).
+    pipeline       -- bone lengths of what prepare-beat2 writes (mean body unless zero_betas=False). ~chance.
+    rest_shape     -- joint positions of the canonicalized REST pose under the pipeline's body model.
+                      ~chance with the mean body; HIGH with person betas, because retargeting keeps
+                      shape-dependent bone directions (the leak bone lengths cannot see).
+    """
     pipeline = pipeline or PipelineConfig(canonicalize=CanonicalizeConfig(n_joints=n_joints))
     model = load_smplx_neutral(smplx_path)
     clips = _subsample_clips_per_speaker(
@@ -305,27 +324,50 @@ def morphology_probe_beat2(
     )
     raw_list: list[np.ndarray] = []
     canon_list: list[np.ndarray] = []
+    pipe_list: list[np.ndarray] = []
+    pipe_spk: list[int] = []
     speakers: list[int] = []
+    rest_feats: list[np.ndarray] = []
+    rest_spk: list[int] = []
     rng = np.random.default_rng(seed)
     for i, clip in enumerate(clips):
-        joints, _fps = fk_clip(clip.path, model, n_joints=n_joints)
+        packed = load_beat2_npz(clip.path)
+        joints = model.joints(packed["poses"], packed["trans"], packed["betas"], n_joints=n_joints)
+        betas_used = np.zeros_like(packed["betas"]) if zero_betas else packed["betas"]
+        rest_feats.append(_rest_shape_features(model, betas_used, pipeline))
+        rest_spk.append(clip.speaker_id)
         raw_w, canon_w = aligned_raw_and_canonical_windows(joints, pipeline)
         if raw_w.shape[0] == 0:
             continue
+        pick = None
         if raw_w.shape[0] > max_windows_per_clip:
             pick = rng.choice(raw_w.shape[0], size=max_windows_per_clip, replace=False)
             raw_w = raw_w[pick]
             canon_w = canon_w[pick]
+        if zero_betas:
+            j0 = model.joints(packed["poses"], packed["trans"], np.zeros_like(packed["betas"]), n_joints=n_joints)
+            _, pipe_w = aligned_raw_and_canonical_windows(j0, pipeline)
+            if pipe_w.shape[0] == 0:
+                continue
+            pipe_w = pipe_w[rng.choice(pipe_w.shape[0], size=min(raw_w.shape[0], pipe_w.shape[0]), replace=False)]
+        else:
+            pipe_w = canon_w
         raw_list.append(raw_w)
         canon_list.append(canon_w)
+        pipe_list.append(pipe_w)
+        pipe_spk.extend([clip.speaker_id] * pipe_w.shape[0])
         speakers.extend([clip.speaker_id] * raw_w.shape[0])
         if (i + 1) % 20 == 0 or i + 1 == len(clips):
             print(f"probe fk {i + 1}/{len(clips)}")
     if not raw_list:
         raise RuntimeError("no windows survived the energy gate")
-    raw = np.concatenate(raw_list, axis=0)
-    canon = np.concatenate(canon_list, axis=0)
     y = np.asarray(speakers, dtype=np.int32)
-    before = run_bone_length_probe(raw, y, n_joints=n_joints, seed=seed)
-    after = run_bone_length_probe(canon, y, n_joints=n_joints, seed=seed)
-    return before, after
+    pipe = np.concatenate(pipe_list, axis=0)
+    y_pipe = np.asarray(pipe_spk, dtype=np.int32)
+    return {
+        "before": run_bone_length_probe(np.concatenate(raw_list), y, n_joints=n_joints, seed=seed),
+        "after_retarget": run_bone_length_probe(np.concatenate(canon_list), y, n_joints=n_joints, seed=seed),
+        "pipeline": run_bone_length_probe(pipe, y_pipe, n_joints=n_joints, seed=seed),
+        "rest_shape": run_feature_probe(np.stack(rest_feats), np.asarray(rest_spk), seed=seed),
+    }
+

@@ -54,7 +54,8 @@ def list_generated_npz(gen_dir: str | Path) -> list[Path]:
 
 def process_generated_clip(path: str | Path, smplx, pipeline: PipelineConfig) -> np.ndarray:
     packed = load_beat2_npz(path)
-    joints = smplx.joints(packed["poses"], packed["trans"], packed["betas"], n_joints=pipeline.canonicalize.n_joints)
+    betas = np.zeros_like(packed["betas"])  # same mean-body pipeline as real clips (beat2.fk_clip default)
+    joints = smplx.joints(packed["poses"], packed["trans"], betas, n_joints=pipeline.canonicalize.n_joints)
     return window_sequence(canonicalize(joints, pipeline.canonicalize), pipeline.windows)
 
 
@@ -200,7 +201,7 @@ def run_e4(
     *,
     processed_dir: str | Path = DEFAULT_PROCESSED,
     gen_dir: str | Path = DEFAULT_GEN_DIR / "npz",
-    e1_ckpt: str | Path = DEFAULT_RUNS / "e1" / "best.pt",
+    e1_ckpt: str | Path = DEFAULT_RUNS / "e1" / "last.pt",
     out_dir: str | Path = DEFAULT_RUNS / "e4",
     split: str = "test",
     bootstrap: int = 200,
