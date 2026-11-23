@@ -1,0 +1,1731 @@
+{
+  "kfold": {
+    "official": {
+      "e1_full": {
+        "eer": {
+          "mean": 0.0647199210605079,
+          "std": 0.04088696014338403,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json"
+        },
+        "auc": {
+          "mean": 0.9793548736140988,
+          "std": 0.021681835691310523,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json"
+        }
+      },
+      "emage": {
+        "eer": {
+          "mean": 0.09570431245130598,
+          "std": 0.044070174427296896,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json"
+        },
+        "auc": {
+          "mean": 0.9408634750262598,
+          "std": 0.03365836502313754,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json"
+        }
+      },
+      "pose6d_mean": {
+        "eer": {
+          "mean": 0.14280196448074536,
+          "std": 0.053456728105767584,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json"
+        },
+        "auc": {
+          "mean": 0.9069973524120609,
+          "std": 0.04766707829491887,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json"
+        }
+      },
+      "e1_static": {
+        "eer": {
+          "mean": 0.055491447045026676,
+          "std": 0.056424458546706455,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json"
+        },
+        "auc": {
+          "mean": 0.976046806430951,
+          "std": 0.03404285668705409,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json"
+        }
+      },
+      "e1_centered": {
+        "eer": {
+          "mean": 0.15810956576776447,
+          "std": 0.0664744314254074,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json"
+        },
+        "auc": {
+          "mean": 0.9194430075834144,
+          "std": 0.04503397352732688,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json"
+        }
+      },
+      "e1_velocity": {
+        "eer": {
+          "mean": 0.14773576473919606,
+          "std": 0.07874134189945127,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json"
+        },
+        "auc": {
+          "mean": 0.9203300744318506,
+          "std": 0.06152759856067235,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json"
+        }
+      },
+      "e1_shuffle": {
+        "eer": {
+          "mean": 0.0509079617952863,
+          "std": 0.03786749931912007,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json"
+        },
+        "auc": {
+          "mean": 0.9776792882718658,
+          "std": 0.025189196180427795,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json"
+        }
+      },
+      "stats_mean_z": {
+        "eer": {
+          "mean": 0.08763401723103767,
+          "std": 0.030249310932057703,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9697063811308997,
+          "std": 0.0170400658189429,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        }
+      },
+      "stats_meanstd_z": {
+        "eer": {
+          "mean": 0.11090229950250112,
+          "std": 0.06324656339397881,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9525203872023311,
+          "std": 0.04002823086992287,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        }
+      },
+      "stats_mean_lda": {
+        "eer": {
+          "mean": 0.04065343922864441,
+          "std": 0.022318579117308907,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9890237952539973,
+          "std": 0.008139836377624008,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        }
+      },
+      "stats_meanstd_lda": {
+        "eer": {
+          "mean": 0.03592332462128782,
+          "std": 0.025440200666411467,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9928473696164517,
+          "std": 0.006346720460095823,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json"
+        }
+      }
+    },
+    "posture_analysis": {
+      "lda_meanstd": {
+        "eer": {
+          "mean": 0.03592332462128782,
+          "std": 0.025440200666411467,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9928473696164517,
+          "std": 0.006346720460095823,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_only_torso": {
+        "eer": {
+          "mean": 0.07801009184993345,
+          "std": 0.04118961202453212,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.967420416233657,
+          "std": 0.030273623817643876,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_drop_torso": {
+        "eer": {
+          "mean": 0.03310373821221467,
+          "std": 0.020652681805807316,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9936969221620771,
+          "std": 0.00497498101134813,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_only_head_neck": {
+        "eer": {
+          "mean": 0.0702068655612776,
+          "std": 0.026401960034716898,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9827110004304324,
+          "std": 0.010337378510295158,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_drop_head_neck": {
+        "eer": {
+          "mean": 0.041101486267119916,
+          "std": 0.02785228064211912,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9904739230833128,
+          "std": 0.008927438631757106,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_only_left_arm": {
+        "eer": {
+          "mean": 0.08354176718426617,
+          "std": 0.041183874523194344,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9712353061503112,
+          "std": 0.019385327488249754,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_drop_left_arm": {
+        "eer": {
+          "mean": 0.040160283638272766,
+          "std": 0.03125410693298298,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9910587941720934,
+          "std": 0.00902520395822455,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_only_right_arm": {
+        "eer": {
+          "mean": 0.08176149594926652,
+          "std": 0.040579611026303475,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9733954338542269,
+          "std": 0.018244011894539124,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_drop_right_arm": {
+        "eer": {
+          "mean": 0.042632933630523624,
+          "std": 0.03356142815057081,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9890403110675912,
+          "std": 0.011780285461667313,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_only_legs": {
+        "eer": {
+          "mean": 0.0771093286803822,
+          "std": 0.060560633926940464,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9654600201675884,
+          "std": 0.04385322882685886,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "lda_drop_legs": {
+        "eer": {
+          "mean": 0.04007006933451794,
+          "std": 0.029042235892065872,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9888601748460036,
+          "std": 0.009481134580276263,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "e1_full": {
+        "eer": {
+          "mean": 0.0647199210605079,
+          "std": 0.04088696014338403,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9793548736140988,
+          "std": 0.021681835691310523,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "fusion_e1_full+lda": {
+        "eer": {
+          "mean": 0.03804735920823103,
+          "std": 0.029417589657330226,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9907969379580475,
+          "std": 0.009161614115749369,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "e1_static": {
+        "eer": {
+          "mean": 0.055491447045026676,
+          "std": 0.056424458546706455,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.976046806430951,
+          "std": 0.03404285668705409,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "fusion_e1_static+lda": {
+        "eer": {
+          "mean": 0.03511368736872138,
+          "std": 0.03466572558086252,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9879983476441065,
+          "std": 0.016049716553786075,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "e1_centered": {
+        "eer": {
+          "mean": 0.15810956576776447,
+          "std": 0.0664744314254074,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9194430075834144,
+          "std": 0.04503397352732688,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "fusion_e1_centered+lda": {
+        "eer": {
+          "mean": 0.047943844288306336,
+          "std": 0.04069318834401513,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9875269097644583,
+          "std": 0.013548428968590395,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "e1_velocity": {
+        "eer": {
+          "mean": 0.14773576473919606,
+          "std": 0.07874134189945127,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9203300744318506,
+          "std": 0.06152759856067235,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "fusion_e1_velocity+lda": {
+        "eer": {
+          "mean": 0.053641320558822495,
+          "std": 0.042089340728995006,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.983466476632987,
+          "std": 0.018507403329183113,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "e1_shuffle": {
+        "eer": {
+          "mean": 0.0509079617952863,
+          "std": 0.03786749931912007,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9776792882718658,
+          "std": 0.025189196180427795,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      },
+      "fusion_e1_shuffle+lda": {
+        "eer": {
+          "mean": 0.036282281761944354,
+          "std": 0.032614345516569984,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        },
+        "auc": {
+          "mean": 0.9871290639658061,
+          "std": 0.0153321704694836,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json"
+        }
+      }
+    },
+    "e4_kfold": {
+      "e1:real_real": {
+        "eer": {
+          "mean": 0.0647199210605079,
+          "std": 0.04088696014338403,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json"
+        },
+        "auc": {
+          "mean": 0.9793548736140988,
+          "std": 0.021681835691310523,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json"
+        }
+      },
+      "e1:gen_gen": {
+        "eer": {
+          "mean": 0.31005104867088795,
+          "std": 0.04484553329009683,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json"
+        },
+        "auc": {
+          "mean": 0.7550204283135171,
+          "std": 0.06107047033029366,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json"
+        }
+      },
+      "e1:real_gen": {
+        "eer": {
+          "mean": 0.4685172828421087,
+          "std": 0.026863615936003758,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json"
+        },
+        "auc": {
+          "mean": 0.559749984928677,
+          "std": 0.04135584580648761,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json"
+        }
+      },
+      "e1:domain": {
+        "auc": {
+          "mean": 0.9592696576179491,
+          "std": 0.05834059943689199,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json"
+        }
+      },
+      "grl_lambda1.0:real_real": {
+        "eer": {
+          "mean": 0.04413960357516389,
+          "std": 0.03721801488591622,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.9773468952462308,
+          "std": 0.03359539224425294,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json"
+        }
+      },
+      "grl_lambda1.0:gen_gen": {
+        "eer": {
+          "mean": 0.29194226985638505,
+          "std": 0.05710937987792667,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.7715541559608616,
+          "std": 0.06841871492436657,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json"
+        }
+      },
+      "grl_lambda1.0:real_gen": {
+        "eer": {
+          "mean": 0.4888847003527964,
+          "std": 0.06129943447864621,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.5359447573045235,
+          "std": 0.06930274565381976,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json"
+        }
+      },
+      "grl_lambda1.0:domain": {
+        "auc": {
+          "mean": 0.996835219228623,
+          "std": 0.006993625039095491,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json"
+        }
+      },
+      "grl_lambda0.3:real_real": {
+        "eer": {
+          "mean": 0.06414123287453126,
+          "std": 0.05966168064653575,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.9648554842369503,
+          "std": 0.04131654793925916,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json"
+        }
+      },
+      "grl_lambda0.3:gen_gen": {
+        "eer": {
+          "mean": 0.2789876850243109,
+          "std": 0.04752010974543098,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.7869926044634973,
+          "std": 0.05665846009243091,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json"
+        }
+      },
+      "grl_lambda0.3:real_gen": {
+        "eer": {
+          "mean": 0.4757725706865939,
+          "std": 0.034456491891962926,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.561646853110194,
+          "std": 0.05125033290489873,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json"
+        }
+      },
+      "grl_lambda0.3:domain": {
+        "auc": {
+          "mean": 0.9966458067602041,
+          "std": 0.007500204093853959,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda1.0:real_real": {
+        "eer": {
+          "mean": 0.07358621952424547,
+          "std": 0.041231671302587425,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.9768505354497217,
+          "std": 0.013813696921082783,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda1.0:gen_gen": {
+        "eer": {
+          "mean": 0.28959876349142366,
+          "std": 0.0588517058019583,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.7834845201250175,
+          "std": 0.06975222043715527,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda1.0:real_gen": {
+        "eer": {
+          "mean": 0.45411788359871413,
+          "std": 0.044104293854701375,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.5586821692247497,
+          "std": 0.05780033414942737,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda1.0:domain": {
+        "auc": {
+          "mean": 0.9792089582185846,
+          "std": 0.03321475537932797,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda3.0:real_real": {
+        "eer": {
+          "mean": 0.05796683281920264,
+          "std": 0.03341411039840835,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.9828854438443034,
+          "std": 0.010591487014671866,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda3.0:gen_gen": {
+        "eer": {
+          "mean": 0.2878412815523766,
+          "std": 0.05619970010211616,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.7808890955058847,
+          "std": 0.06706239778436436,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda3.0:real_gen": {
+        "eer": {
+          "mean": 0.45091147369372575,
+          "std": 0.04095974899012623,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json"
+        },
+        "auc": {
+          "mean": 0.5651405393956677,
+          "std": 0.05899880228253298,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json"
+        }
+      },
+      "grl_v2_lambda3.0:domain": {
+        "auc": {
+          "mean": 0.9561801676000264,
+          "std": 0.06611076164575967,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json"
+        }
+      }
+    },
+    "official_seeds": {
+      "e1_full_seed1": {
+        "eer": {
+          "mean": 0.06507053672883409,
+          "std": 0.03828619885638376,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json"
+        },
+        "auc": {
+          "mean": 0.9723761211664004,
+          "std": 0.02767006424048453,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json"
+        }
+      },
+      "e1_full_seed2": {
+        "eer": {
+          "mean": 0.055558188510129516,
+          "std": 0.039020114220001456,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json"
+        },
+        "auc": {
+          "mean": 0.9766332580259804,
+          "std": 0.02191165792895295,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json"
+        }
+      },
+      "e1_full_mean_of_3_seeds": {
+        "eer": {
+          "mean": 0.06178288209982384,
+          "std": 0.03815301327748983,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json",
+          "n_seeds": 3,
+          "seed_means": [
+            0.0647199210605079,
+            0.06507053672883409,
+            0.055558188510129516
+          ],
+          "sources": [
+            "/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json",
+            "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json",
+            "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json"
+          ]
+        }
+      },
+      "e1_full_val_selected_mean_of_3_seeds": {
+        "eer": {
+          "mean": 0.05346326460624316,
+          "std": 0.03613504790481512,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json",
+          "seed_means": [
+            0.05520088051588852,
+            0.05427883060755674,
+            0.050910082695284256
+          ]
+        }
+      }
+    },
+    "official_best_ckpt_val_selected": {
+      "e1_full": {
+        "eer": {
+          "mean": 0.05520088051588852,
+          "std": 0.03566865550393543,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.9837492075286823,
+          "std": 0.013446257032399761,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json"
+        }
+      },
+      "e1_static": {
+        "eer": {
+          "mean": 0.06570676822034863,
+          "std": 0.03798226311674116,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.9810287210421766,
+          "std": 0.014374898444487947,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json"
+        }
+      },
+      "e1_centered": {
+        "eer": {
+          "mean": 0.15167456150199243,
+          "std": 0.05018621465434105,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.9273119454121579,
+          "std": 0.037774051820210215,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json"
+        }
+      },
+      "e1_velocity": {
+        "eer": {
+          "mean": 0.15178282206560972,
+          "std": 0.058216645297947456,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.9225952524772886,
+          "std": 0.045758109859202444,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json"
+        }
+      },
+      "e1_shuffle": {
+        "eer": {
+          "mean": 0.07835302883476161,
+          "std": 0.03601213117608318,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.971225226378043,
+          "std": 0.012895912593880527,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json"
+        }
+      },
+      "e1_seed1": {
+        "eer": {
+          "mean": 0.05427883060755674,
+          "std": 0.041784019129251046,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.9794575852442957,
+          "std": 0.019390778742526673,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json"
+        }
+      },
+      "e1_seed2": {
+        "eer": {
+          "mean": 0.050910082695284256,
+          "std": 0.0366589574688576,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.9826196505572135,
+          "std": 0.023646279721987032,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json"
+        }
+      }
+    },
+    "earlier_mean_body_run": {
+      "e1_full@best": {
+        "eer": {
+          "mean": 0.038325695851429906,
+          "std": 0.029402688788732586,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json"
+        },
+        "auc": {
+          "mean": 0.9882040213272975,
+          "std": 0.011096666287156276,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json"
+        }
+      },
+      "e1_full@last": {
+        "eer": {
+          "mean": 0.055029364386732525,
+          "std": 0.047592684268016286,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json"
+        },
+        "auc": {
+          "mean": 0.9771732716227628,
+          "std": 0.03398522578673515,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json"
+        }
+      }
+    },
+    "ablation_person_betas": {
+      "e1_full": {
+        "eer": {
+          "mean": 0.04717340064900217,
+          "std": 0.03026009128901096,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json"
+        },
+        "auc": {
+          "mean": 0.9868566188337244,
+          "std": 0.011465141271806428,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json"
+        }
+      },
+      "e1_full@last_epoch": {
+        "eer": {
+          "mean": 0.04026971850634124,
+          "std": 0.03005868275849201,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json"
+        }
+      },
+      "e1_static": {
+        "eer": {
+          "mean": 0.04757150370918979,
+          "std": 0.033117657231294124,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json"
+        },
+        "auc": {
+          "mean": 0.9866034655790422,
+          "std": 0.008962201846095877,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json"
+        }
+      },
+      "e1_static@last_epoch": {
+        "eer": {
+          "mean": 0.03602158971792367,
+          "std": 0.03418908106492107,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json"
+        }
+      },
+      "e1_shuffle": {
+        "eer": {
+          "mean": 0.06869649175494612,
+          "std": 0.05491659603765427,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json"
+        },
+        "auc": {
+          "mean": 0.9726941209122968,
+          "std": 0.025594693518963277,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json"
+        }
+      },
+      "e1_shuffle@last_epoch": {
+        "eer": {
+          "mean": 0.047389439019725435,
+          "std": 0.039705578893465876,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json"
+        }
+      },
+      "stats_mean_z": {
+        "eer": {
+          "mean": 0.06683353290183106,
+          "std": 0.024628995304831713,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9798607683654786,
+          "std": 0.013745781842170391,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        }
+      },
+      "stats_meanstd_z": {
+        "eer": {
+          "mean": 0.09725927767049027,
+          "std": 0.056066575390744604,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9624152675468765,
+          "std": 0.029325104617849037,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        }
+      },
+      "stats_mean_lda": {
+        "eer": {
+          "mean": 0.030845766793296897,
+          "std": 0.02427771390432576,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9925431528162282,
+          "std": 0.006431727828406338,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        }
+      },
+      "stats_meanstd_lda": {
+        "eer": {
+          "mean": 0.021344479971309904,
+          "std": 0.007357374037667432,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        },
+        "auc": {
+          "mean": 0.9947520842139127,
+          "std": 0.003815942301688862,
+          "n_folds": 5,
+          "source": "/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json"
+        }
+      }
+    }
+  },
+  "single_split": {
+    "probe_mean_body": {
+      "value": {
+        "before": {
+          "accuracy": 1.0,
+          "chance": 0.04
+        },
+        "after_retarget": {
+          "accuracy": 0.03888888888888889,
+          "chance": 0.04
+        },
+        "pipeline": {
+          "accuracy": 0.03888888888888889,
+          "chance": 0.04
+        },
+        "rest_shape": {
+          "accuracy": 0.022222222222222223,
+          "chance": 0.04
+        },
+        "pass": true
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/processed/probe_beat2.json"
+    },
+    "probe_person_betas": {
+      "value": {
+        "before": {
+          "accuracy": 1.0,
+          "chance": 0.04
+        },
+        "after_retarget": {
+          "accuracy": 0.03888888888888889,
+          "chance": 0.04
+        },
+        "pipeline": {
+          "accuracy": 0.03888888888888889,
+          "chance": 0.04
+        },
+        "rest_shape": {
+          "accuracy": 1.0,
+          "chance": 0.04
+        },
+        "pass": false
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/processed/probe_beat2_person_betas.json"
+    },
+    "e1_val": {
+      "value": {
+        "auc": 0.9898167930490279,
+        "eer": 0.05282396920839351,
+        "eer_mean": 0.03583425357642372,
+        "eer_std": 0.02287575952725407,
+        "eer_ci95": [
+          0.0,
+          0.0718605023384559
+        ],
+        "n_positive": 17826,
+        "n_negative": 35149
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/e1/val.json"
+    },
+    "e1_test": {
+      "value": {
+        "auc": 0.9699222736146235,
+        "eer": 0.08980937670999894,
+        "eer_mean": 0.08217244449208475,
+        "eer_std": 0.05558819876943247,
+        "eer_ci95": [
+          0.0,
+          0.1651487095888226
+        ],
+        "n_positive": 2049,
+        "n_negative": 6336
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/e1/test.json"
+    },
+    "e2_test": {
+      "value": {
+        "emage": {
+          "auc": 0.9288050403991107,
+          "eer": 0.1252571930875372,
+          "eer_mean": 0.10678178337573384,
+          "eer_std": 0.06163936228162744
+        },
+        "pose6d_mean": {
+          "auc": 0.916295935810028,
+          "eer": 0.14667550782347635,
+          "eer_mean": 0.13306143406919427,
+          "eer_std": 0.05737505136669443
+        }
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/e2/summary.json"
+    },
+    "e3_rank1": {
+      "value": {
+        "e1": {
+          "test": {
+            "2": {
+              "n": 2,
+              "chance": 0.5,
+              "rank1_micro_mean": 0.9756451612903225,
+              "rank1_micro_std": 0.058466129010010505,
+              "rank1_macro_mean": 0.9748333333333333,
+              "rank1_macro_std": 0.06041499997701086,
+              "cmc": [
+                0.9756451612903229,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            },
+            "3": {
+              "n": 3,
+              "chance": 0.3333333333333333,
+              "rank1_micro_mean": 0.9561702127659575,
+              "rank1_micro_std": 0.057540900091507766,
+              "rank1_macro_mean": 0.9542222222222223,
+              "rank1_macro_std": 0.06009827342890812,
+              "cmc": [
+                0.9561702127659566,
+                0.9939893617021269,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            },
+            "4": {
+              "n": 4,
+              "chance": 0.25,
+              "rank1_micro_mean": 0.9349603174603176,
+              "rank1_micro_std": 0.04788745453497454,
+              "rank1_macro_mean": 0.9317083333333334,
+              "rank1_macro_std": 0.05028182726172328,
+              "cmc": [
+                0.934960317460317,
+                0.9879761904761908,
+                0.9976587301587303,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            }
+          },
+          "eval8": {
+            "2": {
+              "n": 2,
+              "chance": 0.5,
+              "rank1_micro_mean": 0.9630209298234738,
+              "rank1_micro_std": 0.09834132638518393,
+              "rank1_macro_mean": 0.9662331637596898,
+              "rank1_macro_std": 0.08915008854100484,
+              "cmc": [
+                0.9630209298234738,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "3": {
+              "n": 3,
+              "chance": 0.3333333333333333,
+              "rank1_micro_mean": 0.9524613108207177,
+              "rank1_micro_std": 0.07154596191846056,
+              "rank1_macro_mean": 0.9494454134366925,
+              "rank1_macro_std": 0.07744005451991776,
+              "cmc": [
+                0.9524613108207177,
+                0.993255933029894,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "4": {
+              "n": 4,
+              "chance": 0.25,
+              "rank1_micro_mean": 0.9307443850927808,
+              "rank1_micro_std": 0.08826412870323115,
+              "rank1_macro_mean": 0.9362699249031007,
+              "rank1_macro_std": 0.06940176332778167,
+              "cmc": [
+                0.9307443850927812,
+                0.9896306178085559,
+                0.9976583543583486,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "5": {
+              "n": 5,
+              "chance": 0.2,
+              "rank1_micro_mean": 0.91470696539178,
+              "rank1_micro_std": 0.08741778260151366,
+              "rank1_macro_mean": 0.9208694282945737,
+              "rank1_macro_std": 0.062076014862429384,
+              "cmc": [
+                0.9147069653917795,
+                0.9806000680505023,
+                0.9940871137666762,
+                0.9984279110295158,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "6": {
+              "n": 6,
+              "chance": 0.16666666666666666,
+              "rank1_micro_mean": 0.8982089720845927,
+              "rank1_micro_std": 0.08687940241604075,
+              "rank1_macro_mean": 0.9049633801679587,
+              "rank1_macro_std": 0.05594548470391532,
+              "cmc": [
+                0.8982089720845932,
+                0.973091544359416,
+                0.9905639370990259,
+                0.9954845310703864,
+                0.9980599834852281,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "7": {
+              "n": 7,
+              "chance": 0.14285714285714285,
+              "rank1_micro_mean": 0.8868815123170839,
+              "rank1_micro_std": 0.07385302002562832,
+              "rank1_macro_mean": 0.897328661406423,
+              "rank1_macro_std": 0.046061752592041746,
+              "cmc": [
+                0.8868815123170843,
+                0.9707091703101801,
+                0.9899042903557427,
+                0.9957214255232071,
+                0.9976456268323335,
+                0.9994910477453581,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "8": {
+              "n": 8,
+              "chance": 0.125,
+              "rank1_micro_mean": 0.8651897321428572,
+              "rank1_micro_std": 0.06984214043453081,
+              "rank1_macro_mean": 0.8847177204457364,
+              "rank1_macro_std": 0.032997033034240036,
+              "cmc": [
+                0.8651897321428577,
+                0.9633482142857153,
+                0.9856473214285714,
+                0.9947098214285713,
+                0.9965736607142861,
+                0.9988169642857143,
+                0.9997544642857144,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            }
+          }
+        },
+        "emage": {
+          "test": {
+            "2": {
+              "n": 2,
+              "chance": 0.5,
+              "rank1_micro_mean": 0.9696849798387097,
+              "rank1_micro_std": 0.08179156810130447,
+              "rank1_macro_mean": 0.9686822916666666,
+              "rank1_macro_std": 0.08451840164087829,
+              "cmc": [
+                0.9696849798387096,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            },
+            "3": {
+              "n": 3,
+              "chance": 0.3333333333333333,
+              "rank1_micro_mean": 0.9561292109929078,
+              "rank1_micro_std": 0.06876660675070154,
+              "rank1_macro_mean": 0.9542291666666668,
+              "rank1_macro_std": 0.07181469524629276,
+              "cmc": [
+                0.9561292109929062,
+                0.9807446808510624,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            },
+            "4": {
+              "n": 4,
+              "chance": 0.25,
+              "rank1_micro_mean": 0.9478968253968256,
+              "rank1_micro_std": 0.05774908530108173,
+              "rank1_macro_mean": 0.9453645833333334,
+              "rank1_macro_std": 0.0606137231780065,
+              "cmc": [
+                0.9478968253968254,
+                0.9776984126984134,
+                0.9813492063492069,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            }
+          },
+          "eval8": {
+            "2": {
+              "n": 2,
+              "chance": 0.5,
+              "rank1_micro_mean": 0.9482088241731489,
+              "rank1_micro_std": 0.14939919794955336,
+              "rank1_macro_mean": 0.9516913759689922,
+              "rank1_macro_std": 0.12082255137500658,
+              "cmc": [
+                0.9482088241731488,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "3": {
+              "n": 3,
+              "chance": 0.3333333333333333,
+              "rank1_micro_mean": 0.9486083002277197,
+              "rank1_micro_std": 0.10731847184307566,
+              "rank1_macro_mean": 0.9440587047803618,
+              "rank1_macro_std": 0.09377888497290966,
+              "cmc": [
+                0.9486083002277194,
+                0.9724255270949683,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "4": {
+              "n": 4,
+              "chance": 0.25,
+              "rank1_micro_mean": 0.936672979615987,
+              "rank1_micro_std": 0.1120732150414339,
+              "rank1_macro_mean": 0.9418035368217055,
+              "rank1_macro_std": 0.078646809548163,
+              "cmc": [
+                0.936672979615987,
+                0.9604109219246615,
+                0.9689397299281711,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "5": {
+              "n": 5,
+              "chance": 0.2,
+              "rank1_micro_mean": 0.9259400354196913,
+              "rank1_micro_std": 0.10751195265174672,
+              "rank1_macro_mean": 0.9322872093023256,
+              "rank1_macro_std": 0.06901200863770206,
+              "cmc": [
+                0.9259400354196907,
+                0.9549129288803533,
+                0.9661576879201091,
+                0.9733373914819404,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "6": {
+              "n": 6,
+              "chance": 0.16666666666666666,
+              "rank1_micro_mean": 0.9168323067891296,
+              "rank1_micro_std": 0.08856014493034246,
+              "rank1_macro_mean": 0.9155119105297157,
+              "rank1_macro_std": 0.060646146524484155,
+              "cmc": [
+                0.9168323067891292,
+                0.9499132518442337,
+                0.9652952137644587,
+                0.971061672377515,
+                0.9752872654184308,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "7": {
+              "n": 7,
+              "chance": 0.14285714285714285,
+              "rank1_micro_mean": 0.9264906662076581,
+              "rank1_micro_std": 0.07344484888161655,
+              "rank1_macro_mean": 0.9233308762458472,
+              "rank1_macro_std": 0.04620254373321243,
+              "cmc": [
+                0.9264906662076575,
+                0.9593174659392336,
+                0.972201466580154,
+                0.9789742406527242,
+                0.982736842898482,
+                0.9894413367938781,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "8": {
+              "n": 8,
+              "chance": 0.125,
+              "rank1_micro_mean": 0.9111272321428572,
+              "rank1_micro_std": 0.07877031870480672,
+              "rank1_macro_mean": 0.9119311409883721,
+              "rank1_macro_std": 0.040035173697348964,
+              "cmc": [
+                0.9111272321428572,
+                0.9416852678571422,
+                0.9571540178571434,
+                0.964933035714286,
+                0.9693303571428578,
+                0.9723214285714289,
+                0.9789285714285719,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            }
+          }
+        },
+        "pose6d_mean": {
+          "test": {
+            "2": {
+              "n": 2,
+              "chance": 0.5,
+              "rank1_micro_mean": 0.9642489919354839,
+              "rank1_micro_std": 0.08598882663985327,
+              "rank1_macro_mean": 0.9631979166666668,
+              "rank1_macro_std": 0.08852083762355838,
+              "cmc": [
+                0.9642489919354835,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            },
+            "3": {
+              "n": 3,
+              "chance": 0.3333333333333333,
+              "rank1_micro_mean": 0.9472661790780142,
+              "rank1_micro_std": 0.06936853187051442,
+              "rank1_macro_mean": 0.9451666666666668,
+              "rank1_macro_std": 0.07216333202671239,
+              "cmc": [
+                0.9472661790780126,
+                0.9812234042553182,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            },
+            "4": {
+              "n": 4,
+              "chance": 0.25,
+              "rank1_micro_mean": 0.9355555555555556,
+              "rank1_micro_std": 0.0638805574770819,
+              "rank1_macro_mean": 0.9330572916666665,
+              "rank1_macro_std": 0.06569494267983343,
+              "cmc": [
+                0.9355555555555561,
+                0.9703174603174612,
+                0.9838095238095242,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 4
+            }
+          },
+          "eval8": {
+            "2": {
+              "n": 2,
+              "chance": 0.5,
+              "rank1_micro_mean": 0.9350212526488736,
+              "rank1_micro_std": 0.1494353902075309,
+              "rank1_macro_mean": 0.9416054990310079,
+              "rank1_macro_std": 0.12190818977155797,
+              "cmc": [
+                0.9350212526488731,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "3": {
+              "n": 3,
+              "chance": 0.3333333333333333,
+              "rank1_micro_mean": 0.936872340214618,
+              "rank1_micro_std": 0.11161001879965403,
+              "rank1_macro_mean": 0.9371849967700259,
+              "rank1_macro_std": 0.09342560017279704,
+              "cmc": [
+                0.9368723402146185,
+                0.9740013231022536,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "4": {
+              "n": 4,
+              "chance": 0.25,
+              "rank1_micro_mean": 0.9110228265995259,
+              "rank1_micro_std": 0.12476263726532451,
+              "rank1_macro_mean": 0.925820554748062,
+              "rank1_macro_std": 0.08225532672843952,
+              "cmc": [
+                0.9110228265995249,
+                0.9514059752821649,
+                0.9758495862936631,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "5": {
+              "n": 5,
+              "chance": 0.2,
+              "rank1_micro_mean": 0.8995650901808631,
+              "rank1_micro_std": 0.12856232350476574,
+              "rank1_macro_mean": 0.9206587209302325,
+              "rank1_macro_std": 0.07668612340995218,
+              "cmc": [
+                0.899565090180863,
+                0.9415620985360662,
+                0.9642169739097538,
+                0.9843588760272581,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "6": {
+              "n": 6,
+              "chance": 0.16666666666666666,
+              "rank1_micro_mean": 0.8835212489317038,
+              "rank1_micro_std": 0.10860136140045398,
+              "rank1_macro_mean": 0.9013347464470283,
+              "rank1_macro_std": 0.06851671473365248,
+              "cmc": [
+                0.8835212489317041,
+                0.9300277103114692,
+                0.9571404809727122,
+                0.9730005047223221,
+                0.9846385767534785,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "7": {
+              "n": 7,
+              "chance": 0.14285714285714285,
+              "rank1_micro_mean": 0.891573729979186,
+              "rank1_micro_std": 0.0965253844783113,
+              "rank1_macro_mean": 0.9033368286267995,
+              "rank1_macro_std": 0.06307702568157453,
+              "cmc": [
+                0.8915737299791866,
+                0.932309693199269,
+                0.9546345983304366,
+                0.9702555648185759,
+                0.9833673022191063,
+                0.992762491591893,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            },
+            "8": {
+              "n": 8,
+              "chance": 0.125,
+              "rank1_micro_mean": 0.8806026785714285,
+              "rank1_micro_std": 0.09456569831093321,
+              "rank1_macro_mean": 0.8964943677325582,
+              "rank1_macro_std": 0.05073123932015496,
+              "cmc": [
+                0.880602678571429,
+                0.9202901785714285,
+                0.939095982142857,
+                0.9521428571428575,
+                0.9656361607142866,
+                0.9798437500000009,
+                0.9908258928571431,
+                1.0
+              ],
+              "n_trials": 200,
+              "n_enrol": 1,
+              "n_speakers_available": 8
+            }
+          }
+        }
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/e3/summary.json"
+    },
+    "e4_single_split_default_id": {
+      "value": {
+        "real_real": {
+          "auc": 0.9699222736146235,
+          "eer": 0.08980937670999894
+        },
+        "gen_gen": {
+          "auc": 0.8046601939354502,
+          "eer": 0.26011395063371634
+        },
+        "real_gen": {
+          "auc": 0.49583322549556075,
+          "eer": 0.5009615277962642
+        },
+        "domain_auc": 1.0
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_default_id/summary.json"
+    },
+    "e4_whose_identity": {
+      "value": {
+        "ckpt": "/mnt/disk1/vaishnavi/motionid/runs/e1/last.pt",
+        "n_gen": 1620,
+        "n_speakers": 25,
+        "chance": 0.04,
+        "generator_speaker": 2,
+        "frac_nearest_generator_speaker": 1.0,
+        "frac_nearest_audio_speaker": 0.0,
+        "mean_cos_to_generator_speaker": 0.9761497378349304,
+        "mean_cos_to_audio_speaker": 0.043093565851449966,
+        "nearest_counts": {
+          "2": 1620
+        },
+        "note": "excludes generated clips whose audio speaker is the generator speaker"
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_whose_identity/summary.json"
+    },
+    "e4_whose_identity_scott_unseen": {
+      "value": {
+        "ckpt": "/mnt/disk1/vaishnavi/motionid/runs/kfold/fold4/last.pt",
+        "n_gen": 1620,
+        "n_speakers": 25,
+        "chance": 0.04,
+        "generator_speaker": 2,
+        "frac_nearest_generator_speaker": 1.0,
+        "frac_nearest_audio_speaker": 0.0,
+        "mean_cos_to_generator_speaker": 0.9526397585868835,
+        "mean_cos_to_audio_speaker": 0.1336151361465454,
+        "nearest_counts": {
+          "2": 1620
+        },
+        "note": "excludes generated clips whose audio speaker is the generator speaker"
+      },
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/e4_whose_identity_scott_unseen/summary.json"
+    }
+  },
+  "missing": [],
+  "headline": {
+    "e1_5fold_eer": {
+      "mean": 0.05346326460624316,
+      "std": 0.03613504790481512,
+      "n_folds": 5,
+      "source": "/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json",
+      "seed_means": [
+        0.05520088051588852,
+        0.05427883060755674,
+        0.050910082695284256
+      ]
+    },
+    "rule": "per-fold checkpoint with lowest val EER (val speakers only), mean over 3 training seeds"
+  }
+}

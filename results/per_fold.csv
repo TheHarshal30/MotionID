@@ -1,0 +1,701 @@
+group,method,metric,fold,value,test_speakers,source
+official,e1_full,eer,0,0.08660446283820278,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,eer,1,0.12513615460590538,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,eer,2,0.046404752454549864,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,eer,3,0.04209181897561865,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,eer,4,0.023362416428262846,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,auc,0,0.979309103442322,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,auc,1,0.9426723782770647,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,auc,2,0.9924432601145161,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,auc,3,0.9846912710397029,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_full,auc,4,0.9976583551968878,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,eer,0,0.09758254348779224,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,eer,1,0.13001132698746404,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,eer,2,0.14357187063839416,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,eer,3,0.03412692515805722,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,eer,4,0.07322889598482227,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,auc,0,0.9365245160153294,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,auc,1,0.8977435913584159,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,auc,2,0.9215855183392374,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,auc,3,0.9794688300495324,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,emage,auc,4,0.9689949193687836,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,eer,0,0.12910416758419996,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,eer,1,0.19965248271327884,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,eer,2,0.18248559857452745,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,eer,3,0.0626206963921786,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,eer,4,0.1401468771395419,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,auc,0,0.9235853790948187,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,auc,1,0.8477328598773013,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,auc,2,0.8709236232534556,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,auc,3,0.9675744329089682,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,pose6d_mean,auc,4,0.9251704669257608,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official,e1_static,eer,0,0.0674981873924021,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,eer,1,0.14846608490339205,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,eer,2,0.027774579081847824,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,eer,3,0.026690416397145002,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,eer,4,0.007027967450346417,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,auc,0,0.9799909448135392,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,auc,1,0.916795494643162,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,auc,2,0.9966495763704615,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,auc,3,0.9869679021014086,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_static,auc,4,0.999830114226183,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/summary.json
+official,e1_centered,eer,0,0.21075690856021878,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,eer,1,0.21462109784572136,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,eer,2,0.15534316891106031,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,eer,3,0.15988046026768593,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,eer,4,0.049946193254135865,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,auc,0,0.8851000697434873,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,auc,1,0.8726769801824589,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,auc,2,0.9208944393436255,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,auc,3,0.9312452831588792,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_centered,auc,4,0.9872982654886212,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/summary.json
+official,e1_velocity,eer,0,0.2075578122675354,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,eer,1,0.23455747688877904,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,eer,2,0.15999214046795168,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,eer,3,0.08960779078040357,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,eer,4,0.046963603291310566,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,auc,0,0.8776321337438917,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,auc,1,0.8429022383160535,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,auc,2,0.9205055738401606,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,auc,3,0.9722326586905715,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_velocity,auc,4,0.9883777675685754,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/summary.json
+official,e1_shuffle,eer,0,0.0557428053885006,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,eer,1,0.1112406347707456,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,eer,2,0.045761554533241336,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,eer,3,0.03195703165851209,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,eer,4,0.009837782625431838,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,auc,0,0.9832639367740851,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,auc,1,0.9344525071449904,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,auc,2,0.9894206455849682,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,auc,3,0.981547964663887,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,e1_shuffle,auc,4,0.9997113871913981,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/summary.json
+official,stats_mean_z,eer,0,0.09983595052178337,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,eer,1,0.1202555755973224,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,eer,2,0.10396494110868876,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,eer,3,0.06951473177820454,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,eer,4,0.04459888714918933,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,auc,0,0.9602215621095006,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,auc,1,0.949920025002152,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,auc,2,0.9665596627222043,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,auc,3,0.97741144810186,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_z,auc,4,0.994419207718781,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,eer,0,0.10284682923494487,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,eer,1,0.19037606551171807,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,eer,2,0.15517277334294338,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,eer,3,0.0750547381401554,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,eer,4,0.031061091282743758,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,auc,0,0.9601636068711031,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,auc,1,0.8999887402586093,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,auc,2,0.9243194184714623,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,auc,3,0.9811682571340696,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_z,auc,4,0.9969619132764118,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,eer,0,0.056319071085989145,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,eer,1,0.06980455561360527,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,eer,2,0.03058291571641294,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,eer,3,0.033083662443299244,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,eer,4,0.013476991283915427,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,auc,0,0.9824974449664433,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,auc,1,0.9819992658285918,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,auc,2,0.9964487281056573,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,auc,3,0.9850441398087112,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_mean_lda,auc,4,0.9991293975605827,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,eer,0,0.03424897132190752,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,eer,1,0.07697294193422148,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,eer,2,0.03085217699270408,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,eer,3,0.030747032803695694,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,eer,4,0.006795500053910329,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,auc,0,0.9940183036300867,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,auc,1,0.9833882319309901,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,auc,2,0.9967240400546195,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,auc,3,0.990282513435596,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+official,stats_meanstd_lda,auc,4,0.9998237590309663,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_stats/summary.json
+posture_analysis,lda_meanstd,eer,0,0.03424897132190752,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,eer,1,0.07697294193422148,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,eer,2,0.03085217699270408,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,eer,3,0.030747032803695694,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,eer,4,0.006795500053910329,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,auc,0,0.9940183036300867,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,auc,1,0.9833882319309901,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,auc,2,0.9967240400546195,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,auc,3,0.990282513435596,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_meanstd,auc,4,0.9998237590309663,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,eer,0,0.07065022929020498,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,eer,1,0.14071485516960622,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,eer,2,0.07853170596876663,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,eer,3,0.07497137007012622,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,eer,4,0.025182298750963165,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,auc,0,0.9682099996925121,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,auc,1,0.9171624070694219,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,auc,2,0.979693087194361,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,auc,3,0.9738302311883001,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_torso,auc,4,0.9982063560236901,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,eer,0,0.03372556649876081,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,eer,1,0.05966206156393921,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,eer,2,0.027873444790022017,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,eer,3,0.04126186618191152,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,eer,4,0.002995752026439801,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,auc,0,0.9936491722187931,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,auc,1,0.9892352067996799,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,auc,2,0.9972215204782893,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,auc,3,0.9884367568772665,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_torso,auc,4,0.9999419544363565,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,eer,0,0.07647796265754458,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,eer,1,0.11220476199567349,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,eer,2,0.04881705543824183,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,eer,3,0.06588688962689612,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,eer,4,0.047647658088031924,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,auc,0,0.9817171855942924,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,auc,1,0.9673313116168107,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,auc,2,0.9909808734775714,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,auc,3,0.9801033162295137,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_head_neck,auc,4,0.9934223152339736,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,eer,0,0.03730690442994943,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,eer,1,0.085045538706193,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,eer,2,0.040101258070576226,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,eer,3,0.03549446158067274,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,eer,4,0.007559268548208186,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,auc,0,0.992208581012549,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,auc,1,0.9759178352582718,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,auc,2,0.994684539932117,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,auc,3,0.9898242531048431,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_head_neck,auc,4,0.9997344061087834,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,eer,0,0.06979744370289495,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,eer,1,0.11552204604360242,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,eer,2,0.08141100164509801,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,eer,3,0.12763594919035298,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,eer,4,0.02334239533938256,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,auc,0,0.9804571795511716,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,auc,1,0.9628788216334554,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,auc,2,0.9684505628662867,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,auc,3,0.9463232502329739,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_left_arm,auc,4,0.998066716467668,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,eer,0,0.04834485755172095,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,eer,1,0.09036734441047779,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,eer,2,0.02572459342206892,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,eer,3,0.02669961496940417,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,eer,4,0.00966500783769197,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,auc,0,0.9884212956541751,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,auc,1,0.9769420299848225,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,auc,2,0.9976937097304766,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,auc,3,0.9926288331948944,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_left_arm,auc,4,0.9996081022960985,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,eer,0,0.0503501745340081,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,eer,1,0.12890012419730223,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,eer,2,0.0840658008750262,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,eer,3,0.11280950544952098,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,eer,4,0.032681874690475135,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,auc,0,0.984051353819031,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,auc,1,0.9505385001703074,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,auc,2,0.9735963975175607,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,auc,3,0.9617411839714857,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_right_arm,auc,4,0.9970497337927493,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,eer,0,0.04771573097989053,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,eer,1,0.09842361685989277,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,eer,2,0.023130846367332158,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,eer,3,0.030037823288751056,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,eer,4,0.013856650656751596,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,auc,0,0.9893307218052879,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,auc,1,0.9693978572723527,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,auc,2,0.9973147637784348,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,auc,3,0.9901424914768315,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_right_arm,auc,4,0.9990157210050491,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,eer,0,0.11536669451585682,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,eer,1,0.16277018278914063,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,eer,2,0.0546093631178647,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,eer,3,0.0368852848937845,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,eer,4,0.015915118085264385,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,auc,0,0.9539582697450795,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,auc,1,0.8933709658785662,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,auc,2,0.9903982136930752,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,auc,3,0.9915211452670677,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_only_legs,auc,4,0.9980515062541535,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,eer,0,0.026033679333775508,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,eer,1,0.0854813065541287,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,eer,2,0.03852931360636454,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,eer,3,0.043417671363219584,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,eer,4,0.006888375815101398,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,auc,0,0.9952766663299639,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,auc,1,0.979983307829791,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,auc,2,0.9911642698071838,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,auc,3,0.9781152736151406,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,lda_drop_legs,auc,4,0.999761356647939,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,eer,0,0.08660446283820278,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,eer,1,0.12513615460590538,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,eer,2,0.046404752454549864,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,eer,3,0.04209181897561865,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,eer,4,0.023362416428262846,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,auc,0,0.979309103442322,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,auc,1,0.9426723782770647,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,auc,2,0.9924432601145161,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,auc,3,0.9846912710397029,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_full,auc,4,0.9976583551968878,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,eer,0,0.04686294539258044,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,eer,1,0.08549763087668519,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,eer,2,0.02105352485932186,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,eer,3,0.02442795625531146,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,eer,4,0.012394738657256241,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,auc,0,0.9900788081685992,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,auc,1,0.9765307809619763,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,auc,2,0.998405067570345,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,auc,3,0.9896572705140044,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_full+lda,auc,4,0.9993127625753127,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,eer,0,0.0674981873924021,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,eer,1,0.14846608490339205,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,eer,2,0.027774579081847824,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,eer,3,0.026690416397145002,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,eer,4,0.007027967450346417,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,auc,0,0.9799909448135392,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,auc,1,0.916795494643162,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,auc,2,0.9966495763704615,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,auc,3,0.9869679021014086,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_static,auc,4,0.999830114226183,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,eer,0,0.04393456251025722,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,eer,1,0.09076497865516345,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,eer,2,0.013282761379862892,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,eer,3,0.024889215973309203,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,eer,4,0.00269691832501412,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,auc,0,0.9895304062687774,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,auc,1,0.960592705561354,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,auc,2,0.9992461841605254,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,auc,3,0.9906482220194376,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_static+lda,auc,4,0.9999742202104381,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,eer,0,0.21075690856021878,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,eer,1,0.21462109784572136,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,eer,2,0.15534316891106031,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,eer,3,0.15988046026768593,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,eer,4,0.049946193254135865,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,auc,0,0.8851000697434873,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,auc,1,0.8726769801824589,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,auc,2,0.9208944393436255,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,auc,3,0.9312452831588792,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_centered,auc,4,0.9872982654886212,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,eer,0,0.06195858687380681,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,eer,1,0.11052706622526942,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,eer,2,0.03730396993893896,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,eer,3,0.02550585884596549,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,eer,4,0.004423739557551018,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,auc,0,0.9893775753471051,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,auc,1,0.9637941076294032,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,auc,2,0.9926231602583024,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,auc,3,0.9953223181479977,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_centered+lda,auc,4,0.9965173874394835,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,eer,0,0.2075578122675354,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,eer,1,0.23455747688877904,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,eer,2,0.15999214046795168,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,eer,3,0.08960779078040357,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,eer,4,0.046963603291310566,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,auc,0,0.8776321337438917,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,auc,1,0.8429022383160535,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,auc,2,0.9205055738401606,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,auc,3,0.9722326586905715,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_velocity,auc,4,0.9883777675685754,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,eer,0,0.08164112801709603,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,eer,1,0.11267866344685917,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,eer,2,0.035385995496117754,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,eer,3,0.026929167621832728,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,eer,4,0.011571648212206808,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,auc,0,0.9765348844156356,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,auc,1,0.9538837502056994,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,auc,2,0.9944768297683865,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,auc,3,0.9957403203375369,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_velocity+lda,auc,4,0.9966965984376767,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,eer,0,0.0557428053885006,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,eer,1,0.1112406347707456,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,eer,2,0.045761554533241336,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,eer,3,0.03195703165851209,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,eer,4,0.009837782625431838,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,auc,0,0.9832639367740851,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,auc,1,0.9344525071449904,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,auc,2,0.9894206455849682,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,auc,3,0.981547964663887,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,e1_shuffle,auc,4,0.9997113871913981,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,eer,0,0.03381967528852177,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,eer,1,0.09128239422625262,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,eer,2,0.027543702156715984,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,eer,3,0.02408255007009831,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,eer,4,0.004683087068133116,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,auc,0,0.9910580946669421,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,auc,1,0.9612722172819422,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,auc,2,0.9967192850486031,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,auc,3,0.9866567945525494,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+posture_analysis,fusion_e1_shuffle+lda,auc,4,0.9999389282789941,,/mnt/disk1/vaishnavi/motionid/runs/posture_analysis/summary.json
+e4_kfold,e1:real_real,eer,0,0.08660446283820278,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,eer,1,0.12513615460590538,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,eer,2,0.046404752454549864,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,eer,3,0.04209181897561865,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,eer,4,0.023362416428262846,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,auc,0,0.979309103442322,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,auc,1,0.9426723782770647,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,auc,2,0.9924432601145161,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,auc,3,0.9846912710397029,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_real,auc,4,0.9976583551968878,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,eer,0,0.30338312882474444,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,eer,1,0.38763725779874586,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,eer,2,0.2837579269203053,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,eer,3,0.275626995498089,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,eer,4,0.299849934312555,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,auc,0,0.7685388290237205,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,auc,1,0.6481988583126397,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,auc,2,0.785972851851282,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,auc,3,0.8007380523810009,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:gen_gen,auc,4,0.7716535499989426,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,eer,0,0.4847631953341322,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,eer,1,0.45509957428488224,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,eer,2,0.4369659123875282,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,eer,3,0.5056236648918284,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,eer,4,0.46013406731217216,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,auc,0,0.5100772272723986,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,auc,1,0.5769219391819249,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,auc,2,0.6065227239001226,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,auc,3,0.5227022144564046,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:real_gen,auc,4,0.5825258198325338,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:domain,auc,0,1.0,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:domain,auc,1,1.0,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:domain,auc,2,0.922384640130562,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:domain,auc,3,1.0,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,e1:domain,auc,4,0.8739636479591836,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/e4_kfold_e1/summary.json
+e4_kfold,grl_lambda1.0:real_real,eer,0,0.03248473279348412,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,eer,1,0.1089147199658332,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,eer,2,0.03662238766647118,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,eer,3,0.028846221578453065,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,eer,4,0.01382995587157788,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,auc,0,0.9823302621804418,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,auc,1,0.9182503799373475,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,auc,2,0.9939479718621794,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,auc,3,0.9930866466643421,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_real,auc,4,0.9991192155868431,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,eer,0,0.29038691311556625,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,eer,1,0.35130512653229334,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,eer,2,0.22317481205177297,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,eer,3,0.248788240105404,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,eer,4,0.3460562574768889,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,auc,0,0.7615466226338321,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,auc,1,0.7048288322887416,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,auc,2,0.8564302030322937,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,auc,3,0.8263678881566277,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:gen_gen,auc,4,0.7085972336928134,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,eer,0,0.4897323366347004,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,eer,1,0.4653755228907378,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,eer,2,0.5019674072969083,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,eer,3,0.5781135884063704,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,eer,4,0.40923464653526503,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,auc,0,0.5350241089409485,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,auc,1,0.5531874820952583,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,auc,2,0.5135415917845335,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,auc,3,0.44308709691096015,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:real_gen,auc,4,0.6348835067909171,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:domain,auc,0,1.0,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:domain,auc,1,1.0,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:domain,auc,2,0.9998509207604611,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:domain,auc,3,1.0,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda1.0:domain,auc,4,0.9843251753826531,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l1/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,eer,0,0.11488453760812925,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,eer,1,0.14100357356267884,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,eer,2,0.019196031773515605,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,eer,3,0.03543868922742108,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,eer,4,0.010183332200911523,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,auc,0,0.9353337495008801,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,auc,1,0.9073808580394351,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,auc,2,0.9974625676316097,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,auc,3,0.9845988005403014,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_real,auc,4,0.9995014454725254,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,eer,0,0.26071903497626026,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,eer,1,0.35579353014395676,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,eer,2,0.22627974581086055,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,eer,3,0.27454909290743496,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,eer,4,0.27759702128304203,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,auc,0,0.7961241713076507,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,auc,1,0.6948787609909322,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,auc,2,0.8509507520366385,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,auc,3,0.79712730199755,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:gen_gen,auc,4,0.7958820359847155,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,eer,0,0.5052073165147013,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,eer,1,0.4580573446361901,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,eer,2,0.5118346844599572,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,eer,3,0.4756172498592624,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,eer,4,0.42814625796285855,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,auc,0,0.5131547800728344,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,auc,1,0.5637702492186716,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,auc,2,0.5344014625001965,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,auc,3,0.5499844647990221,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:real_gen,auc,4,0.6469233089602454,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:domain,auc,0,1.0,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:domain,auc,1,1.0,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:domain,auc,2,1.0,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:domain,auc,3,1.0,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_lambda0.3:domain,auc,4,0.9832290338010203,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_kfold_l03/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,eer,0,0.09152654974389046,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,eer,1,0.12421561983199358,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,eer,2,0.03147851675053254,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,eer,3,0.03042334001553479,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,eer,4,0.09028707127927597,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,auc,0,0.9650401731689379,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,auc,1,0.9614861312427015,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,auc,2,0.9936946759776595,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,auc,3,0.9870476140334872,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_real,auc,4,0.976984082825822,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,eer,0,0.2879993544947739,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,eer,1,0.3709691376152058,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,eer,2,0.21820133670395125,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,eer,3,0.25302568097025024,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,eer,4,0.31779830767293715,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,auc,0,0.7849655420136769,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,auc,1,0.6827766230782746,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,auc,2,0.8629931816946692,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,auc,3,0.8307681097619196,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:gen_gen,auc,4,0.7559191440765471,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,eer,0,0.47153170765055163,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,eer,1,0.5116622357248604,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,eer,2,0.4580770137735889,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,eer,3,0.4374245097223952,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,eer,4,0.3918939511221745,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,auc,0,0.5546514246215618,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,auc,1,0.46677977008769284,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,auc,2,0.5673777877226989,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,auc,3,0.5797132144349147,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:real_gen,auc,4,0.6248886492568804,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:domain,auc,0,0.9998494486055177,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:domain,auc,1,1.0,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:domain,auc,2,0.9997646117270437,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:domain,auc,3,0.9236100595231161,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda1.0:domain,auc,4,0.9728206712372448,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l1/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,eer,0,0.07065022929020498,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,eer,1,0.10368550579060497,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,eer,2,0.06470985121814501,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,eer,3,0.030269530354320243,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,eer,4,0.020519047442737987,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,auc,0,0.981733363395559,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,auc,1,0.9686446620851463,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,auc,2,0.981131843770919,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,auc,3,0.9845842464030068,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_real,auc,4,0.998333103566886,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,eer,0,0.2471111121336358,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,eer,1,0.3763127526001841,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,eer,2,0.26816696710730026,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,eer,3,0.23940923608423453,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,eer,4,0.3082063398365282,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,auc,0,0.8237258009490636,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,auc,1,0.6741281573292456,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,auc,2,0.8103643993907625,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,auc,3,0.8386994050258383,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:gen_gen,auc,4,0.7575277148345135,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,eer,0,0.46720651040006206,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,eer,1,0.4885393108213656,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,eer,2,0.48452738347983704,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,eer,3,0.4129675900838876,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,eer,4,0.4013165736834764,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,auc,0,0.5013692609797789,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,auc,1,0.5360349551901766,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,auc,2,0.5446915609956884,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,auc,3,0.5888641986733446,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:real_gen,auc,4,0.6547427211393496,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:domain,auc,0,0.9997741729082765,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:domain,auc,1,1.0,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:domain,auc,2,0.9964142519752999,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:domain,auc,3,0.9364931449405351,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+e4_kfold,grl_v2_lambda3.0:domain,auc,4,0.8482192681760204,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/grl_v2_l3/e4/summary.json
+official_seeds,e1_full_seed1,eer,0,0.11356761711066517,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,eer,1,0.09632647756410956,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,eer,2,0.05508740431343197,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,eer,3,0.030837445032843407,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,eer,4,0.029533739623120392,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,auc,0,0.9262193296459633,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,auc,1,0.9674623322710425,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,auc,2,0.9891734384276643,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,auc,3,0.985127724538767,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed1,auc,4,0.9938977809485646,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/summary.json
+official_seeds,e1_full_seed2,eer,0,0.0908561752566409,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,eer,1,0.10450801629806503,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,eer,2,0.02405378324968309,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,eer,3,0.03487781870801645,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,eer,4,0.023495149038242145,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,auc,0,0.9710029893509168,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,auc,1,0.9421767986904577,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,auc,2,0.996621834003042,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,auc,3,0.979610401127488,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_seed2,auc,4,0.9937542669579982,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/summary.json
+official_seeds,e1_full_mean_of_3_seeds,eer,0,0.09700941840183629,,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official_seeds,e1_full_mean_of_3_seeds,eer,1,0.10865688282269333,,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official_seeds,e1_full_mean_of_3_seeds,eer,2,0.04184864667255497,,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official_seeds,e1_full_mean_of_3_seeds,eer,3,0.03593569423882617,,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official_seeds,e1_full_mean_of_3_seeds,eer,4,0.02546376836320846,,/mnt/disk1/vaishnavi/motionid/runs/kfold/summary.json
+official_seeds,e1_full_val_selected_mean_of_3_seeds,eer,0,0.08692202979038026,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_seeds,e1_full_val_selected_mean_of_3_seeds,eer,1,0.09863783544164569,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_seeds,e1_full_val_selected_mean_of_3_seeds,eer,2,0.02732387373451196,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_seeds,e1_full_val_selected_mean_of_3_seeds,eer,3,0.02812761985135036,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_seeds,e1_full_val_selected_mean_of_3_seeds,eer,4,0.026304964213327564,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,eer,0,0.10212940035281481,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,eer,1,0.0850346471210317,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,eer,2,0.029615214004174058,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,eer,3,0.025580028343735496,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,eer,4,0.03364511275768652,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,auc,0,0.9690613245302724,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,auc,1,0.9694948857842061,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,auc,2,0.996116747502675,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,auc,3,0.9893934435994748,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_full,auc,4,0.9946796362267833,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+official_best_ckpt_val_selected,e1_static,eer,0,0.0969249870778443,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,eer,1,0.11499917162474717,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,eer,2,0.04869609272421198,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,eer,3,0.028442888626847622,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,eer,4,0.03947070104809203,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,auc,0,0.9751838371568088,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,auc,1,0.9583883885338735,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,auc,2,0.9908008319883315,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,auc,3,0.9882382773350442,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_static,auc,4,0.9925322701968256,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_static/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,eer,0,0.19594939992773674,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,eer,1,0.20217993100923165,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,eer,2,0.14357710948076985,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,eer,3,0.13783786184611108,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,eer,4,0.07882850524611276,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,auc,0,0.8920723369020175,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,auc,1,0.8878425778869813,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,auc,2,0.9318748053064538,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,auc,3,0.9477768467264506,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_centered,auc,4,0.9769931602388866,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_centered/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,eer,0,0.2075578122675354,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,eer,1,0.20575866532177373,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,eer,2,0.15999214046795168,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,eer,3,0.10873664631159258,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,eer,4,0.07686884595919513,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,auc,0,0.8776321337438917,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,auc,1,0.8782120773525244,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,auc,2,0.9205055738401606,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,auc,3,0.9583373953703029,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_velocity,auc,4,0.9782890820795632,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_velocity/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,eer,0,0.09281443784404764,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,eer,1,0.11001503117083372,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,eer,2,0.10819111398465209,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,eer,3,0.03035994258346796,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,eer,4,0.05038461859080662,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,auc,0,0.9597986385960268,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,auc,1,0.9621816664231637,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,auc,2,0.9639031160034034,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,auc,3,0.9876754947909039,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_shuffle,auc,4,0.9825672160767173,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_shuffle/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,eer,0,0.09950076327815865,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,eer,1,0.0998997530288855,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,eer,2,0.032171147525928166,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,eer,3,0.021687993664102526,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,eer,4,0.01813449554070881,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,auc,0,0.9560611282785703,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,auc,1,0.9610269625682839,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,auc,2,0.9961258322702676,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,auc,3,0.988674468133826,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed1,auc,4,0.9953995349705305,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed1/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,eer,0,0.059135925740167294,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,eer,1,0.11097910617501988,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,eer,2,0.020185259673433653,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,eer,3,0.03711483754621306,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,eer,4,0.027135284341587365,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,auc,0,0.9907776672720743,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,auc,1,0.9409066798752862,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,auc,2,0.9971851789917575,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,auc,3,0.9877780481062985,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+official_best_ckpt_val_selected,e1_seed2,auc,4,0.996450678540651,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/kfold_seed2/reeval_best.json
+earlier_mean_body_run,e1_full@best,eer,0,0.07003271567729737,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,eer,1,0.06625849605654711,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,eer,2,0.024328854186526395,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,eer,3,0.0302511332098019,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,eer,4,0.0007572801269767227,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,auc,0,0.9716414829792367,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,auc,1,0.9847979854491128,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,auc,2,0.9964237776129593,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,auc,3,0.988160512634956,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@best,auc,4,0.9999963479602224,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_best.json
+earlier_mean_body_run,e1_full@last,eer,0,0.06882732340797834,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,eer,1,0.1303762864766658,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,eer,2,0.038320533687088404,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,eer,3,0.030853687764221118,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,eer,4,0.006768990597708961,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,auc,0,0.9834280154672927,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,auc,1,0.9173246652219039,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,auc,2,0.9946179553509163,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,auc,3,0.9907032915817274,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+earlier_mean_body_run,e1_full@last,auc,4,0.9997924304919731,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/b0_kfold/reeval_last.json
+ablation_person_betas,e1_full,eer,0,0.06286423333545871,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,eer,1,0.09238280987273664,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,eer,2,0.035776219486438686,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,eer,3,0.02537376258180319,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,eer,4,0.0194699779685736,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,auc,0,0.97911475071469,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,auc,1,0.9707012834260843,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,auc,2,0.9951383615238685,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,auc,3,0.9919849927182596,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full,auc,4,0.9973437057857196,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full@last_epoch,eer,0,0.04428136271280475,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full@last_epoch,eer,1,0.09055260579970348,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full@last_epoch,eer,2,0.02711509381523581,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full@last_epoch,eer,3,0.024717009167576312,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_full@last_epoch,eer,4,0.014682521036385881,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold/summary.json
+ablation_person_betas,e1_static,eer,0,0.06195858687380681,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,eer,1,0.09659338667648873,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,eer,2,0.043206191829663815,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,eer,3,0.020774672800366212,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,eer,4,0.015324680365623388,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,auc,0,0.9800176034928276,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,auc,1,0.9742341530919264,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,auc,2,0.9929193816696971,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,auc,3,0.994526926690927,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static,auc,4,0.9913192629498329,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static@last_epoch,eer,0,0.02430488224130984,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static@last_epoch,eer,1,0.09659338667648873,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static@last_epoch,eer,2,0.020685397874856633,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static@last_epoch,eer,3,0.025278460606677572,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_static@last_epoch,eer,4,0.013245821190285615,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_static/summary.json
+ablation_person_betas,e1_shuffle,eer,0,0.07895963006809795,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,eer,1,0.09123890621672001,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,eer,2,0.14355501247491415,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,eer,3,0.01987759466800755,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,eer,4,0.009851315346990991,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,auc,0,0.9722256732430341,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,auc,1,0.963857322024134,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,auc,2,0.9350393270468069,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,auc,3,0.9928924732401508,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle,auc,4,0.9994558090073574,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle@last_epoch,eer,0,0.09257335939018381,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle@last_epoch,eer,1,0.08883672420530767,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle@last_epoch,eer,2,0.02090522629706062,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle@last_epoch,eer,3,0.021583493116717735,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,e1_shuffle@last_epoch,eer,4,0.013048392089357336,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_shuffle/summary.json
+ablation_person_betas,stats_mean_z,eer,0,0.08532818769696836,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,eer,1,0.08411408623674901,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,eer,2,0.08430191664253373,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,eer,3,0.04582847050059313,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,eer,4,0.0345950034323111,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,auc,0,0.9595550586085586,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,auc,1,0.9790176584889247,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,auc,2,0.9771542015047721,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,auc,3,0.9867442493723325,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_z,auc,4,0.9968326738528054,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,eer,0,0.10590476234298678,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,eer,1,0.1536898663412251,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,eer,2,0.14695130451614852,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,eer,3,0.05126671164799647,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,eer,4,0.028483743504094425,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,auc,0,0.9562585485802572,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,auc,1,0.9357394457863474,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,auc,2,0.9342760156922688,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,auc,3,0.988443297301823,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_z,auc,4,0.9973590303736857,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,eer,0,0.07026798765169978,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,eer,1,0.035368004041524626,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,eer,2,0.00944681249422048,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,eer,3,0.025531300149602372,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,eer,4,0.013614729629437229,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,auc,0,0.9819586474949131,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,auc,1,0.993013200627326,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,auc,2,0.999382861589561,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,auc,3,0.9949127115344937,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_mean_lda,auc,4,0.9934483428348471,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,eer,0,0.02543999419790281,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,eer,1,0.028880511510900604,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,eer,2,0.010529667259937042,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,eer,3,0.024518368484459173,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,eer,4,0.017353858403349902,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,auc,0,0.9897670842146218,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,auc,1,0.9945144982925822,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,auc,2,0.9994066801105521,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,auc,3,0.9974352896420245,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+ablation_person_betas,stats_meanstd_lda,auc,4,0.992636868809783,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json

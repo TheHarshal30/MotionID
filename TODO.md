@@ -1,5 +1,7 @@
 # MotionID next steps
 
+**Final Stage-1 numbers, ablations and limitations: see [RESULTS.md](RESULTS.md) (23 Nov 2026).**
+
 Work top to bottom. Tick each item when done and note the result.
 
 ## 0. Housekeeping
@@ -47,9 +49,9 @@ Results (5-fold speaker-disjoint, test EER mean +- std over folds, best-val chec
   still passes: 1.000 -> 0.039) but person-betas FK leaves rest-pose bone *directions* person-specific (2-4 deg
   typical, up to 12 deg at spine3; up to 3 cm joint offsets). Linear stats baselines used it (0.021 -> 0.036 with
   mean-body FK); E1 did not (0.047 -> 0.038, within fold noise).
-- [ ] Make `--zero-betas` (mean-body FK) the default for processed data and rerun E1-E4 on it
-- [ ] Add a rest-pose / bone-direction probe to the morphology sanity check (bone lengths alone miss this leak)
-- [ ] Keep LDA-on-joint-stats as a required baseline in every E1 table
+- [x] Make mean-body FK the default for processed data and rerun E1-E4 on it (23 Nov 2026; see RESULTS.md)
+- [x] Add a rest-pose / bone-direction probe to the morphology sanity check (`beat2-probe` rest_shape: 0.022 mean body, 1.000 person betas)
+- [x] Keep LDA-on-joint-stats as a required baseline in every E1 table (RESULTS.md)
 
 ## 4. Fair generated-motion test (E4 redo)
 - Note (23 Nov 2026): E4 re-run after the data loss (default speaker id, as before): real-real AUC 0.950 / EER 0.100, gen-gen 0.806 / 0.254, real-gen 0.480 / 0.525 (chance), domain probe AUC 0.969 (target 0.5) -> still fails. EMAGE generation runs in the isolated venv /mnt/disk1/vaishnavi/motionid/envs/emage-gen (transformers 4.49 pinned: cached emage_audio weights are .bin and transformers>=4.50 refuses torch.load with torch 2.5.1).
