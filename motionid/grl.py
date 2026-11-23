@@ -66,6 +66,15 @@ def _subset(index: SplitIndex, speakers) -> SplitIndex:
     return SplitIndex(clips=[c for c in index.clips if c.speaker_id in keep])
 
 
+def _sample_clip_windows(index: SplitIndex, n_clips: int, k: int, rng: np.random.Generator) -> np.ndarray:
+    """(n_clips * k, T, J, 3): k windows from each of n_clips random clips (for clip-level domain samples)."""
+    out = []
+    for c in rng.integers(0, len(index.clips), size=n_clips):
+        j = index.clips[int(c)].joints
+        out.extend(j[int(i)] for i in rng.integers(0, j.shape[0], size=k))
+    return np.stack(out, axis=0)
+
+
 def _sample_windows(index: SplitIndex, n: int, rng: np.random.Generator) -> np.ndarray:
     ci = rng.integers(0, len(index.clips), size=n)
     out = []
@@ -92,7 +101,16 @@ def fit_e1_grl(
     domain_batch: int = 32,
     seed: int = 0,
     device: torch.device | None = None,
+    clip_windows: int = 1,
+    head_hidden: int = 64,
+    head_lr_mult: float = 1.0,
 ) -> dict:
+    """clip_windows=1, default head: original window-level DANN (unbalanced: n_speakers real vs domain_batch gen).
+
+    clip_windows>1 ("v2"): balanced batches of domain_batch real and domain_batch generated *clip* samples,
+    each the L2-normalized mean of clip_windows windows from one clip, matching how E1 is evaluated
+    (clip embedding = mean of window embeddings). Wider head (head_hidden, 2 layers) with head_lr_mult x lr.
+    """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     device = device or _select_device()
@@ -101,8 +119,14 @@ def fit_e1_grl(
     n_joints = train_real.clips[0].joints.shape[2]
     n_speakers = min(n_speakers, len(train_real.pairable_speakers))
     model = IdentityEncoder(n_joints=n_joints, embed_dim=embed_dim, dropout=dropout).to(device)
-    head = nn.Sequential(nn.Linear(embed_dim, 64), nn.ReLU(), nn.Linear(64, 1)).to(device)
-    opt = torch.optim.AdamW(list(model.parameters()) + list(head.parameters()), lr=lr, weight_decay=weight_decay)
+    v2 = clip_windows > 1
+    if v2:
+        head = nn.Sequential(nn.Linear(embed_dim, head_hidden), nn.ReLU(), nn.Linear(head_hidden, head_hidden),
+                             nn.ReLU(), nn.Linear(head_hidden, 1)).to(device)
+    else:
+        head = nn.Sequential(nn.Linear(embed_dim, head_hidden), nn.ReLU(), nn.Linear(head_hidden, 1)).to(device)
+    opt = torch.optim.AdamW([{"params": model.parameters(), "lr": lr},
+                             {"params": head.parameters(), "lr": lr * head_lr_mult}], lr=lr, weight_decay=weight_decay)
     bce = nn.BCEWithLogitsLoss()
     total = epochs * steps_per_epoch
     history = []
@@ -116,13 +140,23 @@ def fit_e1_grl(
             batch = sample_contrastive_batch(train_real, n_speakers=n_speakers, rng=rng)
             x_a = torch.as_tensor(batch["x_a"], device=device)
             x_b = torch.as_tensor(batch["x_b"], device=device)
-            x_g = torch.as_tensor(_sample_windows(train_gen, domain_batch, rng), device=device)
-            z = model(torch.cat([x_a, x_b, x_g], dim=0))
             n = x_a.shape[0]
-            z_a, z_b, z_g = z[:n], z[n : 2 * n], z[2 * n :]
+            if v2:
+                x_r = torch.as_tensor(_sample_clip_windows(train_real, domain_batch, clip_windows, rng), device=device)
+                x_g = torch.as_tensor(_sample_clip_windows(train_gen, domain_batch, clip_windows, rng), device=device)
+                z = model(torch.cat([x_a, x_b, x_r, x_g], dim=0))
+                z_a, z_b = z[:n], z[n : 2 * n]
+                zr = z[2 * n : 2 * n + x_r.shape[0]].reshape(domain_batch, clip_windows, -1).mean(1)
+                zg = z[2 * n + x_r.shape[0] :].reshape(domain_batch, clip_windows, -1).mean(1)
+                z_dom = torch.nn.functional.normalize(torch.cat([zr, zg], dim=0), dim=-1)
+                y_dom = torch.cat([torch.zeros(domain_batch, device=device), torch.ones(domain_batch, device=device)])
+            else:
+                x_g = torch.as_tensor(_sample_windows(train_gen, domain_batch, rng), device=device)
+                z = model(torch.cat([x_a, x_b, x_g], dim=0))
+                z_a, z_b, z_g = z[:n], z[n : 2 * n], z[2 * n :]
+                z_dom = torch.cat([z_a, z_g], dim=0)
+                y_dom = torch.cat([torch.zeros(n, device=device), torch.ones(z_g.shape[0], device=device)])
             loss_id = infonce_paired(z_a, z_b, temperature=temperature)
-            z_dom = torch.cat([z_a, z_g], dim=0)
-            y_dom = torch.cat([torch.zeros(n, device=device), torch.ones(z_g.shape[0], device=device)])
             logits = head(grad_reverse(z_dom, lam)).squeeze(-1)
             loss_dom = bce(logits, y_dom)
             loss = loss_id + loss_dom
@@ -139,7 +173,8 @@ def fit_e1_grl(
         history.append(row)
         print(f"epoch {epoch:03d} id={row['loss_id']:.4f} dom={row['loss_domain']:.4f} head_acc={row['domain_head_acc']:.3f} lam={lam:.3f}", flush=True)
     ckpt = {"epoch": epochs, "model": model.state_dict(), "embed_dim": embed_dim, "n_joints": n_joints,
-            "input_mode": "full", "grl": {"lambda_max": lambda_max, "domain_batch": domain_batch}}
+            "input_mode": "full", "grl": {"lambda_max": lambda_max, "domain_batch": domain_batch,
+                                          "clip_windows": clip_windows, "head_hidden": head_hidden, "head_lr_mult": head_lr_mult}}
     torch.save(ckpt, out_dir / "last.pt")
     (out_dir / "history.json").write_text(json.dumps(history, indent=2))
     return {"history": history, "out_dir": str(out_dir)}

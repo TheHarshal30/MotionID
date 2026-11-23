@@ -63,3 +63,15 @@ def test_fit_e1_grl_and_e4_eval_tiny(tmp_path):
     assert mode == "full"
     res = e4_eval(model, real, gen, torch.device("cpu"))
     assert set(res) >= {"real_real", "gen_gen", "real_gen", "domain_auc"}
+
+
+def test_fit_e1_grl_v2_clip_level_tiny(tmp_path):
+    torch = pytest.importorskip("torch")
+    from motionid.grl import _load_model, fit_e1_grl
+
+    real = _index(n_speakers=4, clips=3)
+    gen = _index(n_speakers=4, clips=3, seed=500)
+    out = fit_e1_grl(real, gen, out_dir=tmp_path, epochs=1, steps_per_epoch=2, n_speakers=4, embed_dim=16,
+                     domain_batch=3, clip_windows=2, head_hidden=32, head_lr_mult=5.0, device=torch.device("cpu"))
+    assert 0.0 <= out["history"][0]["domain_head_acc"] <= 1.0
+    assert _load_model(tmp_path / "last.pt", torch.device("cpu"))[1] == "full"

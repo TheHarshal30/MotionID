@@ -285,7 +285,8 @@ def cmd_grl_kfold(args: argparse.Namespace) -> int:
 
     run_grl_kfold(processed_dir=args.processed, gen_dir=args.gen_dir, out_dir=args.out, k=args.k, n_val=args.n_val,
                   seed=args.seed, epochs=args.epochs, steps_per_epoch=args.steps_per_epoch,
-                  lambda_max=args.lambda_max, domain_batch=args.domain_batch)
+                  lambda_max=args.lambda_max, domain_batch=args.domain_batch, clip_windows=args.clip_windows,
+                  head_hidden=args.head_hidden, head_lr_mult=args.head_lr_mult)
     return 0
 
 
@@ -478,6 +479,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--steps-per-epoch", type=int, default=200)
     p.add_argument("--lambda-max", type=float, default=1.0)
     p.add_argument("--domain-batch", type=int, default=32)
+    p.add_argument("--clip-windows", type=int, default=1, help=">1 = v2: balanced clip-level domain samples")
+    p.add_argument("--head-hidden", type=int, default=64)
+    p.add_argument("--head-lr-mult", type=float, default=1.0)
     p.set_defaults(func=cmd_grl_kfold)
 
     p = sub.add_parser("e4-whose-identity", help="nearest real speaker for each generated clip (E1 space)")
