@@ -70,6 +70,7 @@ def run_kfold(
     bootstrap: int = 100,
     skip_baselines: bool = False,
     checkpoint: str = "last",
+    train_seed: int = 0,
     **fit_kwargs,
 ) -> dict:
     processed_dir, out_dir = Path(processed_dir), Path(out_dir)
@@ -97,7 +98,7 @@ def run_kfold(
             _subset(everything, fold["train"]),
             _subset(everything, fold["val"]),
             out_dir=fold_dir,
-            seed=seed + i,
+            seed=seed + i + 1000 * train_seed,  # train_seed varies training only; folds depend on seed
             bootstrap=bootstrap,
             log_index=_subset(everything, fold["test"]),
             **fit_kwargs,
@@ -137,7 +138,7 @@ def run_kfold(
     last = {"epoch": n_ep, "test_eer": at(n_ep - 1)}
     for d in (fixed, last):
         d["mean"], d["std"] = float(np.mean(d["test_eer"])), float(np.std(d["test_eer"], ddof=1))
-    summary = {"k": k, "seed": seed, "n_val": n_val, "checkpoint": checkpoint, "folds": per_fold,
+    summary = {"k": k, "seed": seed, "train_seed": train_seed, "n_val": n_val, "checkpoint": checkpoint, "folds": per_fold,
                "mean_std": {m: _agg(r) for m, r in rows.items()},
                "e1_fixed_epoch": fixed, "e1_last_epoch": last,
                "mean_val_eer_by_epoch": val_curve.tolist(),

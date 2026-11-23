@@ -204,6 +204,7 @@ def cmd_kfold(args: argparse.Namespace) -> int:
         augment=AugmentConfig(noise_std=args.noise, speed_min=args.speed_min, mirror=args.mirror),
         input_mode=args.input_mode,
         checkpoint=args.checkpoint,
+        train_seed=args.train_seed,
     )
     return 0
 
@@ -295,6 +296,14 @@ def cmd_e4_whose(args: argparse.Namespace) -> int:
                    generator_speaker=args.generator_speaker)
     return 0
 
+
+def cmd_kfold_reeval(args: argparse.Namespace) -> int:
+    from motionid.analysis import reeval_kfold
+
+    for d in args.kfold_dirs:
+        reeval_kfold(processed_dir=args.processed, kfold_dir=d, checkpoint=args.checkpoint, k=args.k, n_val=args.n_val, seed=args.seed)
+    return 0
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="motionid")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -377,6 +386,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--mirror", action="store_true", help="random left/right mirroring")
     p.add_argument("--checkpoint", type=str, default="last", choices=("last", "best"),
                    help="which per-fold checkpoint to evaluate (last epoch is the official choice)")
+    p.add_argument("--train-seed", type=int, default=0, help="replicate index: changes training randomness, not the folds")
     p.add_argument("--input-mode", type=str, default="full", choices=INPUT_MODES,
                    help="step 3 ablation: shuffle = permute frames per window, static = mean pose only")
     p.set_defaults(func=cmd_kfold)
@@ -477,6 +487,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e4_whose_identity"))
     p.add_argument("--generator-speaker", type=int, default=2, help="EMAGE release was trained on BEAT2 speaker 2 (scott)")
     p.set_defaults(func=cmd_e4_whose)
+    p = sub.add_parser("kfold-reeval", help="re-score existing k-fold runs with best.pt (val-selected) or last.pt")
+    p.add_argument("kfold_dirs", nargs="+")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--checkpoint", type=str, default="best", choices=("best", "last"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_kfold_reeval)
     return parser
 
 

@@ -153,3 +153,38 @@ def run_posture_analysis(
     for name, r in summary["results"].items():
         print(f"{name:28s} EER {r['eer']['mean']:.3f} ± {r['eer']['std']:.3f}  AUC {r['auc']['mean']:.3f}")
     return summary
+
+
+def reeval_kfold(*, processed_dir, kfold_dir, checkpoint: str = "best", k: int = 5, n_val: int = 3, seed: int = 0) -> dict:
+    """Re-score an existing k-fold run with another per-fold checkpoint (no retraining).
+
+    ``best`` = lowest val-EER epoch of that fold (val speakers only, never the test fold), so it is a
+    legitimate selection rule; ``last`` = final epoch.
+    """
+    import torch
+
+    from motionid.e1 import _select_device, embed_split
+    from motionid.encoder import IdentityEncoder
+    from motionid.kfold import _load_all, _subset, speaker_kfold
+    from motionid.metrics import verify_embeddings
+
+    processed_dir, kfold_dir = Path(processed_dir), Path(kfold_dir)
+    device = _select_device()
+    everything = _load_all(processed_dir)
+    folds = speaker_kfold(everything.speaker_ids, k=k, n_val=n_val, seed=seed)
+    rows = []
+    for i, fold in enumerate(folds):
+        payload = torch.load(kfold_dir / f"fold{i}" / f"{checkpoint}.pt", map_location=device, weights_only=False)
+        model = IdentityEncoder(n_joints=int(payload["n_joints"]), embed_dim=int(payload["embed_dim"]))
+        model.load_state_dict(payload["model"])
+        model.to(device).eval()
+        mode = str(payload.get("input_mode", "full"))
+        packed = embed_split(model, _subset(everything, fold["test"]), device, input_mode=mode, seed=seed)
+        r = verify_embeddings(packed["embeddings"], packed["speaker_ids"], packed["content_ids"], bootstrap=0)
+        rows.append({"fold": i, "test": fold["test"], "epoch": int(payload["epoch"]), "eer": float(r.eer), "auc": float(r.auc)})
+        print(f"fold {i}: epoch {payload['epoch']} eer={r.eer:.3f} auc={r.auc:.3f}", flush=True)
+    summary = {"kfold_dir": str(kfold_dir), "checkpoint": checkpoint, "folds": rows,
+               "eer": _agg([r["eer"] for r in rows]), "auc": _agg([r["auc"] for r in rows])}
+    (kfold_dir / f"reeval_{checkpoint}.json").write_text(json.dumps(summary, indent=2))
+    print(f"{kfold_dir.name} {checkpoint}: EER {summary['eer']['mean']:.3f} ± {summary['eer']['std']:.3f}", flush=True)
+    return summary
