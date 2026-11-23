@@ -116,6 +116,7 @@ def fk_clip(
     *,
     n_joints: int = 22,
     zero_betas: bool = True,
+    hands_only: bool = False,
 ) -> tuple[np.ndarray, float]:
     """Default (zero_betas=True) = mean SMPL-X body, so rest-pose bone *directions* carry no body shape.
 
@@ -123,7 +124,18 @@ def fk_clip(
     """
     packed = load_beat2_npz(path)
     betas = np.zeros_like(packed["betas"]) if zero_betas else packed["betas"]
-    joints = model.joints(packed["poses"], packed["trans"], betas, n_joints=n_joints)
+    poses, trans = packed["poses"], packed["trans"]
+    if hands_only:
+        # Fingers articulate on a fixed T-pose body: root, body, jaw and eye rotations (joints 0-24) and
+        # translation are zeroed, so finger joints move in a fixed wrist frame (no arm / posture info).
+        if n_joints != 55:
+            raise ValueError("hands_only needs n_joints=55")
+        poses = np.array(poses, copy=True)
+        poses[:, : 25 * 3] = 0.0
+        trans = np.zeros_like(trans)
+    # Hand poses are used as stored (no SMPL-X hands_mean added, i.e. smplx flat_hand_mean=True): BEAT2's
+    # mean hand pose correlates 0.92 with hands_mean, so the stored values are absolute, not offsets.
+    joints = model.joints(poses, trans, betas, n_joints=n_joints)
     return joints, packed["fps"]
 
 
@@ -177,8 +189,9 @@ def process_clip_to_canonical_windows(
     pipeline: PipelineConfig,
     *,
     zero_betas: bool = True,
+    hands_only: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, float]:
-    joints, fps = fk_clip(path, model, n_joints=pipeline.canonicalize.n_joints, zero_betas=zero_betas)
+    joints, fps = fk_clip(path, model, n_joints=pipeline.canonicalize.n_joints, zero_betas=zero_betas, hands_only=hands_only)
     windows = window_sequence(canonicalize(joints, pipeline.canonicalize), pipeline.windows)
     return windows, joints, fps
 
@@ -200,8 +213,16 @@ def prepare_beat2(
     max_clips: int | None = None,
     pipeline: PipelineConfig | None = None,
     zero_betas: bool = True,
+    hands_only: bool = False,
+    min_energy: float | None = None,
 ) -> dict:
+    from motionid.windows import WindowConfig
+
     pipeline = pipeline or PipelineConfig(canonicalize=CanonicalizeConfig(n_joints=n_joints))
+    if min_energy is not None:
+        w = pipeline.windows
+        pipeline = PipelineConfig(canonicalize=pipeline.canonicalize,
+                                  windows=WindowConfig(window_frames=w.window_frames, stride=w.stride, min_energy=min_energy, fps=w.fps))
     if pipeline.canonicalize.n_joints != n_joints:
         pipeline = PipelineConfig(
             canonicalize=CanonicalizeConfig(n_joints=n_joints),
@@ -220,7 +241,7 @@ def prepare_beat2(
     content_id = 0
     for i, clip in enumerate(clips):
         split = assign_split(clip.speaker_id, splits)
-        windows, joints, fps = process_clip_to_canonical_windows(clip.path, model, pipeline, zero_betas=zero_betas)
+        windows, joints, fps = process_clip_to_canonical_windows(clip.path, model, pipeline, zero_betas=zero_betas, hands_only=hands_only)
         rel = Path("windows") / split / f"{clip.stem}.npz"
         dest = out_dir / rel
         save_windows(
@@ -250,6 +271,8 @@ def prepare_beat2(
         "beat2_root": str(Path(beat2_root)),
         "smplx": str(Path(smplx_path)),
         "fk_betas": "zero" if zero_betas else "file",
+        "input": "hands_only" if hands_only else "full",
+        "flat_hand_mean": True,
         "n_joints": n_joints,
         "window_frames": pipeline.windows.window_frames,
         "stride": pipeline.windows.stride,
@@ -290,11 +313,31 @@ def _subsample_clips_per_speaker(
     return picked
 
 
-def _rest_shape_features(model: SmplxNeutral, betas: np.ndarray, pipeline: PipelineConfig) -> np.ndarray:
-    """Canonicalized rest pose (zero rotations) flattened: identity-free iff the body model is shared."""
+HAND_JOINTS_LEFT = tuple(range(25, 40))
+HAND_JOINTS_RIGHT = tuple(range(40, 55))
+
+
+def _rest_shape_features(model: SmplxNeutral, betas: np.ndarray, pipeline: PipelineConfig, *, bones: str = "all") -> np.ndarray:
+    """Canonicalized rest pose (zero rotations) flattened: identity-free iff the body model is shared.
+
+    bones="hands": finger joints relative to their wrist only (left 25-39 vs 20, right 40-54 vs 21).
+    """
     n = pipeline.canonicalize.n_joints
-    rest = model.joints(np.zeros((1, 165)), np.zeros((1, 3)), betas, n_joints=n)
-    return canonicalize(rest, pipeline.canonicalize).reshape(-1)
+    rest = canonicalize(model.joints(np.zeros((1, 165)), np.zeros((1, 3)), betas, n_joints=n), pipeline.canonicalize)[0]
+    if bones == "hands":
+        return np.concatenate([(rest[list(HAND_JOINTS_LEFT)] - rest[20]).reshape(-1),
+                               (rest[list(HAND_JOINTS_RIGHT)] - rest[21]).reshape(-1)])
+    return rest.reshape(-1)
+
+
+def _bone_probe(windows: np.ndarray, y: np.ndarray, n_joints: int, bones: str, seed: int) -> ProbeResult:
+    if bones == "all":
+        return run_bone_length_probe(windows, y, n_joints=n_joints, seed=seed)
+    from motionid.canonicalize import mean_bone_lengths
+    from motionid.skeleton import Skeleton
+
+    feats = mean_bone_lengths(np.asarray(windows, dtype=np.float64), Skeleton.smplx(n_joints))  # (N, J-1), bone j at j-1
+    return run_feature_probe(feats[:, 24:], y, seed=seed)  # bones whose child is a finger joint (25..54)
 
 
 def morphology_probe_beat2(
@@ -307,6 +350,7 @@ def morphology_probe_beat2(
     seed: int = 0,
     pipeline: PipelineConfig | None = None,
     zero_betas: bool = True,
+    bones: str = "all",
 ) -> dict[str, ProbeResult]:
     """Identity probes on real BEAT2.
 
@@ -334,7 +378,7 @@ def morphology_probe_beat2(
         packed = load_beat2_npz(clip.path)
         joints = model.joints(packed["poses"], packed["trans"], packed["betas"], n_joints=n_joints)
         betas_used = np.zeros_like(packed["betas"]) if zero_betas else packed["betas"]
-        rest_feats.append(_rest_shape_features(model, betas_used, pipeline))
+        rest_feats.append(_rest_shape_features(model, betas_used, pipeline, bones=bones))
         rest_spk.append(clip.speaker_id)
         raw_w, canon_w = aligned_raw_and_canonical_windows(joints, pipeline)
         if raw_w.shape[0] == 0:
@@ -365,9 +409,9 @@ def morphology_probe_beat2(
     pipe = np.concatenate(pipe_list, axis=0)
     y_pipe = np.asarray(pipe_spk, dtype=np.int32)
     return {
-        "before": run_bone_length_probe(np.concatenate(raw_list), y, n_joints=n_joints, seed=seed),
-        "after_retarget": run_bone_length_probe(np.concatenate(canon_list), y, n_joints=n_joints, seed=seed),
-        "pipeline": run_bone_length_probe(pipe, y_pipe, n_joints=n_joints, seed=seed),
+        "before": _bone_probe(np.concatenate(raw_list), y, n_joints, bones, seed),
+        "after_retarget": _bone_probe(np.concatenate(canon_list), y, n_joints, bones, seed),
+        "pipeline": _bone_probe(pipe, y_pipe, n_joints, bones, seed),
         "rest_shape": run_feature_probe(np.stack(rest_feats), np.asarray(rest_spk), seed=seed),
     }
 

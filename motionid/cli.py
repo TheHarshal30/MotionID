@@ -114,6 +114,8 @@ def cmd_prepare_beat2(args: argparse.Namespace) -> int:
         seed=args.seed,
         max_clips=max_clips,
         zero_betas=not args.person_betas,
+        hands_only=args.hands_only,
+        min_energy=args.min_energy,
     )
     n_windows = sum(int(c["n_windows"]) for c in manifest["clips"])
     print(f"wrote {args.out} clips={len(manifest['clips'])} windows={n_windows}")
@@ -130,6 +132,7 @@ def cmd_beat2_probe(args: argparse.Namespace) -> int:
         max_windows_per_clip=args.max_windows_per_clip,
         seed=args.seed,
         zero_betas=not args.person_betas,
+        bones=args.bones,
     )
     labels = {
         "before": "before canonicalization (person bones)",
@@ -342,6 +345,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-clips", type=int, default=0, help="debug cap; 0 = all clips")
     p.add_argument("--person-betas", action="store_true",
                    help="ablation only: FK with each person's betas (leaks shape via bone directions)")
+    p.add_argument("--hands-only", action="store_true",
+                   help="55 joints with root/body/jaw/eye rotations zeroed: fingers move in a fixed wrist frame")
+    p.add_argument("--min-energy", type=float, default=None, help="override the window motion-energy gate (0 keeps all)")
     p.set_defaults(func=cmd_prepare_beat2)
 
     p = sub.add_parser(
@@ -354,6 +360,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--clips-per-speaker", type=int, default=6)
     p.add_argument("--max-windows-per-clip", type=int, default=8)
     p.add_argument("--person-betas", action="store_true", help="probe the old person-betas pipeline (expected to FAIL rest_shape)")
+    p.add_argument("--bones", type=str, default="all", choices=("all", "hands"),
+                   help="hands = finger bones only (lengths) and wrist-relative finger rest positions (directions)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--json", type=str, default="")
     p.set_defaults(func=cmd_beat2_probe)
