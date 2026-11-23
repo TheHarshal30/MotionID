@@ -74,9 +74,15 @@ def evaluate_split(
 
 
 def _select_device() -> torch.device:
+    """CUDA if available; otherwise fail fast. Never fall back to CPU silently: on a shared
+    server that would turn every job into a many-core CPU job.
+    Set MOTIONID_ALLOW_CPU=1 to opt in (threads capped by MOTIONID_CPU_THREADS, default 4)."""
     if torch.cuda.is_available():
         return torch.device("cuda")
-    return torch.device("cpu")
+    if os.environ.get("MOTIONID_ALLOW_CPU") == "1":
+        torch.set_num_threads(int(os.environ.get("MOTIONID_CPU_THREADS", "4")))
+        return torch.device("cpu")
+    raise RuntimeError("CUDA is not available; refusing to run on CPU (set MOTIONID_ALLOW_CPU=1 to override)")
 
 
 def train_e1(
