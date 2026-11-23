@@ -45,6 +45,9 @@ class Collector:
         s = self.load(run / "summary.json")
         if s is None:
             return
+        if "mean_std" not in s:  # kfold rewrites summary.json after every fold; no mean_std = run did not finish
+            self.summary["missing"].append(f"{run / 'summary.json'} (incomplete: {len(s['folds'])} of 5 folds)")
+            return
         spk = [f["test"] for f in s["folds"]]
         for m in methods:
             if m not in s["folds"][0]["results"]:
@@ -104,6 +107,48 @@ class Collector:
         self.summary["kfold"][group][method]["eer"]["n_seeds"] = int(per.shape[0])
         self.summary["kfold"][group][method]["eer"]["seed_means"] = per.mean(1).tolist()
         self.summary["kfold"][group][method]["eer"]["sources"] = [str(r / "summary.json") for r in runs]
+
+    def posture_summary(self, group: str, path: Path, label: str = ""):
+        d = self.load(path)
+        if d is None:
+            return
+        self.add_folds(group, f"{label}posture_valsel", "eer", d["valsel"]["eer"]["folds"], path)
+        self.summary["kfold"][group][f"{label}posture_valsel"]["eer"]["configs"] = d["valsel"]["configs"]
+        for cfg, r in d["configs"].items():
+            self.add_folds(group, f"{label}cfg:{cfg}", "eer", r["test_eer"]["folds"], path)
+            self.add_folds(group, f"{label}cfg:{cfg}", "val_eer", r["val_eer"]["folds"], path)
+
+    def fusion_file(self, group: str, path: Path):
+        d = self.load(path)
+        if d is None:
+            return
+        for name, r in d.items():
+            self.add_folds(group, name, "eer", r["eer"]["folds"], path)
+            self.summary["kfold"][group][name]["eer"]["weights"] = r["weights"]
+            self.summary["kfold"][group][name]["eer"]["component_eer_means"] = [x["mean"] for x in r["component_eer"]]
+
+    def cross_file(self, group: str, path: Path):
+        d = self.load(path)
+        if d is None:
+            return
+        for m, r in d["results"].items():
+            for t, v in r.items():
+                self.add_folds(group, m, f"eer_{t}", v["folds"], path)
+
+    def pooled(self, group: str, method: str, parts: list[tuple[Path, str]]):
+        """Concatenate per-fold EERs from several fold seeds (15 folds); parts = (file, kind)."""
+        vals = []
+        for path, kind in parts:
+            d = self.load(path)
+            if d is None:
+                return
+            if kind == "reeval":
+                vals += [f["eer"] for f in d["folds"]]
+            elif kind.startswith("posture:"):
+                key = kind.split(":", 1)[1]
+                vals += d["valsel"]["eer"]["folds"] if key == "valsel" else d["configs"][key]["test_eer"]["folds"]
+        self.add_folds(group, method, "eer", vals, parts[0][0])
+        self.summary["kfold"][group][method]["eer"]["sources"] = [str(p) for p, _ in parts]
 
     def single(self, name: str, path: Path, pick=lambda d: d):
         d = self.load(path)
@@ -172,6 +217,47 @@ def main() -> int:
                         "real_gen": {k: d["real_gen"][k] for k in ("auc", "eer")}, "domain_auc": d["domain_probe"]["auc_grouped_cv"]})
     c.single("e4_whose_identity", runs / "e4_whose_identity" / "summary.json")
     c.single("e4_whose_identity_scott_unseen", runs / "e4_whose_identity_scott_unseen" / "summary.json")
+
+    # ------------------------------------------------------------------ round 2
+    h55, ho = Path(str(proc) + "_hands55"), Path(str(proc) + "_handsonly")
+    probe_pick = lambda d: {k: {"accuracy": d[k]["accuracy"], "chance": d[k]["chance"]} for k in ("before", "after_retarget", "pipeline", "rest_shape")} | {"pass": d["pass"]}
+    c.single("r2_probe_hands55_all_bones", h55 / "probe_all.json", probe_pick)
+    c.single("r2_probe_hands55_finger_bones", h55 / "probe_hands.json", probe_pick)
+    c.stats_run("r2_hands_body+hands", runs / "r2_stats_hands55")
+    c.stats_run("r2_hands_only", runs / "r2_stats_handsonly")
+    c.kfold_run("r2_hands_body+hands", runs / "r2_kfold_hands55", label="e1_full")
+    c.reeval("r2_hands_body+hands", "e1_full@best", runs / "r2_kfold_hands55" / "reeval_best.json")
+    for mode in ("", "_static", "_centered", "_velocity"):
+        name = "e1_" + (mode.lstrip("_") or "full")
+        c.kfold_run("r2_hands_only", runs / f"r2_kfold_handsonly{mode}", label=name)
+        c.reeval("r2_hands_only", name + "@best", runs / f"r2_kfold_handsonly{mode}" / "reeval_best.json")
+    for sd in (0, 1, 2):
+        c.posture_summary(f"r2_posture_foldseed{sd}", runs / f"r2_posture_seed{sd}" / "summary.json")
+    for arch, run in (("pdnet", "r2_kfold_pdnet"), ("stats_net", "r2_kfold_stats_net")):
+        c.kfold_run("r2_neural", runs / run, label=arch)
+        c.reeval("r2_neural", arch + "@best", runs / run / "reeval_best.json")
+    c.fusion_file("r2_fusion_best_ckpt", runs / "r2_fusion" / "round1_models.json")
+    c.fusion_file("r2_fusion_last_ckpt", runs / "r2_fusion" / "last_ckpt_models.json")
+    c.cross_file("r2_cross_condition", runs / "r2_cross_condition" / "summary.json")
+    for sd in (1, 2):
+        c.kfold_run("r2_foldseeds", runs / f"r2_kfold_e1_foldseed{sd}", label=f"e1_full_foldseed{sd}")
+    # fold seed 1 E1 has not been run: pool the fold seeds that exist, with a matched LDA pool
+    c.pooled("r2_foldseeds", "e1_full@best_foldseeds0+2", [(runs / "kfold" / "reeval_best.json", "reeval"),
+             (runs / "r2_kfold_e1_foldseed2" / "reeval_best.json", "reeval")])
+    c.pooled("r2_foldseeds", "lda_ms_foldseeds0+2", [(runs / f"r2_posture_seed{sd}" / "summary.json", "posture:lda|ms") for sd in (0, 2)])
+    c.pooled("r2_foldseeds", "lda_ms_3foldseeds", [(runs / f"r2_posture_seed{sd}" / "summary.json", "posture:lda|ms") for sd in (0, 1, 2)])
+    c.pooled("r2_foldseeds", "posture_valsel_3foldseeds", [(runs / f"r2_posture_seed{sd}" / "summary.json", "posture:valsel") for sd in (0, 1, 2)])
+    c.single("r2_cross_condition_2x2", runs / "r2_cross_condition" / "enrol_2x2.json", lambda d: d["results"])
+    c.summary["incomplete"] = {
+        "incomplete_or_missing": [
+            "r2_kfold_handsonly_velocity: 1 of 5 folds trained (no result)",
+            "r2_kfold_e1_foldseed1: never ran (E1 repeated 5-fold has fold seeds 0 and 2 only)",
+            "best.pt (val-selected) re-scores for all hands runs: missing (last-epoch numbers are complete)",
+            "r2_kfold_pdnet best.pt export: 2 of 5 folds (pdnet reported at last epoch; no fusion/cross-condition/bootstrap for pdnet)",
+            "r2_fusion/last_ckpt_models.json (fusion weights from last-epoch val scores): not run",
+        ]}
+    for f in sorted((runs / "r2_paired").glob("*.json")) if (runs / "r2_paired").exists() else []:
+        c.single(f"r2_paired_{f.stem}", f, lambda d: {k: v for k, v in d.items() if k != "per_fold"})
 
     out.mkdir(parents=True, exist_ok=True)
     with (out / "per_fold.csv").open("w", newline="") as fh:

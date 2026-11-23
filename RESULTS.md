@@ -1,4 +1,4 @@
-# MotionID Stage 1 — final results (23 Nov 2026)
+# MotionID Stage 1 — final results (23 Nov 2026; Round 2 added 24 Nov 2026)
 
 All numbers come from the GPU server (`/home/vaishnavi/MotionID`, branch `step3-time-ablations`; nothing pushed).
 Result files live under `/mnt/disk1/vaishnavi/motionid/runs/`. Per-fold numbers for charts are in
@@ -7,6 +7,8 @@ Result files live under `/mnt/disk1/vaishnavi/motionid/runs/`. Per-fold numbers 
 Regenerate both with `python scripts/collect_results.py`.
 
 ## In plain language
+
+*Round 2 (hands, stronger posture/dynamics models, cross-condition, variance) is summarised [below](#round-2-24-nov-2026). A few items are still to be completed; they are listed there.*
 
 - **People can be recognised from motion alone.** On speakers never seen in training, a same-person / different-person
   check makes about **5% equal errors** (5-fold EER 0.053 ± 0.036; chance 50%).
@@ -191,6 +193,199 @@ seed spread (± 0.005), so which 5 people are in the test fold dominates.
    rather than adversarially hiding it.
 5. **Variance control.** Report repeated k-fold (several fold seeds) × training seeds; 25 speakers make single runs
    unreliable.
+
+## Round 2 (24 Nov 2026)
+
+Same official rules as above:
+- mean-body FK;
+- speaker-disjoint 5-fold;
+- val-only checkpoint/config selection, with the last epoch as secondary;
+- the bone-length and bone-direction probes must pass for every new input;
+- mean ± std over folds.
+
+The bar was LDA on joint mean + std, **0.036 ± 0.025** (fold seed 0).
+
+> **Still to be completed.** Missing or incomplete:
+> - **hands-only velocity E1:** 1 of 5 folds, so no result;
+> - **E1 on fold seed 1:** never ran, so repeated-k-fold E1 uses fold seeds 0 and 2 only;
+> - **val-selected (`best.pt`) scores for the hands runs:** missing; their last-epoch numbers are complete;
+> - **`pdnet` val-selected export:** 2 of 5 folds, so `pdnet` is reported at the last epoch, with only a sign test against LDA;
+> - **fusion weights picked on last-epoch val scores:** not run.
+>
+> Everything below that has a number is complete (5 folds). See `results/summary.json` → `incomplete`.
+
+### Round 2 in plain language
+
+- **Hands add nothing for the body model.**
+  - Adding the 30 finger joints to the body gives the same error: LDA 0.035 vs 0.036, E1 0.062 vs 0.065.
+  - Hands alone do identify people, but much less well than the body: hands-only LDA 0.103, hands-only E1 0.156.
+- **Movement matters more in the hands than in the body.**
+  - Body: movement-only E1 is about 2.9× worse than posture-only (0.158 vs 0.055).
+  - Hands: finger movement-only is only about 1.2× worse than finger posture-only (0.198 vs 0.166).
+- **Nothing beats the linear posture baseline.** None of these do:
+  - covariance features, velocity statistics, PLDA, WCCN or window-level LDA;
+  - a learned posture network;
+  - a jointly trained posture + movement network;
+  - val-weighted fusions.
+
+  The best of them are within ±0.003 EER of LDA, and paired tests find no significant difference.
+- **The 0.036 bar is partly a lucky fold partition.** Over three different 5-fold partitions (15 folds), LDA averages
+  **0.054 ± 0.038** and E1 **0.055 ± 0.040** (fold seeds 0 + 2). E1 and LDA are statistically indistinguishable.
+  Which 5 people are held out matters far more than the method.
+- **Changing recording condition costs about +0.05 EER (3–4×) for every model.**
+  - BEAT2 has two recording types: ~1-min clips and ~10-min recordings.
+  - With balanced enrolment, the long recordings are not harder in themselves (LDA 0.021 vs 0.017).
+  - Enrolling on one type and testing on the other is what hurts.
+  - The learned posture network is the most condition-specific (+0.10).
+
+### R2-A Hands (55 joints)
+
+**Hand convention: `flat_hand_mean=True`** (hand poses used as stored, no SMPL-X hand mean added).
+- **Data:** BEAT2's average hand pose (216k frames) correlates 0.92 with SMPL-X `hands_mean`, and is closer to it than
+  to zero (1.46 vs 2.34). So the stored poses are absolute; adding the mean would double the finger curl.
+- **Code:** PantoMatrix's renderer uses `flat_hand_mean=False`, which conflicts with the data.
+- **Identity:** the offset is the same for everyone, so either choice is identity-neutral.
+
+**Hands-only input:** root, body, jaw and eye rotations and the translation are zeroed. Fingers then articulate in a
+fixed wrist frame (5.6 mm mean motion), with no arm or posture information. The motion-energy gate is off.
+
+| Probe (25 speakers, chance 0.040) | All 54 bones | Finger bones only | Source |
+|---|---|---|---|
+| Before canonicalization (person bones) | 1.000 | 1.000 | `processed_hands55/probe_all.json`, `probe_hands.json` |
+| After canonicalization | 0.039 | 0.039 | same |
+| Pipeline output | 0.039 | 0.039 | same |
+| Rest-pose bone directions | 0.022 → pass | 0.022 → pass | same |
+
+Finger bones are 47.5 mm on average and vary 3.9 mm across speakers (up to 9.8 mm), so the "before" signal is real.
+Person-shaped finger rest positions differ from the mean body by up to 2.2 mm, and the mean-body pipeline removes that.
+
+| 5-fold test EER (fold seed 0) | Body (22 j, round 1) | Body + hands (55 j) | Hands only | Source |
+|---|---|---|---|---|
+| LDA, joint mean + std | 0.036 ± 0.025 | **0.035 ± 0.026** | **0.103 ± 0.035** | `runs/r2_stats_hands55`, `runs/r2_stats_handsonly` |
+| LDA, joint mean only | 0.041 ± 0.022 | 0.037 ± 0.018 | 0.124 ± 0.037 | same |
+| E1 full (last epoch) | 0.065 ± 0.041 | 0.062 ± 0.027 | 0.156 ± 0.063 | `runs/r2_kfold_hands55`, `runs/r2_kfold_handsonly` |
+| E1 posture only (static) | 0.055 ± 0.056 | — | 0.166 ± 0.066 | `runs/r2_kfold_handsonly_static` |
+| E1 movement only (centered) | 0.158 ± 0.066 | — | 0.198 ± 0.037 | `runs/r2_kfold_handsonly_centered` |
+| E1 movement only (velocity) | 0.148 ± 0.079 | — | **incomplete** | — |
+| Movement-only / posture-only EER ratio | ≈ 2.9 | — | **≈ 1.2** | |
+
+**Answer: yes, movement matters relatively more in the hands than in the body.** Finger movement alone is nearly as
+identifying as finger posture. Adding movement spread (std) to finger posture also helps LDA more for hands
+(0.124 → 0.103, −17%) than for the body (0.041 → 0.036, −12%). In absolute terms, though, hands carry far less identity
+than body posture and add nothing on top of it.
+
+### R2-B Posture + dynamics models
+
+Stronger posture baselines (`runs/r2_posture_seed0/summary.json`). Every config is fitted on the fold's train speakers,
+and the config is chosen per fold on val EER:
+
+| Posture model | Test EER | Note |
+|---|---|---|
+| **Val-selected config per fold** | 0.039 ± 0.026 | picks PLDA / LDA / window-LDA on various feature sets |
+| LDA, mean + std + velocity stats | 0.035 ± 0.028 | best fixed config, not selectable on val |
+| LDA, mean + std + low-rank covariance + velocity stats | 0.036 ± 0.025 | |
+| **LDA, mean + std (bar)** | **0.036 ± 0.025** | |
+| LDA, mean + std + covariance | 0.037 ± 0.022 | |
+| WCCN + length-norm (best feature set) | 0.039 ± 0.028 | |
+
+Learned models (5-fold, fold seed 0):
+
+| Model | Last epoch | Val-selected | Source |
+|---|---|---|---|
+| E1 (ST-GCN) | 0.065 ± 0.041 | 0.055 ± 0.036 | `runs/kfold` |
+| `stats`: posture-only MLP on window mean/std, InfoNCE | 0.057 ± 0.037 | 0.056 ± 0.028 | `runs/r2_kfold_stats_net` |
+| `pdnet`: posture MLP + ST-GCN movement residual, trained jointly | 0.074 ± 0.043 | 2/5 folds only (0.071, 0.080) | `runs/r2_kfold_pdnet` |
+
+Late fusion, with the weight chosen per fold on val (`runs/r2_fusion/round1_models.json`):
+
+| Fusion | Test EER | Weight on LDA |
+|---|---|---|
+| E1 movement-only (centered) + LDA | **0.034 ± 0.026** | 0.8–1.0 (mostly LDA) |
+| E1 velocity + LDA | 0.040 ± 0.029 | 0.4–0.9 |
+| E1 full + LDA | 0.051 ± 0.031 | 0–0.4 |
+| E1 static / shuffle + LDA | 0.061 / 0.071 | 0–0.3 |
+
+Caveat: E1's checkpoints were chosen on the same val speakers, so its val scores are optimistic and fusion over-trusts
+E1. The planned fix (weights picked on last-epoch val scores) has not been run yet.
+
+**Best new model by the val-only rule** (`runs/r2_paired/best_new_selection.json`): **`pdnet`**. Mean val EERs were
+`pdnet` 0.025, val-selected posture 0.031, `stats` 0.037; for reference E1 0.028 and LDA 0.063. The val sets are 3 speakers,
+and every candidate's val number is optimistic (its epoch or config was picked on val). `pdnet`'s test EER (0.074) is the
+worst of the three, and LDA, which has the worst val number, has the best test number. Val is not a reliable
+model-selection signal at this scale.
+
+### R2-C Cross-condition (BEAT2 recording type)
+
+The stem field `{id}_{name}_{type}_…` takes two values:
+- **type 0:** 1,464 clips of about 65 s;
+- **type 1:** 156 recordings of about 10 min.
+
+Every speaker has both. Type 0 looks like short monologue segments and type 1 like long conversations; that is inferred from the durations, not verified.
+All tests use fixed 20-window (~31.5 s) segments, 2 per test clip.
+
+**2×2 enrol/test** (`runs/r2_cross_condition/enrol_2x2.json`). The template is the mean of 10 segments from distinct
+clips of the enrolment type. Probes are all test-type segments, never from an enrolment clip. EER is averaged over 20
+draws per fold, then reported as mean ± std over 5 folds.
+
+| Model | Enrol 1-min → test 1-min | Enrol 10-min → test 1-min | Enrol 1-min → test 10-min | Enrol 10-min → test 10-min | Mismatch (test 1-min / test 10-min) |
+|---|---|---|---|---|---|
+| LDA mean + std | 0.017 ± 0.017 | 0.070 ± 0.052 | 0.073 ± 0.039 | 0.021 ± 0.019 | **+0.054 / +0.052** |
+| Posture, val-selected | 0.017 ± 0.018 | 0.091 ± 0.075 | 0.061 ± 0.033 | 0.033 ± 0.040 | +0.074 / +0.028 |
+| E1 full | 0.025 ± 0.023 | 0.066 ± 0.055 | 0.085 ± 0.073 | 0.038 ± 0.037 | +0.041 / +0.047 |
+| `stats` network | 0.023 ± 0.023 | 0.124 ± 0.054 | 0.129 ± 0.057 | 0.047 ± 0.037 | **+0.101 / +0.082** |
+
+Mismatch = cross minus same, within each test type. With balanced enrolment, long recordings are not harder than short
+clips. Condition mismatch is real and costs every model about +0.04 to +0.10 EER.
+
+Segment-pair version (`runs/r2_cross_condition/summary.json`), same condition vs cross condition:
+
+| Model | Same | Cross |
+|---|---|---|
+| LDA | 0.036 | 0.097 |
+| Posture, val-selected | 0.044 | 0.104 |
+| E1 | 0.057 | 0.108 |
+| E1 velocity | 0.160 | 0.269 |
+| `stats` network | 0.052 | 0.152 |
+
+`pdnet` is missing here: its window exports are incomplete.
+
+### R2-D Variance: repeated 5-fold (3 fold seeds) and paired tests
+
+| Method | Fold seed 0 | Fold seed 1 | Fold seed 2 | Pooled |
+|---|---|---|---|---|
+| LDA mean + std | 0.036 ± 0.025 | 0.060 ± 0.038 | 0.065 ± 0.048 | **0.054 ± 0.038** (15 folds) |
+| Posture, val-selected | 0.039 ± 0.026 | 0.047 ± 0.022 | 0.059 ± 0.048 | 0.049 ± 0.032 (15 folds) |
+| E1, val-selected | 0.055 ± 0.036 | **not run** | 0.055 ± 0.048 | 0.055 ± 0.040 (10 folds) |
+
+Sources: `runs/r2_posture_seed{0,1,2}`, `runs/kfold`, `runs/r2_kfold_e1_foldseed2`.
+
+Paired comparisons (`runs/r2_paired/*.json`). The difference is A − B in EER, with a speaker bootstrap of 1,000 draws
+(per fold, resampling test speakers):
+
+| A vs B | Folds | Mean EER A / B | A better on | Sign test p | Bootstrap 95% CI of mean diff |
+|---|---|---|---|---|---|
+| Val-selected posture vs LDA | 15 | 0.049 / 0.054 | 9 / 15 | 0.61 | [−0.009, +0.007] |
+| E1 vs LDA | 10 | 0.055 / 0.050 | 6 / 10 | 0.75 | [−0.011, +0.023] |
+| `stats` network vs LDA | 5 | 0.056 / 0.036 | 0 / 5 | 0.06 | [−0.005, +0.045] |
+| **`pdnet` (best new by val rule) vs LDA** | 5 | 0.074 / 0.036 (last epoch) | 0 / 5 | 0.06 | n/a (exports incomplete) |
+
+**Conclusion of round 2:** no new model beats LDA on mean + std of canonical joints. The only candidates within noise
+are other linear posture models and an LDA-dominated fusion. E1 vs LDA is a statistical tie once fold-partition
+variance is accounted for.
+
+### Round 2 next steps
+
+1. Complete the remaining items:
+   - hands-only velocity;
+   - E1 on fold seed 1;
+   - `best.pt` scores for the hands runs;
+   - the `pdnet` export, fusion with last-epoch weights, and `pdnet` cross-condition.
+2. Use leave-several-speakers-out with more fold seeds (or speaker-level bootstrap everywhere). With 25 speakers the
+   partition dominates.
+3. Model selection needs bigger val sets, or nested CV. Val EER on 3 speakers picked the worst test model in round 2.
+4. Cross-condition is the realistic setting. Train with condition-balanced positives (enrol and probe from different
+   recording types) and measure the mismatch penalty, which is currently 3–4×.
+
 
 ## Reproduce
 

@@ -699,3 +699,953 @@ ablation_person_betas,stats_meanstd_lda,auc,1,0.9945144982925822,3 7 20 27 28,/m
 ablation_person_betas,stats_meanstd_lda,auc,2,0.9994066801105521,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
 ablation_person_betas,stats_meanstd_lda,auc,3,0.9974352896420245,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
 ablation_person_betas,stats_meanstd_lda,auc,4,0.992636868809783,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs_archive/kfold_stats/summary.json
+r2_hands_body+hands,stats_mean_z,eer,0,0.15386157177674106,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,eer,1,0.15424546773630604,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,eer,2,0.2176901499996004,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,eer,3,0.12712596127822212,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,eer,4,0.05240378515744812,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,auc,0,0.925317755023682,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,auc,1,0.9291585570525097,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,auc,2,0.8550449740996839,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,auc,3,0.9443295446671524,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_z,auc,4,0.9861388146080514,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,eer,0,0.14899234574539533,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,eer,1,0.19860662943408486,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,eer,2,0.23033552311870695,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,eer,3,0.1372212189734548,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,eer,4,0.05181946514718355,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,auc,0,0.9264027997894476,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,auc,1,0.8832712358690584,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,auc,2,0.8397377664921286,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,auc,3,0.9399518259138852,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_z,auc,4,0.9919163182375642,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,eer,0,0.04002965029436657,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,eer,1,0.05846369998211606,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,eer,2,0.030115923023773576,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,eer,3,0.04491514963685682,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,eer,4,0.011518443970831726,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,auc,0,0.9864845608632622,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,auc,1,0.985220479733962,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,auc,2,0.9962644329639319,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,auc,3,0.9824627276709262,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_mean_lda,auc,4,0.9994757668196314,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,eer,0,0.027415676223693643,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,eer,1,0.0741622340929621,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,eer,2,0.029412243745450095,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,eer,3,0.039205671802010345,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,eer,4,0.0028164888713788513,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,auc,0,0.9943865951103891,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,auc,1,0.9835518798673039,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,auc,2,0.9971936295169318,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,auc,3,0.9850009215498824,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_body+hands,stats_meanstd_lda,auc,4,0.9999701440320697,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_hands55/summary.json
+r2_hands_only,stats_mean_z,eer,0,0.11440818717986304,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,eer,1,0.25425962157494153,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,eer,2,0.15981126721508343,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,eer,3,0.1002872058855371,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,eer,4,0.15190446220310316,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,auc,0,0.9525192853633406,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,auc,1,0.8196489983317584,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,auc,2,0.9222569261552338,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,auc,3,0.9550849383812791,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_z,auc,4,0.9276325120195223,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,eer,0,0.12940391339186702,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,eer,1,0.2403205092887656,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,eer,2,0.18921770129998133,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,eer,3,0.16086795062919224,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,eer,4,0.13172410531057907,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,auc,0,0.9510796071255655,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,auc,1,0.839827640077339,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,auc,2,0.8887040766885825,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,auc,3,0.9184893536715891,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_z,auc,4,0.9389389068163105,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,eer,0,0.12324679926036405,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,eer,1,0.1672368032304814,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,eer,2,0.15418354544302532,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,eer,3,0.08165913969421984,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,eer,4,0.09207414110742608,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,auc,0,0.9308860592709355,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,auc,1,0.9196185111506202,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,auc,2,0.9213585223736654,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,auc,3,0.9750521476987108,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_mean_lda,auc,4,0.9652758000345018,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,eer,0,0.11927741321120883,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,eer,1,0.1472895326022624,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,eer,2,0.11098840211628935,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,eer,3,0.08081078975599437,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,eer,4,0.057007343856977075,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,auc,0,0.9568059644741326,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,auc,1,0.9336932994514717,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,auc,2,0.9561966526243583,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,auc,3,0.9752794403162358,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_only,stats_meanstd_lda,auc,4,0.9849374264286009,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_stats_handsonly/summary.json
+r2_hands_body+hands,e1_full,eer,0,0.07681314990116936,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,eer,1,0.09103188776754262,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,eer,2,0.07314590962476822,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,eer,3,0.026147943022258716,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,eer,4,0.04125758554726985,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,auc,0,0.9790125347649263,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,auc,1,0.9646811267752052,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,auc,2,0.981197082550112,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,auc,3,0.9862158209836778,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_body+hands,e1_full,auc,4,0.9959717397611184,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_hands55/summary.json
+r2_hands_only,e1_full,eer,0,0.11683118723661318,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,eer,1,0.2017278127283686,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,eer,2,0.2295771721439208,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,eer,3,0.07225469436941348,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,eer,4,0.15794268213003676,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,auc,0,0.9444357164658829,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,auc,1,0.8814617301991212,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,auc,2,0.8466475368280562,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,auc,3,0.9699419474353796,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_full,auc,4,0.926396456202509,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly/summary.json
+r2_hands_only,e1_static,eer,0,0.12310563607572261,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,eer,1,0.23872451346225682,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,eer,2,0.2110185286311615,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,eer,3,0.07599134589438795,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,eer,4,0.1830652882723037,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,auc,0,0.9224422330157006,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,auc,1,0.841765981438199,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,auc,2,0.8625255179131472,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,auc,3,0.9732338148832628,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_static,auc,4,0.9127099211275002,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_static/summary.json
+r2_hands_only,e1_centered,eer,0,0.18505841647006802,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,eer,1,0.1893356710802902,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,eer,2,0.25797285214122145,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,eer,3,0.15622717681274062,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,eer,4,0.20208312285367502,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,auc,0,0.8865227667677432,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,auc,1,0.8914252139197169,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,auc,2,0.8279624712841459,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,auc,3,0.9160478578708058,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_hands_only,e1_centered,auc,4,0.8742044414313789,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_handsonly_centered/summary.json
+r2_posture_foldseed0,posture_valsel,eer,0,0.04925050401337286,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,posture_valsel,eer,1,0.07671692440700362,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,posture_valsel,eer,2,0.024867376739108566,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,posture_valsel,eer,3,0.03726317654175307,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,posture_valsel,eer,4,0.009239929893608074,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,eer,0,0.03424897132190752,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,eer,1,0.07697294193422148,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,eer,2,0.03085217699270408,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,eer,3,0.030747032803695694,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,eer,4,0.006795500053910329,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,val_eer,0,0.08089767749567287,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,val_eer,1,0.044978089890284734,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,val_eer,2,0.01943798597337109,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,val_eer,3,0.008157248331174323,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms,val_eer,4,0.1604559639761453,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,eer,0,0.038165496496720866,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,eer,1,0.08446269529302339,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,eer,2,0.03633102938432439,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,eer,3,0.024518368484459173,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,eer,4,0.009279786742396354,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,val_eer,0,0.09007192011253834,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,val_eer,1,0.04406654146603972,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,val_eer,2,0.009069780902584819,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,val_eer,3,0.012318476578176297,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms,val_eer,4,0.1338827372618896,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,eer,0,0.04738635021572715,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,eer,1,0.09234462404874488,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,eer,2,0.038012888059638074,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,eer,3,0.028715698807734766,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,eer,4,0.01889177566768553,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,val_eer,0,0.03916329806207365,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,val_eer,1,0.044203181020166876,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,val_eer,2,0.025715240308366145,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,val_eer,3,0.02270192396177234,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms,val_eer,4,0.11903227175000446,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,eer,0,0.035107563388678945,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,eer,1,0.10292288594634663,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,eer,2,0.039579022863297536,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,eer,3,0.02507004043160463,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,eer,4,0.013411551623787413,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,val_eer,0,0.097671751413898,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,val_eer,1,0.04158214055417751,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,val_eer,2,0.01974563095106683,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,val_eer,3,0.02059240476254002,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms,val_eer,4,0.12071581490468283,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,eer,0,0.06449311515870201,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,eer,1,0.0944744642103829,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,eer,2,0.02264175666883703,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,eer,3,0.01714683064905779,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,eer,4,0.014607071758462542,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,val_eer,0,0.09464769150853722,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,val_eer,1,0.045123929080363036,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,val_eer,2,0.0004592007197922635,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,val_eer,3,0.02337309800517769,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms,val_eer,4,0.18691457472573142,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,eer,0,0.03582499227080893,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,eer,1,0.07201063687137237,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,eer,2,0.03174253918444799,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,eer,3,0.03726317654175307,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,eer,4,0.009804599472936987,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,val_eer,0,0.07805907988120665,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,val_eer,1,0.0440300281822646,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,val_eer,2,0.032449428616402,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,val_eer,3,0.005337308620718757,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov,val_eer,4,0.10242470358372761,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,eer,0,0.04346982504091375,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,eer,1,0.07310005649121157,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,eer,2,0.036463040601282096,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,eer,3,0.027916657983339047,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,eer,4,0.012992962047024652,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,val_eer,0,0.0867803439642369,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,val_eer,1,0.046300127496970184,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,val_eer,2,0.018596495778210556,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,val_eer,3,0.007807208771605954,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov,val_eer,4,0.09228170391628499,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,eer,0,0.03945919107633944,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,eer,1,0.09243186117151883,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,eer,2,0.04225534828090496,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,eer,3,0.03591403726365589,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,eer,4,0.038926052557643406,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,val_eer,0,0.0386182611018238,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,val_eer,1,0.04342827215004907,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,val_eer,2,0.03833985998252604,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,val_eer,3,0.018842206964698398,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov,val_eer,4,0.1264523154249595,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,eer,0,0.061282405907095897,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,eer,1,0.10345127143370972,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,eer,2,0.08144414715388157,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,eer,3,0.05168628733097963,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,eer,4,0.04816598245125148,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,val_eer,0,0.1578460017886101,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,val_eer,1,0.10700952354871465,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,val_eer,2,0.08586826785439983,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,val_eer,3,0.022371507636112977,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov,val_eer,4,0.16568279410228443,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,eer,0,0.05975924583253632,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,eer,1,0.09426752409231812,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,eer,2,0.023350674789536143,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,eer,3,0.01740886876424176,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,eer,4,0.013803446415376458,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,val_eer,0,0.0926423287650312,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,val_eer,1,0.043378137699865656,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,val_eer,2,0.0006503454574764279,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,val_eer,3,0.017811711519902407,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov,val_eer,4,0.1576912672442855,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,eer,0,0.03229070873450079,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,eer,1,0.08116176167802179,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,eer,2,0.028279956125646488,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,eer,3,0.02601584675809636,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,eer,4,0.005792405137910659,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,val_eer,0,0.07091155439464956,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,val_eer,1,0.03578380256468734,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,val_eer,2,0.0037878392515982265,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,val_eer,3,0.007846455239423851,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+dyn,val_eer,4,0.14081432304960123,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,eer,0,0.04041189193287183,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,eer,1,0.09142408927483309,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,eer,2,0.030670732921659283,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,eer,3,0.022346320571773402,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,eer,4,0.007964510732384088,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,val_eer,0,0.07601235380216126,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,val_eer,1,0.03925277846834476,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,val_eer,2,0.0019137141235929332,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,val_eer,3,0.010177933202684232,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+dyn,val_eer,4,0.14057539723270304,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,eer,0,0.04925050401337286,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,eer,1,0.09724160571099706,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,eer,2,0.034215323525154905,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,eer,3,0.028222534546678238,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,eer,4,0.024850281897042633,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,val_eer,0,0.03268355410431924,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,val_eer,1,0.04608133305434903,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,val_eer,2,0.010866994786166177,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,val_eer,3,0.020854669544650213,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+dyn,val_eer,4,0.09420531334522148,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,eer,0,0.04112932081500181,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,eer,1,0.07880860485502077,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,eer,2,0.04787202155003519,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,eer,3,0.038596073088472585,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,eer,4,0.01955599470449889,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,val_eer,0,0.1194232074520494,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,val_eer,1,0.10672233801402253,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,val_eer,2,0.023074269482872847,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,val_eer,3,0.01845292093731219,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+dyn,val_eer,4,0.1575247604697407,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,eer,0,0.06253485257129535,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,eer,1,0.09482850600405249,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,eer,2,0.024867376739108566,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,eer,3,0.01678518173246693,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,eer,4,0.014487871870042454,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,val_eer,0,0.10513816095330367,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,val_eer,1,0.04824174988771453,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,val_eer,2,0.00038228947536832875,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,val_eer,3,0.025464053520765296,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+dyn,val_eer,4,0.17061926378459405,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,eer,0,0.03358440331411937,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,eer,1,0.07671692440700362,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,eer,2,0.028912105544027168,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,eer,3,0.03080495957008799,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,eer,4,0.009239929893608074,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,val_eer,0,0.0736881070058067,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,val_eer,1,0.030208823178290205,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,val_eer,2,0.009643215115637312,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,val_eer,3,0.006767431484987577,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:lda|ms+cov+dyn,val_eer,4,0.08812473683946423,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,eer,0,0.04108226642012133,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,eer,1,0.08836282275412197,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,eer,2,0.03306674856004771,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,eer,3,0.024066307338720602,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,eer,4,0.012408456707787743,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,val_eer,0,0.07973555409749558,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,val_eer,1,0.03658153223716464,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,val_eer,2,0.004974296673290853,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,val_eer,3,0.008526911124651584,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:wccn|ms+cov+dyn,val_eer,4,0.13633517676860984,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,eer,0,0.04342857712549467,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,eer,1,0.09790074244103754,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,eer,2,0.03879333604027999,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,eer,3,0.0321795401518221,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,eer,4,0.04196833512916491,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,val_eer,0,0.03306448316047689,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,val_eer,1,0.04135878195108448,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,val_eer,2,0.017831916827473898,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,val_eer,3,0.016246345118799417,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:plda|ms+cov+dyn,val_eer,4,0.1058445930688476,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,eer,0,0.058994762555525854,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,eer,1,0.10798326749638922,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,eer,2,0.08801690281414629,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,eer,3,0.09588518329377321,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,eer,4,0.05216482939369095,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,val_eer,0,0.12897770640603984,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,val_eer,1,0.10177642830766495,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,val_eer,2,0.07197801276737202,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,val_eer,3,0.014126484527480531,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:pca_lda|ms+cov+dyn,val_eer,4,0.13320724436762327,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,eer,0,0.060141487471041574,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,eer,1,0.0948829900402299,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,eer,2,0.02601595170421571,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,eer,3,0.016620600005549213,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,eer,4,0.014235198055753785,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,val_eer,0,0.1030400670643504,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,val_eer,1,0.04347840660023248,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,val_eer,2,0.0006503454574764279,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,val_eer,3,0.020861832285944078,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed0,cfg:win_lda|ms+cov+dyn,val_eer,4,0.1619312596169067,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_posture_foldseed1,posture_valsel,eer,0,0.02761477071650739,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,posture_valsel,eer,1,0.03370064279155188,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,posture_valsel,eer,2,0.0712337448424992,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,posture_valsel,eer,3,0.0316627746716317,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,posture_valsel,eer,4,0.06977873453908313,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,eer,0,0.06112541164388602,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,eer,1,0.032925849403122126,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,eer,2,0.08604368585668581,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,eer,3,0.013732865456238382,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,eer,4,0.10812411384306811,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,val_eer,0,0.10612756351392716,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,val_eer,1,0.00010683227341061995,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,val_eer,2,0.12873249000150128,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,val_eer,3,0.029004862366408847,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms,val_eer,4,0.021341012191316927,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,eer,0,0.060861151524926216,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,eer,1,0.03279958677685953,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,eer,2,0.08281255054119269,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,eer,3,0.011180040785451385,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,eer,4,0.09994726285575957,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,val_eer,0,0.10272229874502603,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,val_eer,1,5.351600128438403e-05,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,val_eer,2,0.1693285541683852,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,val_eer,3,0.031248340108032253,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms,val_eer,4,0.020067875198319693,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,eer,0,0.02761477071650739,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,eer,1,0.03370064279155188,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,eer,2,0.10109669393528523,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,eer,3,0.03774286190811152,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,eer,4,0.14093411026962224,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,val_eer,0,0.017246326905417837,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,val_eer,2,0.17189252873024047,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,val_eer,3,0.022328144871981266,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms,val_eer,4,0.02861335000661594,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,eer,0,0.033983018317438746,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,eer,1,0.021585169880624432,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,eer,2,0.11847942663470593,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,eer,3,0.060811336621322154,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,eer,4,0.12669709859252343,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,val_eer,0,0.12882614018977656,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,val_eer,1,0.00010683227341061995,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,val_eer,2,0.18327026571305238,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,val_eer,3,0.04796749103221787,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms,val_eer,4,0.015818872173859543,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,eer,0,0.027489255444947736,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,eer,1,0.011702249770431578,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,eer,2,0.055917285148160925,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,eer,3,0.03454330400157182,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,eer,4,0.14120730596765455,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,val_eer,0,0.05998431282522194,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,val_eer,2,0.16355981113336893,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,val_eer,3,0.017516498256181817,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms,val_eer,4,0.023693172938750437,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,eer,0,0.10006053755961358,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,eer,1,0.03640955004591369,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,eer,2,0.0746242272231814,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,eer,3,0.01678069107004648,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,eer,4,0.09762769305252966,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,val_eer,0,0.12059993878175697,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,val_eer,1,0.0004808450949269193,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,val_eer,2,0.12242938587027369,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,val_eer,3,0.0704026679067679,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov,val_eer,4,0.01612966526560996,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,eer,0,0.09494897260356838,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,eer,1,0.03179522497704318,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,eer,2,0.07350879776685781,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,eer,3,0.013668821317722412,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,eer,4,0.06977873453908313,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,val_eer,0,0.10955195898377716,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,val_eer,2,0.16014097865507043,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,val_eer,3,0.06660982260695306,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov,val_eer,4,0.014992831359711073,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,eer,0,0.07005018584849326,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,eer,1,0.03482552800734616,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,eer,2,0.09323754243240337,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,eer,3,0.03777458594837445,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,eer,4,0.09784469343292873,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,val_eer,0,0.040872742577288006,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,val_eer,1,0.0002136645468212954,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,val_eer,2,0.16996954780884904,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,val_eer,3,0.06506065477791978,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov,val_eer,4,0.02559929705759941,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,eer,0,0.10062998673447693,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,eer,1,0.056456611570247915,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,eer,2,0.16724647840068418,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,eer,3,0.05813790764007621,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,eer,4,0.11811881131053246,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,val_eer,0,0.1365836394245485,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,val_eer,1,0.001976297193517728,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,val_eer,2,0.21003165033783788,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,val_eer,3,0.11591261719222481,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov,val_eer,4,0.043994407843449046,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,eer,0,0.03683076027552434,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,eer,1,0.013567493112947675,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,eer,2,0.05241688855637672,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,eer,3,0.0316627746716317,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,eer,4,0.13989348825950135,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,val_eer,0,0.06355218855218855,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,val_eer,1,0.00010683227341061995,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,val_eer,2,0.14769491893815212,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,val_eer,3,0.01596453421893468,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov,val_eer,4,0.02206999638618489,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,eer,0,0.06434097627271276,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,eer,1,0.03034894398530761,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,eer,2,0.07508598107344513,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,eer,3,0.011019632410166288,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,eer,4,0.09387759218913905,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,val_eer,0,0.1249330425466789,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,val_eer,1,0.00010683227341061995,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,val_eer,2,0.1342877682188544,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,val_eer,3,0.02734906199312309,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+dyn,val_eer,4,0.025171824112659537,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,eer,0,0.06441733554715975,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,eer,1,0.02604453627180902,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,eer,2,0.0688924009005735,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,eer,3,0.009679473965251876,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,eer,4,0.08689323466011921,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,val_eer,0,0.12138429752066118,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,val_eer,2,0.1774478069475936,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,val_eer,3,0.029004862366408847,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+dyn,val_eer,4,0.021486597120237663,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,eer,0,0.04406765142401338,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,eer,1,0.044214876033057834,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,eer,2,0.08463165927583977,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,eer,3,0.03323427353893012,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,eer,4,0.13764855736533296,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,val_eer,0,0.03962924701561066,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,val_eer,1,5.331627212623591e-05,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,val_eer,2,0.1591794881943747,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,val_eer,3,0.0269217328994805,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+dyn,val_eer,4,0.03099547538004501,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,eer,0,0.05746516898610236,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,eer,1,0.03039485766758493,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,eer,2,0.10968048008599313,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,eer,3,0.05305530625621159,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,eer,4,0.09758100771172667,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,val_eer,0,0.1151476890113254,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,val_eer,1,0.0015491678290332853,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,val_eer,2,0.13829387860717424,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,val_eer,3,0.0638319837691184,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+dyn,val_eer,4,0.060940832081385087,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,eer,0,0.027412896170500738,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,eer,1,0.031135215794306684,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,eer,2,0.049278809288505566,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,eer,3,0.03326599757919299,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,eer,4,0.14039290613364688,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,val_eer,0,0.049414600550964166,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,val_eer,1,0.00010683227341061995,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,val_eer,2,0.15987379810696475,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,val_eer,3,0.017088370245906745,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+dyn,val_eer,4,0.02877855816944562,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,eer,0,0.09898377674095564,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,eer,1,0.02863292011019284,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,eer,2,0.0712337448424992,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,eer,3,0.011873465994613103,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,eer,4,0.08847304353840302,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,val_eer,0,0.12074341903887358,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,val_eer,1,0.0002136645468212954,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,val_eer,2,0.11046417124828237,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,val_eer,3,0.07579699866195158,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:lda|ms+cov+dyn,val_eer,4,0.019260398067815942,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,eer,0,0.09304573738371857,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,eer,1,0.02806473829201104,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,eer,2,0.07371233884375833,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,eer,3,0.01087657619998814,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,eer,4,0.06896664015400401,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,val_eer,0,0.11485116314661767,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,val_eer,2,0.1517549447860726,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,val_eer,3,0.0734468883760757,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:wccn|ms+cov+dyn,val_eer,4,0.017023857623307603,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,eer,0,0.07444632188964362,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,eer,1,0.03515840220385678,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,eer,2,0.09584814765062022,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,eer,3,0.03485425255360812,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,eer,4,0.10688032414611934,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,val_eer,0,0.0531450872359963,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,val_eer,1,0.00026718054810567944,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,val_eer,2,0.14625278311168763,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,val_eer,3,0.06612897751202615,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:plda|ms+cov+dyn,val_eer,4,0.02784511934393008,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,eer,0,0.13372414507777058,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,eer,1,0.05082070707070707,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,eer,2,0.19951649163478646,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,eer,3,0.061928234668415905,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,eer,4,0.13391718827448673,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,val_eer,0,0.16674318947046218,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,val_eer,1,0.0014425352847808135,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,val_eer,2,0.13824036260588984,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,val_eer,3,0.15004542868234427,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:pca_lda|ms+cov+dyn,val_eer,4,0.0558946933185078,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,eer,0,0.03079540109159965,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,eer,1,0.026159320477502284,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,eer,2,0.04662981971912954,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,eer,3,0.03238103601247347,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,eer,4,0.13795662297840947,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,val_eer,0,0.049414600550964166,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,val_eer,1,5.331627212623591e-05,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,val_eer,2,0.15148756450880885,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,val_eer,3,0.016981338243337977,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed1,cfg:win_lda|ms+cov+dyn,val_eer,4,0.0259008083075275,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed1/summary.json
+r2_posture_foldseed2,posture_valsel,eer,0,0.0007315811873280648,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,posture_valsel,eer,1,0.13088120021671218,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,posture_valsel,eer,2,0.04575347131926616,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,posture_valsel,eer,3,0.04757480341572119,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,posture_valsel,eer,4,0.07158346855997795,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,eer,0,0.0103256545799335,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,eer,1,0.1342765501262233,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,eer,2,0.046663040598533226,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,eer,3,0.04259269731719005,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,eer,4,0.0892664733618509,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,val_eer,0,0.001674754356489259,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,val_eer,1,0.00047298748257228174,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,val_eer,2,0.0008041679463242974,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,val_eer,3,0.004137671906748252,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms,val_eer,4,0.16108138375344855,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,eer,0,0.007111691902489462,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,eer,1,0.13088120021671218,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,eer,2,0.05515728833590333,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,eer,3,0.04475164084804892,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,eer,4,0.0872391815583674,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,val_eer,0,0.0008373771782446295,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,val_eer,2,0.0007272567019003626,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,val_eer,3,0.00804726698394324,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms,val_eer,4,0.15185394901994093,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,eer,0,0.01404975952217467,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,eer,1,0.15155531348341805,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,eer,2,0.05396798071957308,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,eer,3,0.0458476115252396,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,eer,4,0.07158346855997795,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,val_eer,0,0.0003657280976489342,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,val_eer,1,0.021774155863019014,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,val_eer,2,0.005510408637507051,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,val_eer,3,0.00738001080111393,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms,val_eer,4,0.1426265142864333,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,eer,0,0.012529747987036134,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,eer,1,0.14742394900346972,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,eer,2,0.05144758866469123,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,eer,3,0.04435974605645987,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,eer,4,0.08107140616767197,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,val_eer,0,0.002302787240172745,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,val_eer,1,0.0022728789864466655,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,val_eer,2,0.0004592007197922635,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,val_eer,3,0.003977541596662059,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms,val_eer,4,0.19394537086844782,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,eer,0,0.0007315811873280648,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,eer,1,0.15315183686643385,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,eer,2,0.04575347131926616,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,eer,3,0.04799320766351166,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,eer,4,0.06858352703555928,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,val_eer,0,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,val_eer,1,0.0008639210130984348,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,val_eer,2,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,val_eer,3,0.0005233607364029142,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms,val_eer,4,0.17354737030850392,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,eer,0,0.00804739306060899,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,eer,1,0.14345454231075147,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,eer,2,0.04054054054054056,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,eer,3,0.04225400676697609,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,eer,4,0.09101394459557072,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,val_eer,0,0.002301538404506611,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,val_eer,1,0.006068128759458566,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,val_eer,2,0.0012237796705288654,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,val_eer,3,0.0037152368106275076,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov,val_eer,4,0.180672184315909,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,eer,0,0.002948851330678382,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,eer,1,0.12437752878929348,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,eer,2,0.04584931184063856,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,eer,3,0.04487788509070707,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,eer,4,0.0838959713836594,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,val_eer,0,0.0018311381595770497,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,val_eer,1,0.0024683457517097425,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,val_eer,2,0.0016456581414848342,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,val_eer,3,0.007219880491027738,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov,val_eer,4,0.17840032212501844,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,eer,0,0.01692306200213388,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,eer,1,0.15221006097912415,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,eer,2,0.04928125713462482,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,eer,3,0.04697009165863171,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,eer,4,0.08039294889165641,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,val_eer,0,0.0004186885891223425,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,val_eer,1,0.033949085841344956,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,val_eer,2,0.012857620154183045,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,val_eer,3,0.02611132982167318,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov,val_eer,4,0.17694541176322554,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,eer,0,0.02165182858508991,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,eer,1,0.16798278982374842,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,eer,2,0.07182300880633985,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,eer,3,0.047647843417004274,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,eer,4,0.11086670135311513,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,val_eer,0,0.001935810306857677,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,val_eer,1,0.03639674992528501,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,val_eer,2,0.008839047169313014,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,val_eer,3,0.06739887216336424,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov,val_eer,4,0.2625831658220322,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,eer,0,0.0009953117955964217,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,eer,1,0.16426755887540204,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,eer,2,0.048338418375008685,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,eer,3,0.04757480341572119,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,eer,4,0.0951550242407729,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,val_eer,0,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,val_eer,1,0.00022615290740126862,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,val_eer,2,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,val_eer,3,0.00010467214728057175,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov,val_eer,4,0.16998983922060845,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,eer,0,0.011998144555007579,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,eer,1,0.1316466092609883,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,eer,2,0.04397538546813516,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,eer,3,0.04060004020674986,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,eer,4,0.08822110341984629,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,val_eer,0,0.0025638431905411073,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,val_eer,2,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,val_eer,3,0.007744490063096786,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+dyn,val_eer,4,0.16447942520817016,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,eer,0,0.009894888056984675,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,eer,1,0.13090454288711367,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,eer,2,0.0491355123927288,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,eer,3,0.04153658348878759,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,eer,4,0.08822050736185605,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,val_eer,0,0.0020921941099454676,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,val_eer,2,0.00026805598210809917,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,val_eer,3,0.008793709207234827,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+dyn,val_eer,4,0.15913825266051987,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,eer,0,0.01758568270686666,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,eer,1,0.14895707254095056,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,eer,2,0.04985828422269675,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,eer,3,0.048318736150111063,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,eer,4,0.08912222503569234,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,val_eer,0,0.007904620373182979,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,val_eer,1,0.018077605395627,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,val_eer,2,0.00719792252133087,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,val_eer,3,0.009213646632023304,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+dyn,val_eer,4,0.1633434941127249,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,eer,0,0.021645240216966066,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,eer,1,0.146180159306521,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,eer,2,0.06727317845016721,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,eer,3,0.034302658098206505,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,eer,4,0.10082839474643748,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,val_eer,0,0.006697768590290957,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,val_eer,1,0.0044737084952157615,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,val_eer,2,0.00019114473768416438,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,val_eer,3,0.01323790454182799,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+dyn,val_eer,4,0.18164862577818042,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,eer,0,0.0010788297529366834,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,eer,1,0.15905983792694034,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,eer,2,0.05375966493665371,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,eer,3,0.04455235660410768,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,eer,4,0.06547106122524504,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,val_eer,0,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,val_eer,2,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,val_eer,3,0.008473448587062386,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+dyn,val_eer,4,0.16352248740912706,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,eer,0,0.009374015208571803,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,eer,1,0.13678516674159377,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,eer,2,0.040770374657080166,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,eer,3,0.04042077705168891,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,eer,4,0.09103758861127037,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,val_eer,0,0.002826147976575659,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,val_eer,1,0.0036611552920252635,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,val_eer,2,0.001032634932844701,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,val_eer,3,0.00795383435765793,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:lda|ms+cov+dyn,val_eer,4,0.1596264733916556,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,eer,0,0.006357584133795386,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,eer,1,0.12418617652822445,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,eer,2,0.04471479203827762,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,eer,3,0.04168915185867482,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,eer,4,0.08702400118511003,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,val_eer,0,0.0025638431905411073,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,val_eer,1,0.0025403952293873676,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,val_eer,2,0.0015314246482246046,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,val_eer,3,0.010096491287744482,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:wccn|ms+cov+dyn,val_eer,4,0.1614003630197962,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,eer,0,0.01763870497621977,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,eer,1,0.1552201127364526,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,eer,2,0.04877168468102198,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,eer,3,0.04867744778920531,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,eer,4,0.09341503697362613,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,val_eer,0,0.00439747902145048,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,val_eer,1,0.031089806559109062,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,val_eer,2,0.012971853647443275,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,val_eer,3,0.024019135711727715,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:plda|ms+cov+dyn,val_eer,4,0.17030881848695614,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,eer,0,0.038288633397589415,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,eer,1,0.12105681778884392,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,eer,2,0.1288092028876688,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,eer,3,0.05075667762248773,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,eer,4,0.08409558776578047,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,val_eer,0,0.007274089818167224,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,val_eer,1,0.04366769269942766,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,val_eer,2,0.005626908877518625,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,val_eer,3,0.0683409214888895,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:pca_lda|ms+cov+dyn,val_eer,4,0.20446822633057452,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,eer,0,0.0010708606463155426,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,eer,1,0.15836186326382407,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,eer,2,0.04917854905996928,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,eer,3,0.044585539756602476,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,eer,4,0.08777398656621466,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,val_eer,0,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,val_eer,1,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,val_eer,2,0.0,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,val_eer,3,0.006594345278676519,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_posture_foldseed2,cfg:win_lda|ms+cov+dyn,val_eer,4,0.16821594959246783,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed2/summary.json
+r2_neural,pdnet,eer,0,0.10298799241958631,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,eer,1,0.13228821660396511,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,eer,2,0.06303961186393572,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,eer,3,0.051027960423308746,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,eer,4,0.02285743945763015,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,auc,0,0.9710774510592297,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,auc,1,0.9374377212763435,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,auc,2,0.9856048003718667,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,auc,3,0.9780320544988796,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,pdnet,auc,4,0.9969575691653008,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_pdnet/summary.json
+r2_neural,stats_net,eer,0,0.047921367997796616,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,eer,1,0.10968274643711588,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,eer,2,0.07778964233928395,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,eer,3,0.033083662443299244,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,eer,4,0.016945278444382414,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,auc,0,0.9860671151606011,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,auc,1,0.9582391760721503,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,auc,2,0.98115531315656,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,auc,3,0.9824546354189286,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net,auc,4,0.9942575976778454,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/summary.json
+r2_neural,stats_net@best,eer,0,0.054307947624240585,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,eer,1,0.08107460288636051,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,eer,2,0.08484043919511594,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,eer,3,0.04250435049948327,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,eer,4,0.018421279152353913,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,auc,0,0.9786003112419067,5 12 13 23 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,auc,1,0.9759989601805903,3 7 20 27 28,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,auc,2,0.9761611723786269,1 4 10 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,auc,3,0.9797043069995663,6 9 15 16 22,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_neural,stats_net@best,auc,4,0.992799846049023,2 11 17 18 21,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_stats_net/reeval_best.json
+r2_fusion_best_ckpt,kfold+r2_posture_seed0,eer,0,0.09888324966525097,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold+r2_posture_seed0,eer,1,0.07784991036748805,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold+r2_posture_seed0,eer,2,0.029615214004174058,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold+r2_posture_seed0,eer,3,0.022823823021148854,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold+r2_posture_seed0,eer,4,0.03364511275768652,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_velocity+r2_posture_seed0,eer,0,0.04925050401337286,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_velocity+r2_posture_seed0,eer,1,0.08030109145694087,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_velocity+r2_posture_seed0,eer,2,0.024867376739108566,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_velocity+r2_posture_seed0,eer,3,0.03726317654175307,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_velocity+r2_posture_seed0,eer,4,0.009239929893608074,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_centered+r2_posture_seed0,eer,0,0.03424897132190752,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_centered+r2_posture_seed0,eer,1,0.07697294193422148,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_centered+r2_posture_seed0,eer,2,0.02667543697082778,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_centered+r2_posture_seed0,eer,3,0.026780828626292715,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_centered+r2_posture_seed0,eer,4,0.004889230337340131,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_static+r2_posture_seed0,eer,0,0.0969249870778443,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_static+r2_posture_seed0,eer,1,0.09428928115226984,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_static+r2_posture_seed0,eer,2,0.04869609272421198,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_static+r2_posture_seed0,eer,3,0.023917968343180593,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_static+r2_posture_seed0,eer,4,0.03947070104809203,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_shuffle+r2_posture_seed0,eer,0,0.06926242592082549,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_shuffle+r2_posture_seed0,eer,1,0.1010817902881521,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_shuffle+r2_posture_seed0,eer,2,0.10841094240685614,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_shuffle+r2_posture_seed0,eer,3,0.023514635391575146,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_fusion_best_ckpt,kfold_shuffle+r2_posture_seed0,eer,4,0.050437822832181706,,/mnt/disk1/vaishnavi/motionid/runs/r2_fusion/round1_models.json
+r2_cross_condition,lda_ms,eer_same_cond0,0,0.030117653211131662,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond0,1,0.0470057575301612,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond0,2,0.05019635019776393,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond0,3,0.046044725561767336,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond0,4,0.00041132340950922016,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond1,0,0.09722222222222221,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond1,1,0.143596404420254,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond1,2,0.08026829402386057,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond1,3,0.07042718126340097,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond1,4,0.09749362073596561,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_cross,0,0.1220472440944882,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_cross,1,0.17269329416664836,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_cross,2,0.07007720235966483,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_cross,3,0.06858163049791434,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_cross,4,0.05030956088486524,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond,0,0.030870865062664815,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond,1,0.04803016977537645,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond,2,0.050797114097148634,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond,3,0.04797884473941025,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,lda_ms,eer_same_cond,4,0.0028069973945549125,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond0,0,0.048611466948875415,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond0,1,0.06894123244128986,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond0,2,0.02525049987965013,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond0,3,0.05870802121919699,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond0,4,0.010884939782480566,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond1,0,0.1222222222222222,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond1,1,0.1335903568090604,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond1,2,0.03888339106053109,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond1,3,0.0839793281653747,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond1,4,0.079973028023995,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_cross,0,0.15994094488188976,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_cross,1,0.16542078611044125,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_cross,2,0.04861063934108148,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_cross,3,0.085981473414647,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_cross,4,0.05925886074692448,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond,0,0.049536819298673256,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond,1,0.06959545983890196,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond,2,0.02589333839042906,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond,3,0.06052287369269835,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,posture_valsel,eer_same_cond,4,0.012243121892531815,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond0,0,0.1096303041275872,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond0,1,0.0849812211513622,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond0,2,0.02493577667981786,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond0,3,0.03798968091948386,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond0,4,0.024352608734225015,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond1,0,0.18888888888888888,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond1,1,0.05767909175875527,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond1,2,0.03299384243223925,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond1,3,0.060098136236186706,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond1,4,0.12727191333154264,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_cross,0,0.18626968503937008,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_cross,1,0.1518549371213948,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_cross,2,0.06299258402452837,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_cross,3,0.04745363403558796,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_cross,4,0.0935473883557445,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond,0,0.11029242195848518,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond,1,0.08489807442520717,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond,2,0.02613046975243355,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond,3,0.038832137434795834,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_full,eer_same_cond,4,0.02601950852385094,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond0,0,0.19354617545625402,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond0,1,0.20988493889599252,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond0,2,0.17035383330150694,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond0,3,0.139036087212771,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond0,4,0.07989868545048401,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond1,0,0.20694444444444443,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond1,1,0.22031172686788716,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond1,2,0.16634366925064598,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond1,3,0.22991230963769316,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond1,4,0.14124194198227238,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_cross,0,0.28198818897637795,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_cross,1,0.3774159487325632,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_cross,2,0.2080001182126841,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_cross,3,0.22764140794128518,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_cross,4,0.2504173328484626,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond,0,0.19379508967621334,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond,1,0.20999038672768422,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond,2,0.17022326011338823,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond,3,0.14264165903331855,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,e1_velocity,eer_same_cond,4,0.08120545330681894,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond0,0,0.04379772090809097,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond0,1,0.0636779913100041,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond0,2,0.0803990280874347,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond0,3,0.05862150559901702,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond0,4,0.0023871815601013945,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond1,0,0.0847222222222222,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond1,1,0.08268733850129201,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond1,2,0.032107317609544224,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond1,3,0.1737657375336742,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond1,4,0.14341872593786376,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_cross,0,0.22096456692913385,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_cross,1,0.1600865174532886,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_cross,2,0.131378235199348,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_cross,3,0.14009698901737155,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_cross,4,0.10512422533814252,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond,0,0.04462433017906725,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond,1,0.06454978721620849,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond,2,0.0799760612568105,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond,3,0.0642884998567547,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_cross_condition,stats_net,eer_same_cond,4,0.00469113680766166,,/mnt/disk1/vaishnavi/motionid/runs/r2_cross_condition/summary.json
+r2_foldseeds,e1_full_foldseed2,eer,0,0.009674829872951044,9 17 20 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,eer,1,0.038056045463452884,7 15 22 28 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,eer,2,0.044671755371037125,3 12 13 18 23,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,eer,3,0.06495201882945323,1 11 16 21 27,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,eer,4,0.0981319178074821,2 4 5 6 10,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,auc,0,0.9995891466883202,9 17 20 24 25,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,auc,1,0.9842035945608238,7 15 22 28 30,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,auc,2,0.9891533904693968,3 12 13 18 23,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,auc,3,0.9866832110510977,1 11 16 21 27,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full_foldseed2,auc,4,0.9703961487067084,2 4 5 6 10,/mnt/disk1/vaishnavi/motionid/runs/r2_kfold_e1_foldseed2/summary.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,0,0.10212940035281481,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,1,0.0850346471210317,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,2,0.029615214004174058,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,3,0.025580028343735496,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,4,0.03364511275768652,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,5,0.0011609669717795902,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,6,0.07095019077589883,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,7,0.046138817364593215,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,8,0.028603128721486862,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,e1_full@best_foldseeds0+2,eer,9,0.1286125581775237,,/mnt/disk1/vaishnavi/motionid/runs/kfold/reeval_best.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,0,0.03424897132190752,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,1,0.07697294193422148,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,2,0.03085217699270408,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,3,0.030747032803695694,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,4,0.006795500053910329,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,5,0.0103256545799335,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,6,0.1342765501262233,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,7,0.046663040598533226,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,8,0.04259269731719005,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_foldseeds0+2,eer,9,0.0892664733618509,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,0,0.03424897132190752,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,1,0.07697294193422148,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,2,0.03085217699270408,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,3,0.030747032803695694,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,4,0.006795500053910329,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,5,0.06112541164388602,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,6,0.032925849403122126,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,7,0.08604368585668581,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,8,0.013732865456238382,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,9,0.10812411384306811,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,10,0.0103256545799335,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,11,0.1342765501262233,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,12,0.046663040598533226,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,13,0.04259269731719005,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,lda_ms_3foldseeds,eer,14,0.0892664733618509,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,0,0.04925050401337286,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,1,0.07671692440700362,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,2,0.024867376739108566,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,3,0.03726317654175307,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,4,0.009239929893608074,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,5,0.02761477071650739,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,6,0.03370064279155188,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,7,0.0712337448424992,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,8,0.0316627746716317,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,9,0.06977873453908313,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,10,0.0007315811873280648,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,11,0.13088120021671218,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,12,0.04575347131926616,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,13,0.04757480341572119,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
+r2_foldseeds,posture_valsel_3foldseeds,eer,14,0.07158346855997795,,/mnt/disk1/vaishnavi/motionid/runs/r2_posture_seed0/summary.json
