@@ -115,9 +115,12 @@ def fk_clip(
     model: SmplxNeutral,
     *,
     n_joints: int = 22,
+    zero_betas: bool = False,
 ) -> tuple[np.ndarray, float]:
+    """zero_betas=True uses the mean SMPL-X body, so rest-pose bone *directions* carry no body shape."""
     packed = load_beat2_npz(path)
-    joints = model.joints(packed["poses"], packed["trans"], packed["betas"], n_joints=n_joints)
+    betas = np.zeros_like(packed["betas"]) if zero_betas else packed["betas"]
+    joints = model.joints(packed["poses"], packed["trans"], betas, n_joints=n_joints)
     return joints, packed["fps"]
 
 
@@ -169,8 +172,10 @@ def process_clip_to_canonical_windows(
     path: str | Path,
     model: SmplxNeutral,
     pipeline: PipelineConfig,
+    *,
+    zero_betas: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, float]:
-    joints, fps = fk_clip(path, model, n_joints=pipeline.canonicalize.n_joints)
+    joints, fps = fk_clip(path, model, n_joints=pipeline.canonicalize.n_joints, zero_betas=zero_betas)
     windows = window_sequence(canonicalize(joints, pipeline.canonicalize), pipeline.windows)
     return windows, joints, fps
 
@@ -191,6 +196,7 @@ def prepare_beat2(
     seed: int = 0,
     max_clips: int | None = None,
     pipeline: PipelineConfig | None = None,
+    zero_betas: bool = False,
 ) -> dict:
     pipeline = pipeline or PipelineConfig(canonicalize=CanonicalizeConfig(n_joints=n_joints))
     if pipeline.canonicalize.n_joints != n_joints:
@@ -211,7 +217,7 @@ def prepare_beat2(
     content_id = 0
     for i, clip in enumerate(clips):
         split = assign_split(clip.speaker_id, splits)
-        windows, joints, fps = process_clip_to_canonical_windows(clip.path, model, pipeline)
+        windows, joints, fps = process_clip_to_canonical_windows(clip.path, model, pipeline, zero_betas=zero_betas)
         rel = Path("windows") / split / f"{clip.stem}.npz"
         dest = out_dir / rel
         save_windows(
@@ -240,6 +246,7 @@ def prepare_beat2(
     manifest = {
         "beat2_root": str(Path(beat2_root)),
         "smplx": str(Path(smplx_path)),
+        "fk_betas": "zero" if zero_betas else "file",
         "n_joints": n_joints,
         "window_frames": pipeline.windows.window_frames,
         "stride": pipeline.windows.stride,

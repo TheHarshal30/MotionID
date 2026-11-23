@@ -112,6 +112,7 @@ def cmd_prepare_beat2(args: argparse.Namespace) -> int:
         n_test=args.n_test,
         seed=args.seed,
         max_clips=max_clips,
+        zero_betas=args.zero_betas,
     )
     n_windows = sum(int(c["n_windows"]) for c in manifest["clips"])
     print(f"wrote {args.out} clips={len(manifest['clips'])} windows={n_windows}")
@@ -293,6 +294,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--n-test", type=int, default=4)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--max-clips", type=int, default=0, help="debug cap; 0 = all clips")
+    p.add_argument("--zero-betas", action="store_true",
+                   help="FK with the mean body (betas=0): removes shape from rest-pose bone directions")
     p.set_defaults(func=cmd_prepare_beat2)
 
     p = sub.add_parser(

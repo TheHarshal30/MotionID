@@ -57,3 +57,34 @@ def test_two_speakers_differ_before_canonicalize():
     canon_b_l = sequence_bone_lengths(canon_b, skel.parents).mean(axis=(0, 1))
     assert np.mean(np.abs(bone_a[1:] - bone_b[1:])) > 0.005
     assert np.allclose(canon_a_l[1:], canon_b_l[1:], atol=1e-5)
+
+
+def test_zero_betas_fk_ignores_body_shape(tmp_path):
+    """Mean-body FK: two clips with identical poses but different betas give identical joints."""
+    import numpy as np
+    from motionid.beat2 import fk_clip
+    from motionid.smplx_fk import SmplxNeutral
+    from motionid.skeleton import PARENTS
+
+    rng = np.random.default_rng(0)
+    n_verts, n_betas = 60, 300
+    j_reg = rng.uniform(size=(55, n_verts)); j_reg /= j_reg.sum(1, keepdims=True)
+    model = SmplxNeutral(
+        v_template=rng.normal(size=(n_verts, 3)),
+        shapedirs=rng.normal(size=(n_verts, 3, n_betas)) * 0.01,
+        j_regressor=j_reg,
+        parents=np.asarray(PARENTS),
+    )
+    poses = rng.normal(0, 0.3, size=(5, 165)).astype(np.float32)
+    trans = np.zeros((5, 3), dtype=np.float32)
+    paths = []
+    for k in range(2):
+        p = tmp_path / f"{k + 1}_spk_0_1_1.npz"
+        np.savez(p, poses=poses, trans=trans, betas=rng.normal(size=n_betas).astype(np.float32), mocap_frame_rate=np.array(30))
+        paths.append(p)
+    a, _ = fk_clip(paths[0], model, zero_betas=True)
+    b, _ = fk_clip(paths[1], model, zero_betas=True)
+    assert np.allclose(a, b)
+    a1, _ = fk_clip(paths[0], model)
+    b1, _ = fk_clip(paths[1], model)
+    assert not np.allclose(a1, b1)
