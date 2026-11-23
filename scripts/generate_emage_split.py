@@ -17,6 +17,8 @@ def main() -> int:
     parser.add_argument("--save-folder", default="/mnt/disk1/vaishnavi/motionid/generated/emage/npz")
     parser.add_argument("--panto", default="/mnt/disk1/sai/explore_emage/PantoMatrix")
     parser.add_argument("--max-clips", type=int, default=0)
+    parser.add_argument("--shard", type=int, default=0, help="process recs[shard::num_shards]")
+    parser.add_argument("--num-shards", type=int, default=1)
     args = parser.parse_args()
 
     os.chdir(args.panto)
@@ -29,7 +31,8 @@ def main() -> int:
     import librosa
     from models.emage_audio import EmageAudioModel, EmageVQVAEConv, EmageVAEConv, EmageVQModel
 
-    recs = [c for c in json.loads(Path(args.manifest).read_text())["clips"] if c["split"] == args.split]
+    recs = [c for c in json.loads(Path(args.manifest).read_text())["clips"] if args.split == "all" or c["split"] == args.split]
+    recs = recs[args.shard :: args.num_shards]
     if args.max_clips:
         recs = recs[: args.max_clips]
     wav_root = Path(args.wav_root)

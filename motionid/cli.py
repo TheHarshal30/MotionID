@@ -19,6 +19,7 @@ from motionid.e2 import DEFAULT_EMAGE_ROOT, run_e2
 from motionid.e3 import run_e3
 from motionid.augment import AugmentConfig
 from motionid.ablate import INPUT_MODES, run_stats_kfold
+from motionid.analysis import run_posture_analysis
 from motionid.kfold import run_kfold
 from motionid.e4 import DEFAULT_GEN_DIR, run_e4
 from motionid.canonicalize import CanonicalizeConfig, canonicalize
@@ -263,6 +264,37 @@ def cmd_eval_e4(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def cmd_posture_analysis(args: argparse.Namespace) -> int:
+    run_posture_analysis(processed_dir=args.processed, runs_dir=args.runs, out_dir=args.out,
+                         k=args.k, n_val=args.n_val, seed=args.seed)
+    return 0
+
+
+def cmd_e4_kfold(args: argparse.Namespace) -> int:
+    from motionid.grl import e4_kfold
+
+    e4_kfold(processed_dir=args.processed, gen_dir=args.gen_dir, kfold_dir=args.kfold_dir, out_dir=args.out,
+             k=args.k, n_val=args.n_val, seed=args.seed)
+    return 0
+
+
+def cmd_grl_kfold(args: argparse.Namespace) -> int:
+    from motionid.grl import run_grl_kfold
+
+    run_grl_kfold(processed_dir=args.processed, gen_dir=args.gen_dir, out_dir=args.out, k=args.k, n_val=args.n_val,
+                  seed=args.seed, epochs=args.epochs, steps_per_epoch=args.steps_per_epoch,
+                  lambda_max=args.lambda_max, domain_batch=args.domain_batch)
+    return 0
+
+
+def cmd_e4_whose(args: argparse.Namespace) -> int:
+    from motionid.grl import whose_identity
+
+    whose_identity(processed_dir=args.processed, gen_dir=args.gen_dir, ckpt=args.ckpt, out_dir=args.out,
+                   generator_speaker=args.generator_speaker)
+    return 0
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="motionid")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -405,6 +437,46 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--bootstrap", type=int, default=200)
     p.add_argument("--seed", type=int, default=0)
     p.set_defaults(func=cmd_eval_e4)
+    p = sub.add_parser("posture-analysis", help="step 2: E1+LDA score fusion and per-body-part LDA on the k-folds")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--runs", type=str, default=str(DEFAULT_RUNS))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "posture_analysis"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_posture_analysis)
+
+    gen_default = str(DEFAULT_GEN_DIR.parent / "emage_default_id" / "npz")
+    p = sub.add_parser("e4-kfold", help="E4 per fold (real-real, gen-gen, real-gen, domain AUC) for a k-fold run")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--gen-dir", type=str, default=gen_default)
+    p.add_argument("--kfold-dir", type=str, default=str(DEFAULT_RUNS / "kfold"))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e4_kfold"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=cmd_e4_kfold)
+
+    p = sub.add_parser("grl-kfold", help="domain-adversarial E1 (gradient reversal), train-speaker generations only")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--gen-dir", type=str, default=gen_default)
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "grl_kfold"))
+    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--n-val", type=int, default=3)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--epochs", type=int, default=20)
+    p.add_argument("--steps-per-epoch", type=int, default=200)
+    p.add_argument("--lambda-max", type=float, default=1.0)
+    p.add_argument("--domain-batch", type=int, default=32)
+    p.set_defaults(func=cmd_grl_kfold)
+
+    p = sub.add_parser("e4-whose-identity", help="nearest real speaker for each generated clip (E1 space)")
+    p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
+    p.add_argument("--gen-dir", type=str, default=gen_default)
+    p.add_argument("--ckpt", type=str, default=str(DEFAULT_RUNS / "e1" / "last.pt"))
+    p.add_argument("--out", type=str, default=str(DEFAULT_RUNS / "e4_whose_identity"))
+    p.add_argument("--generator-speaker", type=int, default=2, help="EMAGE release was trained on BEAT2 speaker 2 (scott)")
+    p.set_defaults(func=cmd_e4_whose)
     return parser
 
 
