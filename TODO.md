@@ -23,11 +23,36 @@ base 0.046±0.036 · aug (noise+speed) 0.040±0.027 · aug+dropout0.3+wd1e-2 0.0
 - Finding: the "overfitting" was mostly noise from the 3-speaker val set. Mean test EER by epoch is flat to slightly improving through epoch 20. Use the last epoch; keep light augmentation optional.
 
 ## 3. What is the model learning?
-- [ ] Baseline with time removed (per-window mean/std of joints only)
-- [ ] Baseline with shuffled frame order
-- [ ] Compare to E1; write down whether identity is posture or dynamics
+Results (5-fold speaker-disjoint, test EER mean +- std over folds, best-val checkpoint; runs under
+/mnt/disk1/vaishnavi/motionid/runs/{kfold,kfold_static,kfold_shuffle,kfold_stats,b0_*}/summary.json, 23 Nov 2026).
+"person betas" = data as built so far; "mean body" = `prepare-beat2 --zero-betas` (processed_betas0).
+
+| Input | person betas | mean body |
+|---|---|---|
+| E1 full motion | 0.047 +- 0.030 | 0.038 +- 0.029 |
+| E1 static (each 3 s window = its mean pose) | 0.048 +- 0.033 | 0.051 +- 0.032 |
+| E1 shuffled frame order | 0.069 +- 0.055 | - |
+| LDA on per-window joint mean+std (no network) | 0.021 +- 0.007 | 0.036 +- 0.025 |
+| LDA on per-window joint mean (no network) | 0.031 +- 0.024 | 0.041 +- 0.022 |
+| z-scored cosine, joint mean | 0.067 +- 0.025 | 0.088 +- 0.030 |
+| EMAGE / mean 6D pose (reference) | 0.096 / 0.143 | - |
+
+- [x] Baseline with time removed (per-window mean/std of joints only): `kfold-stats`, and `kfold --input-mode static`
+- [x] Baseline with shuffled frame order: `kfold --input-mode shuffle`
+- [x] Compare to E1; write down whether identity is posture or dynamics
+- Finding: identity in E1 is **mostly habitual posture**. Removing all within-window time (static) costs
+  nothing measurable; shuffling frames does not help either (slightly worse, driven by one fold). A linear LDA on
+  joint mean/std matches or beats the ST-GCN, so E1 is not exploiting dynamics beyond posture statistics.
+- Finding: **body-shape leak through bone directions.** Retargeting equalizes bone lengths (bone-length probe
+  still passes: 1.000 -> 0.039) but person-betas FK leaves rest-pose bone *directions* person-specific (2-4 deg
+  typical, up to 12 deg at spine3; up to 3 cm joint offsets). Linear stats baselines used it (0.021 -> 0.036 with
+  mean-body FK); E1 did not (0.047 -> 0.038, within fold noise).
+- [ ] Make `--zero-betas` (mean-body FK) the default for processed data and rerun E1-E4 on it
+- [ ] Add a rest-pose / bone-direction probe to the morphology sanity check (bone lengths alone miss this leak)
+- [ ] Keep LDA-on-joint-stats as a required baseline in every E1 table
 
 ## 4. Fair generated-motion test (E4 redo)
+- Note (23 Nov 2026): E4 not yet re-run after the data loss. EMAGE generation needs librosa/transformers (isolated venv /mnt/disk1/vaishnavi/motionid/envs/emage-gen); cached emage_audio weights are .bin and transformers>=4.50 refuses torch.load with torch 2.5.1 (needs torch>=2.6 or transformers<4.50).
 - [ ] Generate EMAGE with each person's own speaker id
 - [ ] Re-run real vs generated verification
 
