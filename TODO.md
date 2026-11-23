@@ -52,7 +52,7 @@ Results (5-fold speaker-disjoint, test EER mean +- std over folds, best-val chec
 - [ ] Keep LDA-on-joint-stats as a required baseline in every E1 table
 
 ## 4. Fair generated-motion test (E4 redo)
-- Note (23 Nov 2026): E4 not yet re-run after the data loss. EMAGE generation needs librosa/transformers (isolated venv /mnt/disk1/vaishnavi/motionid/envs/emage-gen); cached emage_audio weights are .bin and transformers>=4.50 refuses torch.load with torch 2.5.1 (needs torch>=2.6 or transformers<4.50).
+- Note (23 Nov 2026): E4 re-run after the data loss (default speaker id, as before): real-real AUC 0.950 / EER 0.100, gen-gen 0.806 / 0.254, real-gen 0.480 / 0.525 (chance), domain probe AUC 0.969 (target 0.5) -> still fails. EMAGE generation runs in the isolated venv /mnt/disk1/vaishnavi/motionid/envs/emage-gen (transformers 4.49 pinned: cached emage_audio weights are .bin and transformers>=4.50 refuses torch.load with torch 2.5.1).
 - [ ] Generate EMAGE with each person's own speaker id
 - [ ] Re-run real vs generated verification
 
