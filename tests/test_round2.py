@@ -78,3 +78,19 @@ def test_paired_detects_better_method(tmp_path):
     res = paired(a=[f"posture:{tmp_path / 'good'}"], b=[f"posture:{tmp_path / 'bad'}"], n_boot=50, k=3)
     assert res["mean_diff"] < 0 and res["a_better_folds"] >= 2
     assert res["speaker_bootstrap"]["ci95"][1] < 0.05
+
+
+def test_enrol_test_eer_2x2_cells():
+    from motionid.r2 import enrol_test_eer
+
+    rng = np.random.default_rng(0)
+    spk = np.repeat(np.arange(4), 24)
+    clip = np.repeat(np.arange(48), 2)            # 2 segments per clip, 12 clips per speaker
+    cond = np.tile(np.repeat([0, 1], 12), 4)      # first 6 clips type 0, last 6 type 1
+    centers = np.eye(4)
+    emb = centers[spk] + 0.15 * rng.normal(size=(96, 4))
+    emb[cond == 1] += 0.4 * rng.normal(size=4)    # condition shift common to all speakers
+    scorer = lambda T, P: (T / np.linalg.norm(T, axis=1, keepdims=True)) @ (P / np.linalg.norm(P, axis=1, keepdims=True)).T
+    info = {"spk": spk, "clip": clip, "cond": cond}
+    vals = {(e, t): enrol_test_eer(emb, scorer, info, e, t, n_enrol=4, reps=3) for e in (0, 1) for t in (0, 1)}
+    assert all(0.0 <= v < 0.3 for v in vals.values())

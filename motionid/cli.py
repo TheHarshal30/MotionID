@@ -336,6 +336,12 @@ def cmd_cross_condition(args: argparse.Namespace) -> int:
     from motionid.r2 import cross_condition
 
     neural = dict(x.split("=", 1) for x in args.neural)
+    if args.enrol_2x2:
+        from motionid.r2 import cross_condition_2x2
+
+        cross_condition_2x2(processed_dir=args.processed, neural=neural, posture_dir=args.posture_dir or None, out=args.out,
+                            k=args.k, n_val=args.n_val, seed=args.seed, n_enrol=args.n_enrol, reps=args.reps)
+        return 0
     cross_condition(processed_dir=args.processed, neural=neural, posture_dir=args.posture_dir or None, out=args.out,
                     k=args.k, n_val=args.n_val, seed=args.seed)
     return 0
@@ -579,6 +585,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--processed", type=str, default=str(DEFAULT_PROCESSED))
     p.add_argument("--neural", nargs="*", default=[], help="name=<kfold dir with emb_best.npz>")
     p.add_argument("--posture-dir", type=str, default="")
+    p.add_argument("--enrol-2x2", action="store_true", help="enrol condition x test condition with speaker templates")
+    p.add_argument("--n-enrol", type=int, default=10)
+    p.add_argument("--reps", type=int, default=20)
     p.add_argument("--out", type=str, required=True)
     p.add_argument("--k", type=int, default=5)
     p.add_argument("--n-val", type=int, default=3)

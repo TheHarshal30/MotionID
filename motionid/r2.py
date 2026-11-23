@@ -283,3 +283,97 @@ def paired(*, a: list[str], b: list[str], n_boot: int = 1000, seed: int = 0, k: 
             "speaker_bootstrap": {"n": n_boot, "mean": float(boots.mean()), "ci95": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))],
                                   "p_a_not_better": float(np.mean(boots >= 0))},
             "per_fold": per_fold}
+
+
+
+# --------------------------------------------------------------------------- 2x2 enrol/test conditions (C follow-up)
+
+def _segment_scorers(everything, fold, i, *, neural, posture_dir, seed, cov_rank):
+    """Segments of the fold's test clips and, per method, a function scoring (templates, probes)."""
+    spk_all = everything.speaker_ids
+    stems_all = np.asarray([c.stem for c in everything.clips])
+    rng = np.random.default_rng(seed + 100 + i)
+    te = np.where(np.isin(spk_all, fold["test"]))[0]
+    segs = [(r, s) for r in te for s in _segments(everything.clips[r].joints.shape[0], rng)]
+    seg_clip = np.asarray([r for r, _ in segs])
+    info = {"spk": spk_all[seg_clip], "clip": seg_clip, "cond": np.asarray([condition_of(stems_all[r]) for r in seg_clip])}
+    methods = {}
+    configs = {"lda_ms": "lda|ms"}
+    if posture_dir:
+        configs["posture_valsel"] = str(np.load(Path(posture_dir) / f"fold{i}_valsel.npz")["config"])
+    basis = cov_basis(everything, fold["train"], r=cov_rank, seed=seed) if any("cov" in c for c in configs.values()) else None
+    tr = np.where(np.isin(spk_all, fold["train"]))[0]
+    feats_tr = clip_features(SplitIndex(clips=[everything.clips[r] for r in tr]), basis, max_windows=20, seed=seed + i)
+    proto = everything.clips[0]
+    seg_index = SplitIndex(clips=[type(proto)(joints=everything.clips[r].joints[w], speaker_id=everything.clips[r].speaker_id,
+                                              content_id=everything.clips[r].content_id, stem=everything.clips[r].stem, split="seg")
+                                  for r, w in segs])
+    feats_seg = clip_features(seg_index, basis, max_windows=None, seed=0)
+    for name, cfg in configs.items():
+        kind, fset = cfg.split("|")
+        model = fit_config(feats_tr, fset, kind, np.arange(len(tr)), spk_all[tr])
+        e = embed_rows(model, feats_seg, fset, np.arange(len(segs)))
+        methods[name] = (e, lambda T, P, m=model: m.score_matrix(np.vstack([T, P]))[: len(T), len(T):])
+    for name, kdir in neural.items():
+        d = np.load(Path(kdir) / f"fold{i}" / "emb_best.npz")
+        assert np.array_equal(d["test_stems"], stems_all[te])
+        we, wc = d["test_win_emb"].astype(np.float64), d["test_win_clip"]
+        pos = {r: j for j, r in enumerate(te)}
+        e = np.stack([_l2(we[wc == pos[r]][w].mean(0)) for r, w in segs])
+        methods[name] = (e, lambda T, P: _l2(T) @ _l2(P).T)
+    return info, methods
+
+
+def enrol_test_eer(emb, scorer, info, enrol_cond: int, test_cond: int, *, n_enrol: int = 10, reps: int = 20, seed: int = 0) -> float:
+    """Template = mean of n_enrol segments (distinct clips) of enrol_cond per speaker; probes = all test_cond segments."""
+    rng = np.random.default_rng(seed)
+    spk, clip, cond = info["spk"], info["clip"], info["cond"]
+    probes = np.where(cond == test_cond)[0]
+    eers = []
+    for _ in range(reps):
+        labels, scores = [], []
+        for s in np.unique(spk):
+            cand = np.where((spk == s) & (cond == enrol_cond))[0]
+            clips = np.unique(clip[cand])
+            if len(clips) < 2:
+                continue
+            chosen = rng.choice(clips, size=min(n_enrol, len(clips) - 1 if enrol_cond == test_cond else len(clips)), replace=False)
+            idx = [rng.choice(cand[clip[cand] == c]) for c in chosen]
+            T = emb[idx].mean(0, keepdims=True)
+            ok = ~np.isin(clip[probes], chosen)  # never probe with a segment from an enrolment clip
+            P = probes[ok]
+            sc = scorer(T, emb[P])[0]
+            labels.append((spk[P] == s).astype(np.int32)); scores.append(sc)
+        lab, sc = np.concatenate(labels), np.concatenate(scores)
+        eers.append(equal_error_rate(lab, sc)[0])
+    return float(np.mean(eers))
+
+
+def cross_condition_2x2(*, processed_dir, neural: dict[str, str], posture_dir: str | None, out, k: int = 5, n_val: int = 3,
+                        seed: int = 0, cov_rank: int = 12, n_enrol: int = 10, reps: int = 20) -> dict:
+    everything, folds = _folds(processed_dir, k, n_val, seed)
+    cells = [(0, 0), (0, 1), (1, 0), (1, 1)]
+    res: dict[str, dict[str, list]] = {}
+    for i, fold in enumerate(folds):
+        info, methods = _segment_scorers(everything, fold, i, neural=neural, posture_dir=posture_dir, seed=seed, cov_rank=cov_rank)
+        for name, (emb, scorer) in methods.items():
+            for e_c, t_c in cells:
+                key = f"enrol{e_c}_test{t_c}"
+                res.setdefault(name, {}).setdefault(key, []).append(
+                    enrol_test_eer(emb, scorer, info, e_c, t_c, n_enrol=n_enrol, reps=reps, seed=seed + i))
+        print(f"fold {i}: " + " | ".join(f"{m} " + " ".join(f"{c}={v[c][-1]:.3f}" for c in v) for m, v in res.items()), flush=True)
+    summary = {"protocol": f"template = mean of {n_enrol} segments from distinct clips of the enrol condition; probes = all "
+                           f"segments of the test condition (never from an enrolment clip); EER averaged over {reps} draws per fold",
+               "segment_windows": SEGMENT_WINDOWS, "conditions": {"0": "~1-min clips", "1": "~10-min recordings"},
+               "results": {}}
+    for m, r in res.items():
+        cellres = {c: _agg(v) for c, v in r.items()}
+        mism = {f"test{t}": _agg(np.asarray(r[f"enrol{1 - t}_test{t}"]) - np.asarray(r[f"enrol{t}_test{t}"])) for t in (0, 1)}
+        summary["results"][m] = {"cells": cellres, "mismatch_effect_cross_minus_same": mism}
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text(json.dumps(summary, indent=2))
+    for m, r in summary["results"].items():
+        c = r["cells"]; mm = r["mismatch_effect_cross_minus_same"]
+        print(f"{m:16s} " + " ".join(f"{k_} {v['mean']:.3f}±{v['std']:.3f}" for k_, v in c.items())
+              + f" | mismatch test0 {mm['test0']['mean']:+.3f} test1 {mm['test1']['mean']:+.3f}")
+    return summary
